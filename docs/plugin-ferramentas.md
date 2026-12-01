@@ -33,22 +33,22 @@ Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
 ### Painel "Gerar"
 | Botão | Função |
 |---|---|
-| **Porta** | Gerador filtrado em portas (59 modelos) |
-| **Janela** | Gerador filtrado em janelas (64 modelos) |
-| **Claraboia** | Gerador filtrado em claraboias (35 modelos) |
-| **Parede cortina** | Painéis, janelas e portas de parede cortina (18 modelos) |
+| **Porta** | Gerador filtrado em portas e portões (102 modelos) |
+| **Janela** | Gerador filtrado em janelas (76 modelos) |
+| **Claraboia** | Gerador filtrado em claraboias (36 modelos) |
+| **Parede cortina** | Painéis, janelas e portas de parede cortina (22 modelos) |
 
 ### Painel "Vãos"
 | Botão | Função |
 |---|---|
-| **Vãos** | Passagens, vãos de janela, óculo, nichos, passa-prato, grelha, passagens de duto e tubulação, vãos em laje (15 modelos) |
+| **Vãos** | Passagens, vãos de janela, óculo, nichos, passa-prato, grelha, passagens de duto e tubulação, vãos em laje, ar-condicionado, inspeção, caixa de correio, medidores, pet, cobogó (21 modelos) |
 | **Shaft** | Shaft nativo multipavimento (retangular ou circular) entre dois níveis |
 
 ### Painel "Catálogo"
 | Botão | Função |
 |---|---|
 | **Biblioteca** | Todos os modelos, com busca e filtros |
-| **Gerar catálogo** | Gera as 191 famílias com os tipos padrão (opcionalmente carrega no projeto) |
+| **Gerar catálogo** | Gera as 257 famílias com os tipos padrão (opcionalmente carrega no projeto) |
 | **De arquivo JSON** | Gera a partir de uma ou várias especificações JSON |
 
 ### Painel "Ferramentas"
@@ -66,7 +66,7 @@ Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
 | **Sobre** | Versão e quantidade de modelos por categoria |
 
 ### Janela do gerador
-- Lista do catálogo com filtro por categoria, busca por palavras (nome, código, etiquetas como "bay window", "PCF", "camarão") e filtros por movimento, número de folhas, material, uso, recurso e faixa de largura.
+- Lista do catálogo com filtro por categoria, busca por palavras (nome, código, etiquetas como "bay window", "PCF", "camarão") e filtros por movimento, número de folhas, material, **tipo de imóvel** (residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional, segurança, histórico e estilos), uso, recurso e faixa de largura.
 - Pré-visualização vetorial: elevação vista do lado interno e planta em corte (portas a 1,20 m, janelas a meia altura), atualizada com os valores editados e com o tipo selecionado.
 - Aba **Parâmetros**: todos os parâmetros editáveis, com unidade, grupo e descrição.
 - Aba **Tipos**: tabela de tipos (adicionar, remover, adicionar coluna, importar e exportar CSV).
@@ -152,6 +152,8 @@ Cada plano, forma e símbolo é criado em uma transação própria. Se o travame
 - **Parâmetros compartilhados**: dados, identificação, materiais e colunas de tipo são compartilhados, com GUID derivado do nome e do tipo de dado (iguais em qualquer máquina). Isso permite tabelas e etiquetas com `Tipo_Abertura`, `Numero_Folhas`, materiais, vidro, fogo, acústica e transmitância.
 - **Idioma e prefixo**: os nomes podem ser criados em português (padrão) ou inglês, com prefixo opcional (ex.: `VT_`). As fórmulas são traduzidas automaticamente.
 - **Unidades**: a interface aceita mm, cm, m ou polegadas; o núcleo trabalha sempre em milímetros.
+- **Tipo de imóvel**: cada família tem o parâmetro `Usos_Indicados` (incluído nas tabelas) e aparece no filtro "Tipo de imóvel" do gerador.
+- **Acessibilidade**: todas as portas têm chapa de proteção contra impacto (40 cm, NBR 9050) e faixa bate-maca opcionais; a porta acessível calcula `Vao_Livre` e marca `Atende_NBR9050`.
 
 ## 7. Regras de validação (núcleo)
 

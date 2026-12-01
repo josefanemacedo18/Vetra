@@ -20,6 +20,11 @@ sb.AppendLine("|---|---|---|---|---|");
 foreach (var g in receitas.GroupBy(CatalogoVetra.CategoriaDoCatalogo))
     sb.AppendLine($"| {CatalogoVetra.NomeCategoria(g.Key)} | {g.Count()} | {g.Sum(r => r.Formas.Count)} | {g.Sum(r => r.Planos.Count)} | {g.Sum(r => r.Tipos.Count)} |");
 sb.AppendLine();
+sb.AppendLine("| Tipo de imóvel | Famílias indicadas |");
+sb.AppendLine("|---|---|");
+foreach (var u in UsosImovel.Todos)
+    sb.AppendLine($"| {u} | {receitas.Count(r => r.Usos.Contains(u))} |");
+sb.AppendLine();
 foreach (var g in receitas.GroupBy(CatalogoVetra.CategoriaDoCatalogo))
 {
     sb.AppendLine($"## {CatalogoVetra.NomeCategoria(g.Key)}");
@@ -34,6 +39,7 @@ foreach (var g in receitas.GroupBy(CatalogoVetra.CategoriaDoCatalogo))
         sb.AppendLine($"{r.Descricao}");
         sb.AppendLine();
         sb.AppendLine($"- Grupo: {r.Grupo} · Movimento: {r.Movimento}{(r.Folhas > 0 ? $" · {r.Folhas} folha(s)" : "")} · Template: {r.Modelo} · {r.Formas.Count} formas · {r.Planos.Count} planos · {r.Simbolos.Count} símbolos 2D");
+        sb.AppendLine($"- Tipos de imóvel: {string.Join(", ", r.Usos)}");
         sb.AppendLine($"- Tipos: {string.Join(", ", r.Tipos.Select(t => t.Nome))}");
         var editaveis = r.Parametros.Where(p => p.PodeEditar && p.Grupo is GrupoParametro.Dimensoes or GrupoParametro.Construcao or GrupoParametro.Visibilidade)
             .Select(p => p.Nome);

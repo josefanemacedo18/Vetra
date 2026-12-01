@@ -178,7 +178,7 @@ public sealed class CmdTabelas : IExternalCommand
     /// <summary>Campos Vetra (nome do núcleo, tipo de dado) incluídos nas tabelas, na ordem.</summary>
     private static readonly (string Nome, ForgeTypeId Especie)[] CamposVetra =
     {
-        ("Tipo_Abertura", SpecTypeId.String.Text), ("Numero_Folhas", SpecTypeId.Int.Integer), ("Uso", SpecTypeId.String.Text),
+        ("Tipo_Abertura", SpecTypeId.String.Text), ("Numero_Folhas", SpecTypeId.Int.Integer), ("Uso", SpecTypeId.String.Text), ("Usos_Indicados", SpecTypeId.String.Text),
         ("Material_Folha", SpecTypeId.Reference.Material), ("Material_Marco", SpecTypeId.Reference.Material), ("Material_Vidro", SpecTypeId.Reference.Material),
         ("Tipo_Vidro", SpecTypeId.String.Text), ("Resistencia_Fogo", SpecTypeId.Int.Integer), ("Isolamento_Acustico_Rw", SpecTypeId.Int.Integer),
         ("Transmitancia_U", SpecTypeId.Number), ("Classificacao_OmniClass", SpecTypeId.String.Text), ("Codigo_Uniformat", SpecTypeId.String.Text),

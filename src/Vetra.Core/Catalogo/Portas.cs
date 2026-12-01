@@ -18,7 +18,7 @@ public static class Portas
     {
         var cortina = modelo == ModeloFamilia.PortaCortina;
         var b = new ReceitaBuilder(id, nome, CategoriaVetra.Porta, modelo, grupo, descricao);
-        b.Comprimento("Largura", largura, embutido: Embutido.Largura, coluna: !cortina, min: 300, max: 8000, instancia: cortina,
+        b.Comprimento("Largura", largura, embutido: Embutido.Largura, coluna: !cortina, min: 300, max: 12000, instancia: cortina,
              descricao: cortina ? "Largura do painel (definida pela grade da parede cortina)." : "Largura do vão (abertura na parede).")
          .Comprimento("Altura", altura, embutido: Embutido.Altura, coluna: !cortina, min: 600, max: 7000, instancia: cortina,
              descricao: cortina ? "Altura do painel (definida pela grade da parede cortina)." : "Altura do vão a partir do piso.")
@@ -66,12 +66,20 @@ public static class Portas
          .Comprimento("Mola_Comprimento", 300, grupo: GrupoParametro.Construcao)
          .Comprimento("Mola_Altura", 60, grupo: GrupoParametro.Construcao)
          .Comprimento("Mola_Profundidade", 50, grupo: GrupoParametro.Construcao)
+         // proteção contra impacto (NBR 9050: revestimento resistente a impacto até 40 cm) e bate-maca
+         .SimNao("Protecao_Impacto", false, "Chapa de proteção contra impacto (chute) nas duas faces da folha.")
+         .Comprimento("Protecao_Altura", 400, grupo: GrupoParametro.Construcao, descricao: "Altura da chapa de proteção a partir do piso (NBR 9050: 40 cm).")
+         .Comprimento("Protecao_Espessura", 2, grupo: GrupoParametro.Construcao)
+         .SimNao("Bate_Maca", false, "Faixa horizontal de proteção (bate-maca / bate-carrinho) nas duas faces da folha.")
+         .Comprimento("Bate_Maca_Altura", 850, grupo: GrupoParametro.Construcao, descricao: "Altura da base da faixa bate-maca a partir do piso.")
+         .Comprimento("Bate_Maca_Largura", 200, grupo: GrupoParametro.Construcao)
          // materiais
          .Material("Material_Batente", "Madeira")
          .Material("Material_Folha", "Madeira")
          .Material("Material_Vidro", "Vidro")
          .Material("Material_Ferragem", "Aço inox")
          .Material("Material_Guarnicao", "Madeira")
+         .Material("Material_Protecao", "Aço inox escovado")
          // dados
          .Inteiro("Resistencia_Fogo", 0, 0, 240, "Resistência ao fogo em minutos (porta corta-fogo: 30, 60, 90...).", grupo: GrupoParametro.Dados)
          .Inteiro("Isolamento_Acustico_Rw", 0, 0, 80, "Índice de redução sonora Rw (dB).", grupo: GrupoParametro.Dados)
@@ -161,7 +169,7 @@ public static class Portas
     /// palheta, lambril, ripada e meio vidro; inclui ferragens.
     /// </summary>
     internal static void Folha(ReceitaBuilder b, string nome, RetXZ r, string y0, string y1, Dobradica dob, bool ocultarPlanta,
-        string? vis = null, bool dobradicas = true, bool extras = true, bool visor = true)
+        string? vis = null, bool dobradicas = true, bool extras = true, bool visor = true, bool protecao = true)
     {
         string? V(string c) => E(vis, c);
         var mat = "Material_Folha";
@@ -225,7 +233,24 @@ public static class Portas
             b.Caixa($"{nome} almofada superior {k}", Eixo.Y, (xa0, xa1), (ya, yb), zSup, Est(SubcategoriaVetra.Folha, mat, V("Tipo_Folha = 5"), ocultarPlanta));
         }
 
+        if (protecao) Protecoes(b, nome, r, y0, y1, ocultarPlanta, vis);
         Ferragens(b, nome, r, y0, y1, dob, ocultarPlanta, vis, dobradicas);
+    }
+
+    /// <summary>Chapa de proteção (chute, NBR 9050) e faixa bate-maca nas duas faces da folha.</summary>
+    internal static void Protecoes(ReceitaBuilder b, string nome, RetXZ r, string y0, string y1, bool ocultarPlanta, string? vis)
+    {
+        var faces = new[] { ("interna", b.Y(y0, "-Protecao_Espessura"), y0), ("externa", y1, b.Y(y1, "Protecao_Espessura")) };
+        var zp = b.Z("Protecao_Altura");
+        var zb0 = b.Z("Bate_Maca_Altura");
+        var zb1 = b.Z(zb0, "Bate_Maca_Largura");
+        foreach (var (lado, ya, yb) in faces)
+        {
+            b.Caixa($"{nome} proteção {lado}", Eixo.Y, (r.X0, r.X1), (ya, yb), (r.Z0, zp),
+                Est(SubcategoriaVetra.Acessorio, "Material_Protecao", E(vis, "Protecao_Impacto"), ocultarPlanta, true));
+            b.Caixa($"{nome} bate-maca {lado}", Eixo.Y, (r.X0, r.X1), (ya, yb), (zb0, zb1),
+                Est(SubcategoriaVetra.Acessorio, "Material_Protecao", E(vis, "Bate_Maca"), ocultarPlanta, true));
+        }
     }
 
     internal static void Ferragens(ReceitaBuilder b, string nome, RetXZ r, string y0, string y1, Dobradica dob, bool ocultarPlanta, string? vis, bool dobradicas)
@@ -265,8 +290,11 @@ public static class Portas
 
     internal enum Giro { Normal, Vaivem, Pivotante }
 
+    /// <summary>Ação executada para cada folha: nome, retângulo da folha, faces y0/y1 e lado da dobradiça.</summary>
+    internal delegate void AcaoFolha(ReceitaBuilder b, string nome, RetXZ r, string y0, string y1, Dobradica dob);
+
     internal static ReceitaBuilder PortaGiro(string id, string nome, string grupo, string descricao, int folhas, Giro giro = Giro.Normal,
-        ModeloFamilia modelo = ModeloFamilia.Porta, Action<ReceitaBuilder>? ajustes = null)
+        ModeloFamilia modelo = ModeloFamilia.Porta, Action<ReceitaBuilder>? ajustes = null, AcaoFolha? porFolha = null)
     {
         var largura = folhas switch { 1 => 800, 2 => 1600, 3 => 2400, _ => 3200 };
         var b = Base(id, nome, grupo, descricao, modelo, largura);
@@ -315,6 +343,7 @@ public static class Portas
             var r = new RetXZ(a, c, q.ZL0, q.ZL1);
             var nomeFolha = limites.Count == 1 ? "Folha" : $"Folha {k + 1}";
             Folha(b, nomeFolha, r, q.YF0, q.YF1, dob, ocultarPlanta: true, dobradicas: giro == Giro.Normal, extras: folhas <= 2);
+            porFolha?.Invoke(b, nomeFolha, r, q.YF0, q.YF1, dob);
 
             var (xh, xt) = dob == Dobradica.Esquerda ? (a, c) : (c, a);
             switch (giro)
@@ -374,7 +403,7 @@ public static class Portas
 
     /// <summary>Folhas de correr dentro do vão (em trilhos), com transpasse entre folhas.</summary>
     internal static ReceitaBuilder PortaCorrerNoVao(string id, string nome, string grupo, string descricao, IReadOnlyList<FolhaCorrer> folhas,
-        ModeloFamilia modelo = ModeloFamilia.Porta, Action<ReceitaBuilder>? ajustes = null)
+        ModeloFamilia modelo = ModeloFamilia.Porta, Action<ReceitaBuilder>? ajustes = null, AcaoFolha? porFolha = null)
     {
         var n = folhas.Count;
         var trilhos = folhas.Max(f => f.Trilho) + 1;
@@ -406,6 +435,7 @@ public static class Portas
             // a folha corre em direção ao lado mais próximo
             var dob = i < n / 2.0 ? Dobradica.Esquerda : Dobradica.Direita;
             Folha(b, nomeFolha, r, y0, y1, dob, ocultarPlanta: false, dobradicas: false, extras: n <= 2);
+            porFolha?.Invoke(b, nomeFolha, r, y0, y1, dob);
             if (folhas[i].Tipo == TipoFolha.Correr)
                 b.SimboloAbertura($"Sentido {nomeFolha}", r, TipoFolha.Correr, dob == Dobradica.Esquerda ? Dobradica.Direita : Dobradica.Esquerda, null);
         }
@@ -670,8 +700,13 @@ public static class Portas
                 var rc = new RetXZ(b.X(xe, "Guia_Largura / 2"), b.X(xd, "-Guia_Largura / 2"), Z0, zt);
                 var yc0 = b.Y("-Painel_Espessura / 2");
                 var yc1 = b.Y("Painel_Espessura / 2");
-                b.CaixaXZ("Cortina", rc, yc0, yc1, folha);
-                b.Laminas("Friso", rc, b.Y(yc0, "-Friso_Altura / 2"), yc0, "Laminas_Cortina", 40, "Friso_Altura", "Material_Folha", "Fechada", SubcategoriaVetra.Folha);
+                b.Inteiro("Tipo_Cortina", 1, 1, 3, "1 lâminas fechadas, 2 transvision (vazada), 3 microperfurada.", coluna: true)
+                 .Comprimento("Regua_Transvision", 60, grupo: GrupoParametro.Construcao, descricao: "Altura das réguas da cortina transvision.");
+                b.CaixaXZ("Cortina", rc, yc0, yc1, Est(SubcategoriaVetra.Folha, "Material_Folha", "and(Fechada, not(Tipo_Cortina = 2))"));
+                b.Laminas("Friso", rc, b.Y(yc0, "-Friso_Altura / 2"), yc0, "Laminas_Cortina", 40, "Friso_Altura", "Material_Folha", "and(Fechada, Tipo_Cortina = 1)",
+                    SubcategoriaVetra.Folha);
+                b.Laminas("Régua transvision", rc, yc0, yc1, "Laminas_Cortina", 40, "Regua_Transvision", "Material_Folha", "and(Fechada, Tipo_Cortina = 2)",
+                    SubcategoriaVetra.Folha);
                 break;
             }
             case Garagem.Seccional:
@@ -717,10 +752,10 @@ public static class Portas
                 var rp = new RetXZ(xa, xb, b.Z("Folga_Piso"), zb);
                 if (portao)
                 {
-                    b.Inteiro("Barras", 20, 2, 40, "Quantidade de barras verticais.").Comprimento("Barra_Largura", 25, grupo: GrupoParametro.Construcao)
-                     .Comprimento("Quadro_Perfil", 60, grupo: GrupoParametro.Construcao);
+                    ParametrosPreenchimento(b);
+                    b.Comprimento("Quadro_Perfil", 60, grupo: GrupoParametro.Construcao);
                     var ri = b.AnelXZ("Quadro do portão", rp, "Quadro_Perfil", yp0, yp1, folha);
-                    b.Barras("Barra", ri, yp0, yp1, "Barras", 40, "Barra_Largura", "Material_Folha", "Fechada");
+                    Preenchimento(b, "Folha", ri, yp0, yp1, "Fechada");
                 }
                 else
                 {
@@ -734,19 +769,117 @@ public static class Portas
         return b;
     }
 
-    internal enum TipoPortao { Correr, Giro1, Giro2 }
+    internal enum TipoPortao { Correr, Giro1, Giro2, Correr2 }
 
-    internal static ReceitaBuilder Portao(string id, string nome, string descricao, TipoPortao tipo)
+    /// <summary>Parâmetros de preenchimento de portões (barras, chapa, lambril, gradil, ripado).</summary>
+    internal static void ParametrosPreenchimento(ReceitaBuilder b)
     {
-        var b = Base(id, nome, "Portões", descricao, ModeloFamilia.Porta, tipo == TipoPortao.Giro1 ? 1200 : 3000, 2100);
-        b.Inteiro("Barras", 20, 2, 40, "Quantidade de barras verticais.", coluna: true)
+        b.Inteiro("Tipo_Preenchimento", 1, 1, 5, "1 barras verticais, 2 chapa cega, 3 lambril horizontal, 4 gradil (barras + travessas), 5 ripado vertical.", coluna: true)
+         .Inteiro("Barras", 20, 2, 40, "Quantidade de barras verticais (preenchimentos 1 e 4).", coluna: true)
          .Comprimento("Barra_Largura", 25, grupo: GrupoParametro.Construcao)
-         .Comprimento("Quadro_Perfil", 60, grupo: GrupoParametro.Construcao)
+         .Inteiro("Travessas", 2, 1, 6, "Travessas horizontais do gradil (preenchimento 4).")
+         .Inteiro("Ripas", 12, 2, 16, "Quantidade de ripas verticais (preenchimento 5).")
+         .Comprimento("Ripa_Largura", 90, grupo: GrupoParametro.Construcao)
+         .Comprimento("Chapa_Espessura", 3, grupo: GrupoParametro.Construcao)
+         .Padrao("Friso_Largura", 10).Padrao("Reguas_Folha", 10);
+    }
+
+    /// <summary>Preenchimento de um quadro de portão conforme <c>Tipo_Preenchimento</c>.</summary>
+    internal static void Preenchimento(ReceitaBuilder b, string nome, RetXZ ri, string y0, string y1, string? vis, bool ocultarPlanta = false,
+        string mat = "Material_Folha")
+    {
+        string? V(string c) => E(vis, c);
+        b.Barras(nome + " barra", ri, y0, y1, "Barras", 40, "Barra_Largura", mat, V("or(Tipo_Preenchimento = 1, Tipo_Preenchimento = 4)"), ocultarPlanta);
+        b.Laminas(nome + " travessa", ri, y0, y1, "Travessas", 6, "Barra_Largura", mat, V("Tipo_Preenchimento = 4"), SubcategoriaVetra.Acessorio, ocultarPlanta);
+        var dz = b.Dist(ri.Z0, ri.Z1);
+        b.Laminas(nome + " régua", ri, y0, y1, "Reguas_Folha", 12, Canonica($"({dz}) / (Reguas_Folha + 1) - Friso_Largura"), mat, V("Tipo_Preenchimento = 3"),
+            SubcategoriaVetra.Folha, ocultarPlanta);
+        b.Barras(nome + " ripa", ri, y0, y1, "Ripas", 16, "Ripa_Largura", mat, V("Tipo_Preenchimento = 5"), ocultarPlanta);
+        var yc0 = b.Y(y0, Canonica($"(({b.Dist(y0, y1)}) - Chapa_Espessura) / 2"));
+        b.CaixaXZ(nome + " chapa", ri, yc0, b.Y(yc0, "Chapa_Espessura"), Est(SubcategoriaVetra.Folha, mat, V("Tipo_Preenchimento = 2"), ocultarPlanta));
+    }
+
+    /// <summary>Parâmetros de portão de muro: pilares com chapéu, cobertura de entrada, caixa de correspondência e interfone.</summary>
+    internal static void ParametrosMuro(ReceitaBuilder b, bool ligado)
+    {
+        b.SimNao("Pilares", ligado, "Pilares laterais de alvenaria (portão de muro).")
+         .Comprimento("Pilar_Largura", 300, grupo: GrupoParametro.Construcao)
+         .Comprimento("Pilar_Projecao", 100, grupo: GrupoParametro.Construcao, descricao: "Quanto o pilar avança além da face externa do muro.")
+         .Comprimento("Pilar_Altura_Extra", 300, grupo: GrupoParametro.Construcao, descricao: "Altura do pilar acima do portão.")
+         .SimNao("Chapeu", ligado, "Chapéu (capa) no topo dos pilares.")
+         .Comprimento("Chapeu_Aba", 40, grupo: GrupoParametro.Construcao)
+         .Comprimento("Chapeu_Altura", 60, grupo: GrupoParametro.Construcao)
+         .SimNao("Cobertura_Entrada", false, "Cobertura (marquise) sobre o portão.")
+         .Comprimento("Cobertura_Projecao", 800, grupo: GrupoParametro.Construcao)
+         .Comprimento("Cobertura_Espessura", 80, grupo: GrupoParametro.Construcao)
+         .SimNao("Caixa_Correio", ligado, "Caixa de correspondência no pilar direito.")
+         .SimNao("Interfone", ligado, "Interfone / videoporteiro no pilar esquerdo.")
+         .Material("Material_Pilar", "Alvenaria revestida")
+         .Material("Material_Cobertura", "Concreto");
+    }
+
+    /// <summary>Pilares, chapéu, cobertura e acessórios de muro entre <paramref name="xe"/> e <paramref name="xd"/>.</summary>
+    internal static void Muro(ReceitaBuilder b, string xe, string xd, string zTopo)
+    {
+        var yi = b.Y("-Parede_Espessura / 2");
+        var yx = b.Y("Parede_Espessura / 2 + Pilar_Projecao");
+        var zp = b.Z(zTopo, "Pilar_Altura_Extra");
+        var zc = b.Z(zp, "Chapeu_Altura");
+        var est = Est(SubcategoriaVetra.Estrutura, "Material_Pilar", "Pilares");
+        var estC = Est(SubcategoriaVetra.Estrutura, "Material_Pilar", "and(Pilares, Chapeu)");
+        var pe0 = b.X(xe, "-Pilar_Largura");
+        var pd1 = b.X(xd, "Pilar_Largura");
+        foreach (var (lado, a, c) in new[] { ("esquerdo", pe0, xe), ("direito", xd, pd1) })
+        {
+            b.Caixa($"Pilar {lado}", Eixo.Z, (a, c), (yi, yx), (Z0, zp), est);
+            b.Caixa($"Chapéu {lado}", Eixo.Z, (b.X(a, "-Chapeu_Aba"), b.X(c, "Chapeu_Aba")), (b.Y(yi, "-Chapeu_Aba"), b.Y(yx, "Chapeu_Aba")), (zp, zc), estC);
+        }
+        b.Caixa("Cobertura de entrada", Eixo.X, (pe0, pd1), (yi, b.Y(yx, "Cobertura_Projecao")), (zp, b.Z(zp, "Cobertura_Espessura")),
+            Est(SubcategoriaVetra.Estrutura, "Material_Cobertura", "Cobertura_Entrada"));
+        var fer = Est(SubcategoriaVetra.Acessorio, "Material_Ferragem", "and(Pilares, Caixa_Correio)", fino: true);
+        var xcc = b.Meio(Eixo.X, xd, pd1);
+        b.Caixa("Caixa de correspondência", Eixo.Y, (b.X(xcc, "-Pilar_Largura / 3"), b.X(xcc, "Pilar_Largura / 3")), (yx, b.Y(yx, "Puxador_Projecao")),
+            (b.Z("Macaneta_Altura"), b.Z(b.Z("Macaneta_Altura"), "Pilar_Largura")), fer);
+        var xci = b.Meio(Eixo.X, pe0, xe);
+        b.Caixa("Interfone", Eixo.Y, (b.X(xci, "-Pilar_Largura / 4"), b.X(xci, "Pilar_Largura / 4")), (yx, b.Y(yx, "Puxador_Secao")),
+            (b.Z("Macaneta_Altura + Pilar_Largura"), b.Z("Macaneta_Altura + 2 * Pilar_Largura")),
+            Est(SubcategoriaVetra.Acessorio, "Material_Ferragem", "and(Pilares, Interfone)", fino: true));
+    }
+
+    /// <summary>Postigo (portinhola de pedestre) desenhado dentro de uma folha de portão.</summary>
+    internal static void ParametrosPostigo(ReceitaBuilder b) =>
+        b.SimNao("Postigo", false, "Postigo (porta de pedestre) dentro da folha do portão.")
+         .Comprimento("Postigo_Largura", 900, grupo: GrupoParametro.Construcao)
+         .Comprimento("Postigo_Altura", 2000, grupo: GrupoParametro.Construcao, descricao: "Altura do postigo a partir do piso.")
+         .Comprimento("Postigo_Afastamento", 150, grupo: GrupoParametro.Construcao, descricao: "Distância do postigo à borda da folha.");
+
+    internal static void Postigo(ReceitaBuilder b, RetXZ ri, string y0, string y1)
+    {
+        var x0 = b.X(ri.X0, "Postigo_Afastamento");
+        var rp = new RetXZ(x0, b.X(x0, "Postigo_Largura"), ri.Z0, b.Z("Postigo_Altura"));
+        b.AnelXZ("Postigo", rp, "Quadro_Perfil", y0, y1, Est(SubcategoriaVetra.Folha, "Material_Folha", "Postigo"));
+        b.SimboloAbertura("Abertura do postigo", rp, TipoFolha.Giro, Dobradica.Esquerda, "Postigo");
+    }
+
+    /// <summary>Parâmetros comuns de portões (quadro, preenchimento, muro).</summary>
+    internal static void ParametrosPortao(ReceitaBuilder b, bool muro)
+    {
+        ParametrosPreenchimento(b);
+        b.Comprimento("Quadro_Perfil", 60, grupo: GrupoParametro.Construcao)
          .Comprimento("Quadro_Profundidade", 50, grupo: GrupoParametro.Construcao)
          .Comprimento("Parede_Espessura", 200, grupo: GrupoParametro.Construcao)
          .Padrao("Guarnicao", 0).Padrao("Folga_Piso", 50).Padrao("Dobradicas", 1)
          .PadraoTexto("Material_Folha", "Aço pintado").PadraoTexto("Material_Batente", "Aço pintado").PadraoTexto("Material_Ferragem", "Aço pintado")
          .PadraoTexto("Uso", "Externa").Texto("Acionamento", "Manual");
+        ParametrosMuro(b, muro);
+    }
+
+    internal static ReceitaBuilder Portao(string id, string nome, string descricao, TipoPortao tipo, bool muro = false, Action<ReceitaBuilder>? ajustes = null)
+    {
+        var b = Base(id, nome, "Portões", descricao, ModeloFamilia.Porta, tipo == TipoPortao.Giro1 ? 1200 : 3000, 2100);
+        ParametrosPortao(b, muro);
+        if (tipo != TipoPortao.Giro1) ParametrosPostigo(b);
+        ajustes?.Invoke(b);
         var xe = b.X("-Largura / 2");
         var xd = b.X("Largura / 2");
         var z0 = b.Z("Folga_Piso");
@@ -755,24 +888,43 @@ public static class Portas
         switch (tipo)
         {
             case TipoPortao.Correr:
+            case TipoPortao.Correr2:
             {
                 b.Comprimento("Sobreposicao", 100, grupo: GrupoParametro.Construcao).Comprimento("Trilho_Altura", 30, grupo: GrupoParametro.Construcao);
                 b.Cobre("Portão de correr");
                 var yw = b.Y("-Parede_Espessura / 2");
                 var yq1 = b.Y(yw, "-Folga");
                 var yq0 = b.Y(yq1, "-Quadro_Profundidade");
-                var r = new RetXZ(b.X(xe, "-Sobreposicao"), b.X(xd, "Sobreposicao"), z0, z1);
-                var ri = b.AnelXZ("Quadro do portão", r, "Quadro_Perfil", yq0, yq1, folha);
-                b.Barras("Barra", ri, yq0, yq1, "Barras", 40, "Barra_Largura", "Material_Folha", null);
-                b.Caixa("Trilho de piso", Eixo.X, (r.X0, b.X(xd, "Largura + 2 * Sobreposicao")), (yq0, yq1), (Z0, b.Z("Trilho_Altura")),
-                    Est(SubcategoriaVetra.Ferragem, "Material_Ferragem"));
-                b.SimboloAbertura("Sentido do portão", r, TipoFolha.Correr, Dobradica.Direita, null);
+                var fer = Est(SubcategoriaVetra.Ferragem, "Material_Ferragem");
+                if (tipo == TipoPortao.Correr)
+                {
+                    var r = new RetXZ(b.X(xe, "-Sobreposicao"), b.X(xd, "Sobreposicao"), z0, z1);
+                    var ri = b.AnelXZ("Quadro do portão", r, "Quadro_Perfil", yq0, yq1, folha);
+                    Preenchimento(b, "Folha", ri, yq0, yq1, null);
+                    Postigo(b, ri, yq0, yq1);
+                    b.Caixa("Trilho de piso", Eixo.X, (r.X0, b.X(xd, "Largura + 2 * Sobreposicao")), (yq0, yq1), (Z0, b.Z("Trilho_Altura")), fer);
+                    b.SimboloAbertura("Sentido do portão", r, TipoFolha.Correr, Dobradica.Direita, null);
+                }
+                else
+                {
+                    var r1 = new RetXZ(b.X(xe, "-Sobreposicao"), b.X("-Folga / 2"), z0, z1);
+                    var r2 = new RetXZ(b.X("Folga / 2"), b.X(xd, "Sobreposicao"), z0, z1);
+                    var ri1 = b.AnelXZ("Quadro folha 1", r1, "Quadro_Perfil", yq0, yq1, folha);
+                    var ri2 = b.AnelXZ("Quadro folha 2", r2, "Quadro_Perfil", yq0, yq1, folha);
+                    Preenchimento(b, "Folha 1", ri1, yq0, yq1, null);
+                    Preenchimento(b, "Folha 2", ri2, yq0, yq1, null);
+                    Postigo(b, ri1, yq0, yq1);
+                    b.Caixa("Trilho de piso", Eixo.X, (b.X(xe, "-(Largura / 2 + 2 * Sobreposicao)"), b.X(xd, "Largura / 2 + 2 * Sobreposicao")), (yq0, yq1),
+                        (Z0, b.Z("Trilho_Altura")), fer);
+                    b.SimboloAbertura("Sentido da folha 1", r1, TipoFolha.Correr, Dobradica.Esquerda, null);
+                    b.SimboloAbertura("Sentido da folha 2", r2, TipoFolha.Correr, Dobradica.Direita, null);
+                }
                 break;
             }
             default:
             {
                 var n = tipo == TipoPortao.Giro1 ? 1 : 2;
-                b.Cobre(n == 1 ? "Portão de giro (1 ou 2 folhas)" : "Portão de giro (1 ou 2 folhas)");
+                b.Cobre("Portão de giro (1 ou 2 folhas)");
                 var yq0 = b.Y("-Quadro_Profundidade / 2");
                 var yq1 = b.Y("Quadro_Profundidade / 2");
                 var lims = n == 1
@@ -785,7 +937,8 @@ public static class Portas
                     var nomeF = n == 1 ? "Folha" : $"Folha {k + 1}";
                     var r = new RetXZ(a, c, z0, z1);
                     var ri = b.AnelXZ($"Quadro {nomeF}", r, "Quadro_Perfil", yq0, yq1, Est(SubcategoriaVetra.Folha, "Material_Folha", null, true));
-                    b.Barras($"Barra {nomeF}", ri, yq0, yq1, "Barras", 40, "Barra_Largura", "Material_Folha", null, true);
+                    Preenchimento(b, nomeF, ri, yq0, yq1, null, true);
+                    if (n == 2 && k == 0) Postigo(b, ri, yq0, yq1);
                     Ferragens(b, nomeF, r, yq0, yq1, dob, true, null, true);
                     var (xh, xt) = dob == Dobradica.Esquerda ? (a, c) : (c, a);
                     b.SimboloGiroPlanta($"Giro {nomeF}", xh, xt, yq0, true, null);
@@ -794,6 +947,7 @@ public static class Portas
                 break;
             }
         }
+        Muro(b, xe, xd, z1);
         if (tipo == TipoPortao.Giro1) b.TipoMedidas().TipoMedidas(("Largura", 1000));
         else b.TipoMedidas().TipoMedidas(("Largura", 4000)).TipoMedidas(("Altura", 1800));
         return b;
@@ -801,10 +955,10 @@ public static class Portas
 
     // ================================================================== giratória
 
-    internal static ReceitaBuilder Giratoria(int alas)
+    internal static ReceitaBuilder Giratoria(int alas, string? id = null, string? nome = null, string? descricao = null)
     {
-        var b = Base($"POR-GRT-{alas}", $"Vetra Porta Giratória {alas} Alas", "Porta giratória",
-            $"Porta giratória com tambor de vidro curvo e {alas} alas; diâmetro = Largura.", ModeloFamilia.Porta, 2000, 2200);
+        var b = Base(id ?? $"POR-GRT-{alas}", nome ?? $"Vetra Porta Giratória {alas} Alas", "Porta giratória",
+            descricao ?? $"Porta giratória com tambor de vidro curvo e {alas} alas; diâmetro = Largura.", ModeloFamilia.Porta, 2000, 2200);
         b.Comprimento("Tambor_Espessura", 12, grupo: GrupoParametro.Construcao, descricao: "Espessura do vidro curvo do tambor.")
          .Comprimento("Forro_Altura", 200, grupo: GrupoParametro.Construcao, descricao: "Altura da cobertura (dossel) do tambor.")
          .Comprimento("Eixo_Raio", 60, grupo: GrupoParametro.Construcao)
@@ -812,7 +966,7 @@ public static class Portas
          .Comprimento("Ala_Folga", 20, grupo: GrupoParametro.Construcao)
          .Padrao("Guarnicao", 0).Padrao("Fechadura", 0).Padrao("Dobradicas", 0).PadraoTexto("Uso", "Externa")
          .PadraoTexto("Material_Folha", "Vidro").PadraoTexto("Material_Batente", "Aço inox");
-        b.Cobre("1.8 Porta giratória", "2, 3 ou 4 alas");
+        if (id == null) b.Cobre("1.8 Porta giratória", "2, 3 ou 4 alas");
         const string Y0 = Receita.OrigemY;
         var zt = b.Z("Altura");
         var c = new Vertice(X0, Y0);

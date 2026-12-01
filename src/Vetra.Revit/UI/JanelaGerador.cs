@@ -26,6 +26,7 @@ public sealed class JanelaGerador : Window
     private readonly ComboBox _folhas = Combo();
     private readonly ComboBox _material = Combo();
     private readonly ComboBox _uso = Combo();
+    private readonly ComboBox _imovel = Combo();
     private readonly ComboBox _recurso = Combo();
     private readonly TextBox _larguraMin = new() { Width = 70 };
     private readonly TextBox _larguraMax = new() { Width = 70 };
@@ -83,6 +84,7 @@ public sealed class JanelaGerador : Window
         filtros.Children.Add(Linha("Movimento", _movimento));
         filtros.Children.Add(Linha("Folhas", _folhas));
         filtros.Children.Add(Linha("Material", _material));
+        filtros.Children.Add(Linha("Tipo de imóvel", _imovel));
         filtros.Children.Add(Linha("Uso", _uso));
         filtros.Children.Add(Linha("Recurso", _recurso));
         var faixa = new StackPanel { Orientation = Orientation.Horizontal };
@@ -99,7 +101,7 @@ public sealed class JanelaGerador : Window
         esq.Children.Add(_lista);
         Grid.SetColumn(esq, 0);
         raiz.Children.Add(esq);
-        foreach (var cb in new[] { _categoria, _movimento, _folhas, _material, _uso, _recurso }) cb.SelectionChanged += (_, _) => Filtrar();
+        foreach (var cb in new[] { _categoria, _movimento, _folhas, _material, _uso, _imovel, _recurso }) cb.SelectionChanged += (_, _) => Filtrar();
         foreach (var tb in new[] { _busca, _larguraMin, _larguraMax }) tb.TextChanged += (_, _) => Filtrar();
         _lista.SelectionChanged += (_, _) => Selecionar();
 
@@ -247,12 +249,16 @@ public sealed class JanelaGerador : Window
         _folhas.SelectedIndex = 0;
         Encher(_material, itens.Select(i => i.Facetas.Material));
         Encher(_uso, itens.Select(i => i.Facetas.Uso));
+        _imovel.Items.Clear();
+        _imovel.Items.Add(Todos);
+        foreach (var u in UsosImovel.Todos) _imovel.Items.Add(u);
+        _imovel.SelectedIndex = 0;
         Encher(_recurso, itens.SelectMany(i => i.Facetas.Recursos));
     }
 
     private void LimparFiltros()
     {
-        foreach (var cb in new[] { _movimento, _folhas, _material, _uso, _recurso }) cb.SelectedIndex = 0;
+        foreach (var cb in new[] { _movimento, _folhas, _material, _uso, _imovel, _recurso }) cb.SelectedIndex = 0;
         _larguraMin.Text = "";
         _larguraMax.Text = "";
         _busca.Text = "";
@@ -269,6 +275,7 @@ public sealed class JanelaGerador : Window
         if (Sel(_movimento) is { } mv && f.Movimento != mv) return false;
         if (Sel(_material) is { } mt && f.Material != mt) return false;
         if (Sel(_uso) is { } us && f.Uso != us) return false;
+        if (Sel(_imovel) is { } im && !f.Usos.Contains(im)) return false;
         if (Sel(_recurso) is { } rc && !f.Recursos.Contains(rc)) return false;
         switch (Sel(_folhas))
         {
@@ -302,6 +309,7 @@ public sealed class JanelaGerador : Window
         var f = item.Item.Facetas;
         _descricao.Text = $"{CatalogoVetra.NomeCategoria(item.Item.Categoria)} › {_receita.Grupo}\n{_receita.Descricao}\n" +
                           $"Movimento: {f.Movimento}{(f.Folhas > 0 ? $" · {f.Folhas} folha(s)" : "")} · {f.Material}\n" +
+                          $"Indicado para: {string.Join(", ", f.Usos)}\n" +
                           $"{_receita.Formas.Count} formas · {_receita.Planos.Count} planos de referência · {_receita.Parametros.Count} parâmetros";
         _nome.Text = _receita.Nome;
         MontarTabelas(_receita);

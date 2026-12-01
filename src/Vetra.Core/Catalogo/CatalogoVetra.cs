@@ -11,6 +11,7 @@ public sealed record FacetasCatalogo(
     string Material,
     string Uso,
     IReadOnlyList<string> Recursos,
+    IReadOnlyList<string> Usos,
     double LarguraMin,
     double LarguraMax,
     double AlturaMin,
@@ -26,7 +27,7 @@ public sealed record ItemCatalogo(string Id, CategoriaVetra Categoria, Categoria
 /// <summary>Registro de todas as receitas do Vetra.</summary>
 public static class CatalogoVetra
 {
-    public const string Versao = "1.1.0";
+    public const string Versao = "1.2.0";
 
     private static readonly Lazy<Dictionary<string, Receita>> _prototipos = new(() => Todas().ToDictionary(r => r.Id, StringComparer.Ordinal));
     private static readonly Lazy<IReadOnlyList<ItemCatalogo>> _itens = new(() => _prototipos.Value.Values.Select(Resumir).ToList());
@@ -40,11 +41,11 @@ public static class CatalogoVetra
 
     /// <summary>Gera (novas instâncias de) todas as receitas.</summary>
     public static IEnumerable<Receita> Todas() =>
-        Portas.Todas().Concat(Ampliacao.Portas_())
-            .Concat(Janelas.Todas()).Concat(Ampliacao.Janelas_())
-            .Concat(Claraboias.Todas()).Concat(Ampliacao.Claraboias_())
-            .Concat(Cortina.Todas()).Concat(Ampliacao.Cortina_())
-            .Concat(Vaos.Todas())
+        Portas.Todas().Concat(Ampliacao.Portas_()).Concat(Imoveis.Portas_())
+            .Concat(Janelas.Todas()).Concat(Ampliacao.Janelas_()).Concat(Imoveis.Janelas_())
+            .Concat(Claraboias.Todas()).Concat(Ampliacao.Claraboias_()).Concat(Imoveis.Claraboias_())
+            .Concat(Cortina.Todas()).Concat(Ampliacao.Cortina_()).Concat(Imoveis.Cortina_())
+            .Concat(Vaos.Todas()).Concat(Imoveis.Vaos_())
             .Select(Finalizar);
 
     public static IReadOnlyList<ItemCatalogo> Itens => _itens.Value;
@@ -88,6 +89,41 @@ public static class CatalogoVetra
         ("Prateleiras", "Prateleiras"), ("Revestimento", "Revestimento do vão"), ("Brise", "Brise"), ("Rodizios", "Rodízios aparentes"),
         ("Operador", "Operador automático"), ("Soleira", "Soleira"), ("Guarnicao", "Guarnição"), ("Peitoril_Externo", "Peitoril externo"),
         ("Luva", "Luva de passagem"), ("Contramarco", "Contramarco"), ("Difusor", "Difusor"), ("Puxador", "Puxador"),
+        ("Protecao_Impacto", "Proteção contra impacto / bate-maca"), ("Tipo_Preenchimento", "Preenchimento de portão (barras, chapa, lambril, gradil, ripado)"),
+        ("Postigo", "Postigo (porta de pedestre)"), ("Pilares", "Pilares de muro"), ("Cortina_Tiras", "Cortina de tiras de PVC"),
+        ("Puxador_Barra", "Puxador vertical"), ("Puxador_Horizontal", "Acessibilidade (NBR 9050)"), ("Olho_Magico", "Olho mágico"),
+        ("Guiche", "Guichê / passa-documentos"), ("Passa_Documentos", "Guichê / passa-documentos"), ("Limitador", "Limitador de abertura"),
+        ("Persiana_Integrada", "Persiana integrada"), ("Trelica", "Treliça"), ("Escuros", "Escuros (folhas cegas)"), ("Tipo_Cortina", "Cortina transvision"),
+    };
+
+    private const string Res = UsosImovel.Residencial, Com = UsosImovel.Comercial, Corp = UsosImovel.Corporativo, Ind = UsosImovel.Industrial,
+        Sau = UsosImovel.Saude, Edu = UsosImovel.Educacional, Hot = UsosImovel.Hotelaria, Ins = UsosImovel.Institucional, Seg = UsosImovel.Seguranca,
+        His = UsosImovel.Historico;
+
+    /// <summary>Tipos de imóvel indicados por prefixo de código (o primeiro que casar vale) para receitas sem indicação explícita.</summary>
+    private static readonly (string Prefixo, string[] Usos)[] RegrasUsos =
+    {
+        ("POR-GIR-1", new[] { Res, Com, Corp, Sau, Edu, Hot, Ins }), ("POR-GIR-2", new[] { Res, Com, Corp, Sau, Edu, Hot, Ins }),
+        ("POR-GIR", new[] { Com, Ins, His }), ("POR-VAI", new[] { Com, Sau, Hot, Ind }), ("POR-PIV", new[] { Res, Corp, Com, Hot }),
+        ("POR-COR-E", new[] { Res, Corp, Hot, Sau }), ("POR-COR", new[] { Res, Com, Corp }), ("POR-SAN", new[] { Res, Com }), ("POR-CAM", new[] { Res, Com }),
+        ("POR-BAL", new[] { Res, Hot }), ("POR-ELC", new[] { Res, Hot }), ("POR-EMP", new[] { Res, Hot, Com }), ("POR-VID", new[] { Com, Corp, Res }),
+        ("POR-GAR", new[] { Res, Ind, Com }), ("POR-GRT", new[] { Com, Corp, Hot, Ins }), ("POR-AUT", new[] { Com, Corp, Sau, Hot, Ins }),
+        ("POR-ELE", new[] { Res, Com, Corp, Sau, Hot, Ins }), ("POR-SEG", new[] { Res, Com, Seg }), ("POR-PTA", new[] { Res, Com, Ind }),
+        ("POR-TEC", new[] { Com, Corp, Ind, Ins }), ("POR-HOL", new[] { Res, His }), ("POR-LAT", new[] { Res, Com }),
+        ("POR-PCF", new[] { Com, Corp, Ind, Sau, Edu, Hot, Ins }), ("POR-ACU", new[] { Corp, Edu, Sau, Hot, Ins }), ("POR-CEL", new[] { Res, Com, Hot }),
+        ("POR-ALC", new[] { Res, Com, Corp, Ind }), ("POR-", new[] { Res, Com }),
+        ("JAN-VIT", new[] { Com }), ("JAN-CF", new[] { Com, Corp, Ind, Sau, Ins }), ("JAN-SEG", new[] { Seg, Com, Res }), ("JAN-GUI", new[] { Res, His }),
+        ("JAN-ARC", new[] { Res, His, Ins }), ("JAN-ARA", new[] { Res, His, Ins }), ("JAN-OGI", new[] { His, Ins }), ("JAN-ROS", new[] { His, Ins }),
+        ("JAN-LAN", new[] { His, Ins }), ("JAN-PAL", new[] { Res, His, Ins }), ("JAN-MLU", new[] { Res, His }), ("JAN-RED", new[] { Res, His, Com }),
+        ("JAN-BAY", new[] { Res }), ("JAN-BOW", new[] { Res }), ("JAN-CLE", new[] { Ind, Edu, Com, Ins }), ("JAN-EGR", new[] { Res, Edu, Hot }),
+        ("JAN-ENV", new[] { Res }), ("JAN-VTR", new[] { Res, Com, Ind }), ("JAN-VEN", new[] { Res, Ind }), ("JAN-PT", new[] { Res, Corp, Hot }),
+        ("JAN-CAN", new[] { Res, Corp }), ("JAN-", new[] { Res, Com, Corp, Edu, Sau, Hot }),
+        ("CLA-SHD", new[] { Ind, Com }), ("CLA-MON", new[] { Ind, Com }), ("CLA-LAN-EXA", new[] { Ind, Com }), ("CLA-FUM", new[] { Ind, Com, Corp, Ins }),
+        ("CLA-ATR", new[] { Com, Corp, Ins, Hot }), ("CLA-TUB", new[] { Res, Com, Ind }), ("CLA-JTE", new[] { Res }), ("CLA-ESC", new[] { Res, Com, Ind }),
+        ("CLA-", new[] { Res, Com, Corp, Ind, Edu, Ins }),
+        ("COR-", new[] { Corp, Com, Hot, Sau, Edu, Ins }),
+        ("VAO-PPR", new[] { Res, Com, Hot }), ("VAO-DUT", new[] { Com, Corp, Ind, Sau }), ("VAO-TUB", new[] { Res, Com, Corp, Ind, Sau }),
+        ("VAO-NIC", new[] { Res, Hot }), ("VAO-", new[] { Res, Com, Corp, Ind, Ins }),
     };
 
     /// <summary>Completa metadados, parâmetro Tipo_Abertura e códigos de classificação.</summary>
@@ -100,6 +136,13 @@ public static class CatalogoVetra
             var m = Regex.Match(r.Nome, @"(\d+) (Folhas?|Alas|Painéis)");
             r.Folhas = m.Success ? int.Parse(m.Groups[1].Value) : 1;
         }
+        if (r.Usos.Count == 0) r.Usos.AddRange(RegrasUsos.First(x => r.Id.StartsWith(x.Prefixo, StringComparison.Ordinal)).Usos);
+        if (r.Parametro("Usos_Indicados") == null)
+            r.Parametros.Add(new Parametro
+            {
+                Nome = "Usos_Indicados", Tipo = TipoParametro.Texto, PadraoTexto = string.Join(", ", r.Usos), Grupo = GrupoParametro.Dados,
+                Descricao = "Tipos de imóvel indicados (para tabelas e filtros).",
+            });
         if (r.Parametro("Tipo_Abertura") == null)
             r.Parametros.Add(new Parametro
             {
@@ -157,8 +200,8 @@ public static class CatalogoVetra
         if (lmin == double.MaxValue) lmin = 0;
         if (amin == double.MaxValue) amin = 0;
         var texto = string.Join(" ", new[] { r.Id, r.Nome, r.Grupo, r.Descricao, r.Movimento, material, uso }
-            .Concat(r.Etiquetas).Concat(recursos).Concat(r.Cobertura));
-        var f = new FacetasCatalogo(r.Movimento, r.Folhas, material, uso, recursos, lmin, lmax, amin, amax, texto);
+            .Concat(r.Etiquetas).Concat(recursos).Concat(r.Usos).Concat(r.Cobertura));
+        var f = new FacetasCatalogo(r.Movimento, r.Folhas, material, uso, recursos, r.Usos.ToList(), lmin, lmax, amin, amax, texto);
         return new ItemCatalogo(r.Id, CategoriaDoCatalogo(r), r.Categoria, r.Modelo, r.Grupo, r.Nome, r.Descricao, r.Cobertura.ToList(), f);
     }
 }

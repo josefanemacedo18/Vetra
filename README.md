@@ -15,17 +15,21 @@ Cada família gerada é um `.rfa` nativo, criado a partir do template oficial da
 
 ## Catálogo
 
-**191 famílias** na versão 1.1, cobrindo 100% dos itens de [`docs/catalogo.md`](docs/catalogo.md). Veja a **[galeria com a miniatura de cada família](docs/galeria.md)** e o índice detalhado em [`docs/receitas.md`](docs/receitas.md).
+**257 famílias** na versão 1.2, para todo tipo de imóvel (residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional, segurança e estilos históricos), cobrindo 100% dos itens de [`docs/catalogo.md`](docs/catalogo.md). Veja a **[galeria com a miniatura de cada família](docs/galeria.md)** e o índice detalhado em [`docs/receitas.md`](docs/receitas.md).
 
 | Grupo | Famílias | Exemplos |
 |---|---|---|
-| Portas | 59 | giro 1–4 folhas, vaivém, pivotante, correr (no vão, aparente, embutida, empilhável, elevar e correr), camarão 2 e 4 folhas, sanfonada, holandesa, com painel lateral, celeiro, balcão, vidro temperado, garagem, giratória 2/3/4 alas, automática, elevador, corta-fogo (PCF), acústica, blindada, cofre, portões, técnica, alçapão de piso/forro |
-| Janelas | 64 | fixa, panorâmica, vitrine, corta-fogo, correr 2/3/4/6, guilhotina, giro, maxim-ar (1, 2, 3 e sobreposta), basculante, fixa com basculante, vitrô, pivotante, oscilo-batente, venezianas, dobrável, canto, piso a teto, bay window 30°/45°/90°, bow window, arco pleno, arco abatido, redonda, rosácea, oval, trapezoidal, triangular, ogiva, lanceta, sobrancelha, meia-lua, sextavada, palladiana, clerestório, emergência, integrada com persiana, envidraçamento de sacada, segurança |
-| Claraboias | 35 | fixa, estrutural, basculantes (3 eixos), pivotante, projetante, deslizante, janela de telhado, modular, linear, lanternas, coberturas de átrio (2 e 4 águas), monitor de galpão, domos (circular, elíptico, poligonal, base quadrada), piramidais, shed, tubular, de piso, escotilha, exaustor de fumaça (SHEV), com persiana/brise, fachada inclinada |
-| Parede cortina | 18 | painéis de vidro, cego, spandrel, shadow box, com divisões, veneziana e com brise; janelas maxim-ar, correr, giro, fixa, basculante e oscilo-batente; portas 1 e 2 folhas, de correr, pivotante e automática |
-| Vãos | 15 | passagens retangular, em arco pleno, arco abatido e ogival; vãos de janela retangular, em arco e óculo; nichos retangular e em arco; passa-prato; grelha de ventilação; passagens de duto e de tubulação; vãos retangular e circular em laje/forro/telhado; **shaft multipavimento** (comando) |
+| Portas | 102 | giro 1–4 folhas, vaivém, pivotante, correr (no vão, aparente, embutida, empilhável, elevar e correr), camarão 2, 4 e 6 folhas, sanfonada, holandesa, com painel lateral, celeiro, balcão, vidro temperado, garagem, giratória 2/3/4 alas e detectora de metais, automática, elevador, corta-fogo (de giro e de correr), acústica, blindada, cofre, técnica, alçapão; **portões** (correr 1 e 2 folhas, autoportante, giro, pivotante automático, articulado, basculante, enrolar, industrial com postigo, cancela) e **fachadas de muro** (pilares, chapéu, cobertura, caixa de correio, interfone, conjunto garagem + social); entrada pivotante, com grade, storefront, serviço; enrolar transvision, tiras de PVC, porta rápida, guilhotina industrial, doca; hospitalar de leito, hermética, radiológica, frigorífica, sala limpa, sala de aula, **acessível NBR 9050**; cela, vidro blindado, hotel, comunicação entre quartos, vaivém inox; colonial, shoji, fusuma, ferro forjado, art déco |
+| Janelas | 76 | fixa, panorâmica, vitrine, corta-fogo, correr 2/3/4/6, guilhotina, giro, maxim-ar (1, 2, 3 e sobreposta), basculante, fixa com basculante, vitrô, pivotante, oscilo-batente, venezianas, dobrável, canto, piso a teto, bay window 30°/45°/90°, bow window, arco pleno, arco abatido, redonda, rosácea, oval, trapezoidal, triangular, ogiva, lanceta, sobrancelha, meia-lua, sextavada, palladiana, clerestório, emergência, integrada com persiana, envidraçamento de sacada, segurança; fita contínua, basculante industrial, veneziana industrial, guichê blindado com passa-documentos, sala de aula, limitador de abertura, persiana entre vidros, acústica, cela, colonial de guilhotina e de giro, treliça (rótula) |
+| Claraboias | 36 | fixa, estrutural, basculantes (3 eixos), pivotante, projetante, deslizante, janela de telhado, modular, linear, lanternas, coberturas de átrio (2 e 4 águas), monitor de galpão, domos (circular, elíptico, poligonal, base quadrada), piramidais, shed, tubular, de piso, escotilha, exaustor de fumaça (SHEV), com persiana/brise, fachada inclinada, abóbada zenital contínua |
+| Parede cortina | 22 | painéis de vidro, cego, spandrel, shadow box, com divisões, veneziana, com brise, structural glazing, pele de vidro com tampas, fotovoltaico (BIPV) e muxarabi; janelas maxim-ar, correr, giro, fixa, basculante e oscilo-batente; portas 1 e 2 folhas, de correr, pivotante e automática |
+| Vãos | 21 | passagens retangular, em arco pleno, arco abatido e ogival; vãos de janela retangular, em arco e óculo; nichos retangular e em arco; passa-prato; grelha de ventilação; passagens de duto e de tubulação; vãos retangular e circular em laje/forro/telhado; ar-condicionado; portinhola de inspeção; caixa de correspondência; nicho de medidores; portinhola pet; cobogó; **shaft multipavimento** (comando) |
 
-Variações como lado, sentido de abertura, bandeira, tipo de folha (lisa, visor, veneziada, vidro, almofadada, palheta, lambril, ripada, meio vidro), divisões de vidro, grade, tela, peitoril, guarnição, soleira, verga e contraverga, guarda-corpo, barra antipânico, mola aérea, motor e sensor são **parâmetros da família**, não arquivos separados.
+Variações como lado, sentido de abertura, bandeira, tipo de folha (lisa, visor, veneziada, vidro, almofadada, palheta, lambril, ripada, meio vidro), divisões de vidro, grade, tela, peitoril, guarnição, soleira, verga e contraverga, guarda-corpo, barra antipânico, mola aérea, motor e sensor são **parâmetros da família**, não arquivos separados. Na v1.2 entram também preenchimento de portão (barras, chapa cega, lambril, gradil, ripado), postigo, pilares de muro, chapa de proteção contra impacto e bate-maca.
+
+### Personalização
+
+Toda família é personalizável no gerador e depois no próprio Revit: **largura, altura, peitoril**, espessuras, folgas e posições são parâmetros cotados; cada parte tem seu **material** (folha, batente, vidro, ferragem, grade, pilar, proteção...); acessórios são ligados e desligados por parâmetros sim/não; e a tabela de tipos aceita quantos tipos forem necessários (ou um CSV).
 
 ## Estrutura
 
@@ -63,7 +67,7 @@ dotnet test tests/Vetra.Core.Tests
 ## Uso
 
 1. **Vetra › Gerar › Porta / Janela / Claraboia / Parede cortina** ou **Vetra › Vãos** abre o gerador filtrado. **Biblioteca** abre todos os modelos.
-2. Filtre por movimento, número de folhas, material, uso, recurso e faixa de largura (ou busque por palavra). A pré-visualização mostra elevação e planta em corte e acompanha os valores e o tipo selecionado.
+2. Filtre por movimento, número de folhas, material, **tipo de imóvel**, uso, recurso e faixa de largura (ou busque por palavra, como "hospital", "cela", "muro" ou "NBR 9050"). A pré-visualização mostra elevação e planta em corte e acompanha os valores e o tipo selecionado.
 3. Ajuste os parâmetros e a tabela de tipos (ou importe um CSV).
 4. **Validar** confere fórmulas, cotas e perfis em todos os tipos, antes de abrir o Revit.
 5. **Gerar família** cria o `.rfa`, testa a flexão de todos os tipos, salva e, se marcado, carrega no projeto.
@@ -71,7 +75,7 @@ dotnet test tests/Vetra.Core.Tests
 
 Outros comandos:
 
-- **Gerar catálogo**: gera as 130 famílias de uma vez.
+- **Gerar catálogo**: gera as 257 famílias de uma vez.
 - **De arquivo JSON**: gera a partir de especificações (exemplos em [`docs/exemplos`](docs/exemplos)).
 - **Validar família**: testa os tipos de uma família carregada.
 - **Relatório de tipos**: gera um CSV com todos os tipos Vetra do projeto.
@@ -100,9 +104,9 @@ Antes de chegar ao Revit, o validador do núcleo avalia todas as fórmulas em to
 
 | Item | Situação |
 |---|---|
-| Núcleo (fórmulas, 191 receitas, validação, JSON/CSV, miniaturas, traduções) | 414 testes automatizados passando |
+| Núcleo (fórmulas, 257 receitas, validação, JSON/CSV, miniaturas, traduções, tipos de imóvel) | 552 testes automatizados passando |
 | Cobertura do `docs/catalogo.md` (seções 1 a 5) | 100%, verificada por teste |
-| Miniaturas das 191 famílias | geradas e conferidas visualmente (ver galeria) |
+| Miniaturas das 257 famílias | geradas e conferidas visualmente (ver galeria) |
 | Add-in contra a API do Revit 2027 | compila sem erros e sem avisos (`net10.0-windows`) |
 | Execução dentro do Revit | **ainda não testada** (o ambiente de desenvolvimento não tem Revit) |
 
@@ -119,9 +123,10 @@ Pontos a conferir no primeiro teste no Revit 2027:
 3. **Claraboias**: usam o template baseado em face e tentam a categoria Janelas. Se o Revit não aceitar, ficam como Modelo genérico (registrado no relatório).
 4. **Formas com arcos e inclinações** (janelas especiais, domos, pirâmides, shed): o travamento de arestas e as cotas de raio são feitos por melhor esforço. Verifique no relatório quais formas ficaram sem travamento.
 5. **Recortes com vazio** (formas especiais, porta embutida, claraboias): o motor liga o vazio ao hospedeiro. Se não conseguir, mantém a abertura retangular do template e avisa.
-6. **Desempenho**: as famílias maiores (porta camarão de 4 folhas, correr empilhável de 6 folhas, janela de correr de 6 folhas) têm 200 a 250 planos e podem levar alguns minutos para gerar.
+6. **Desempenho**: as famílias maiores (portões de 2 folhas e conjunto de muro, com até ~370 planos por causa dos cinco preenchimentos; porta camarão de 4 e 6 folhas; correr empilhável de 6 folhas) podem levar alguns minutos para gerar.
 7. **Famílias baseadas em parede** (nichos e passagem de tubulação) e **vãos em laje**: confira se o recorte acompanha a face e a espessura da parede (o parâmetro de instância `Parede_Espessura` posiciona o nicho).
-8. **Parâmetros compartilhados**: o Vetra usa o arquivo `%AppData%\Vetra\Vetra_ParametrosCompartilhados.txt` durante a geração e restaura o arquivo original do Revit em seguida.
+8. **Cancela e alçapão**: são baseados em face e tentam a categoria Portas. Se o Revit não aceitar, ficam como Modelo genérico (registrado no relatório).
+9. **Parâmetros compartilhados**: o Vetra usa o arquivo `%AppData%\Vetra\Vetra_ParametrosCompartilhados.txt` durante a geração e restaura o arquivo original do Revit em seguida.
 
 Ao testar, envie o relatório exibido ao final da geração (também salvo como `.txt` na pasta de saída). Ele lista exatamente o que precisa de ajuste.
 

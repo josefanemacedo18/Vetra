@@ -108,6 +108,64 @@ Categorias no Revit:
 - Porta de correr empilhável (multi-slide)
 - Alçapão de piso e de forro (acesso técnico)
 
+### 1.15 Portões e fachada de muro
+- Portão social de pedestre
+- Preenchimentos: barras, chapa cega, lambril, gradil e ripado
+- Portão de correr de 2 folhas (abertura central)
+- Postigo (porta de pedestre) na folha do portão
+- Portão deslizante autoportante (sem trilho no piso)
+- Portão pivotante automático (motor de braço)
+- Portão articulado / sanfonado (painéis dobráveis)
+- Cancela de estacionamento (barreira de braço)
+- Portão industrial de correr com postigo
+- Portão social de muro com pilares, chapéu e cobertura
+- Caixa de correspondência e interfone no pilar
+- Portão de garagem de muro com pilares
+- Conjunto de muro: portão de garagem + portão social + pilares
+
+### 1.16 Portas de entrada e de fachada
+- Porta social pivotante de fachada com puxador vertical
+- Porta com grade de segurança externa
+- Porta de entrada envidraçada com laterais e bandeira (storefront)
+- Porta de serviço (cozinha / área de serviço)
+
+### 1.17 Portas comerciais e industriais
+- Porta de enrolar transvision (vazada) e microperfurada
+- Porta de vidro temperado de correr (kit aparente)
+- Cortina de tiras de PVC (passagem de empilhadeira e câmaras)
+- Porta rápida de lona (enrolar em PVC)
+- Porta guilhotina vertical industrial
+- Porta corta-fogo de correr (industrial, com contrapeso)
+- Porta de doca com abrigo, niveladora e para-choques
+- Porta dobrável de vidro (camarão de 6 folhas)
+
+### 1.18 Portas para saúde, educação e acessibilidade
+- Porta de leito hospitalar (folha e meia, visor, bate-maca)
+- Chapa de proteção contra impacto e faixa bate-maca (todas as portas)
+- Porta hermética de correr automática (centro cirúrgico)
+- Porta radiológica com blindagem de chumbo e visor plumbífero
+- Porta radiológica de correr
+- Porta de câmara frigorífica de giro (isotérmica)
+- Porta de câmara frigorífica de correr
+- Cortina de tiras de PVC opcional
+- Porta de sala limpa (faceada, com visor)
+- Porta de sala de aula (visor e proteção)
+- Porta acessível (NBR 9050: vão livre, puxador horizontal e proteção)
+
+### 1.19 Portas de segurança, hotelaria e estilos
+- Porta de cela em chapa com guichê de alimentação e visor
+- Porta de cela em grade (gradil de aço)
+- Porta de vidro blindado (agência bancária)
+- Porta giratória detectora de metais (bancos)
+- Porta de quarto de hotel (corta-fogo, acústica, olho mágico)
+- Porta de comunicação entre quartos (duas folhas costas com costas)
+- Porta vaivém inox com visor (cozinha industrial)
+- Porta colonial almofadada de 2 folhas com bandeira
+- Porta shoji de correr (treliça kumiko)
+- Porta fusuma de correr (painel opaco)
+- Porta de ferro forjado com vidro (arabescos)
+- Porta art déco (frisos escalonados)
+
 ---
 
 ## 2. Janelas
@@ -227,6 +285,22 @@ Categorias no Revit:
 - Envidraçamento de sacada (cortina de vidro)
 - Guarda-corpo de vidro (balcão francês)
 
+### 2.18 Janelas comerciais, industriais e institucionais
+- Janela em fita contínua (faixa horizontal)
+- Janela basculante industrial (galpão, com haste de acionamento)
+- Veneziana industrial de ventilação (3 módulos)
+- Guichê / bilheteria blindada com passa-documentos e fala-escuta
+- Janela de sala de aula (correr com bandeira basculante)
+- Janela com limitador de abertura (saúde, educação, hotelaria)
+- Janela com persiana entre vidros (hospitalar / corporativa)
+- Janela acústica (vidro laminado duplo)
+
+### 2.19 Janelas de segurança e de estilos
+- Janela de cela gradeada (seteira)
+- Janela colonial de guilhotina com pinázios
+- Janela colonial de giro com pinázios e escuros internos
+- Janela com treliça de madeira (rótula / muxarabi)
+
 ---
 
 ## 3. Claraboias
@@ -318,6 +392,9 @@ Categorias no Revit:
 - Domo de base quadrada
 - Janela de telhado de pivô central (roof window)
 
+### 3.17 Abóbadas e coberturas industriais
+- Abóbada zenital contínua (sem paredes, policarbonato)
+
 ---
 
 ## 4. Parede cortina
@@ -333,6 +410,10 @@ Categorias no Revit:
 - Porta de correr para parede cortina
 - Porta pivotante para parede cortina
 - Porta automática para parede cortina
+- Painel structural glazing (vidro colado, sem tampas)
+- Painel pele de vidro com tampas (capas) externas
+- Painel fotovoltaico integrado (BIPV)
+- Painel muxarabi (treliça de madeira)
 
 ---
 
@@ -367,6 +448,14 @@ Categorias no Revit:
 ### 5.6 Verga e contraverga
 - Verga sobre o vão (transpasse paramétrico)
 - Contraverga sob o vão
+
+### 5.7 Vãos de serviço e de fachada de muro
+- Vão para ar-condicionado com suporte e dreno
+- Portinhola de inspeção (shaft e registros)
+- Caixa de correspondência embutida no muro
+- Nicho de medidores (padrão de entrada) com portinhola e visor
+- Portinhola pet (aba vaivém)
+- Vão com cobogó (elemento vazado)
 
 ---
 
@@ -409,6 +498,15 @@ Categorias no Revit:
 - Fabricante, modelo, código e URL do produto
 - Parâmetros compartilhados com GUID estável (tabelas e etiquetas)
 
+### 6.7 Tipo de imóvel
+- Cada família indica os tipos de imóvel em que é usual: residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional e público, segurança (bancos e prisional), histórico e estilos
+- O gerador filtra o catálogo por tipo de imóvel, e o parâmetro `Usos_Indicados` leva a indicação para as tabelas
+
+### 6.8 Personalização (vale para todas as famílias)
+- Largura, altura, peitoril, espessuras e folgas são parâmetros; tipos novos podem ser criados na tabela de tipos ou importados por CSV
+- Cada parte tem seu parâmetro de material (folha, batente, vidro, ferragem, grade, pilar, proteção...)
+- Tipo de folha, preenchimento de portão, bandeira, visor, grade, tela, proteção contra impacto, bate-maca, pilares e acessórios são ligados ou desligados por parâmetro
+
 ---
 
 ## 7. Decisões
@@ -433,3 +531,17 @@ Categorias no Revit:
 - Vãos e aberturas no Revit: [Autodesk — openings](https://help.autodesk.com/cloudhelp/2022/ENU/RevitLT-ArchDes/files/GUID-EDD89181-EC92-4191-8E53-BC7881826F73.htm), [Fórum Autodesk — nicho](https://forums.autodesk.com/t5/revit-architecture-forum/wall-niche-family/m-p/9564112), [Sienge — shaft](https://www.sienge.com.br/blog/o-que-e-shaft-e-como-e-utilizado/)
 - Verga e contraverga: [Sienge](https://sienge.com.br/blog/vergas-contravergas-cinta-de-amarracao/), [SINAPI](https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA.pdf)
 - Classificação: [OmniClass tabela 23 (NIBS)](https://www.nibs.org/files/pdfs/nbimsv3/NBIMS-US_V3_2.4.4.6_Omniclass_Table_23_Products.pdf), [UNIFORMAT II (NIST)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication841.pdf), [NBR 15965 (CBIC)](https://cbic.org.br/wp-content/uploads/2024/08/240826-cbic-apresentacao-do-sistema-15965-joao-gaspar-1.pdf)
+
+## Fontes da pesquisa (versão 1.2)
+
+- Portões residenciais e industriais (deslizante, pivotante, basculante, articulado): [Garen — tipos de portão](https://garen.com.br/blog/tipos-de-portao), [AECweb — portões industriais](https://www.aecweb.com.br/produto/portoes-industriais-sp-portoes/45390), [AECweb — portões de alumínio](https://www.aecweb.com.br/produto/portoes-de-aluminio-newport/45985), [AECweb — portão pivotante](https://www.aecweb.com.br/produto/portoes-pivotantes/65001), [ArchiExpo — portas autoportantes](https://www.archiexpo.com/pt/fabricante-arquitetura-design/porta-industrial-autoportante-59448.html), [AECweb — cancelas automáticas](https://www.aecweb.com.br/produto/cancelas-automaticas/10332)
+- Portas industriais e logística: [AECweb — porta rápida industrial](https://www.aecweb.com.br/produto/porta-rapida-industrial/21884), [AECweb — Dock-Flex](https://www.aecweb.com.br/produto/porta-rapida-automatica-dock-flex/57016), [AECweb — niveladora de doca](https://www.aecweb.com.br/produto/niveladora-de-doca/49590), [AECweb — abrigo de doca](https://www.aecweb.com.br/produto/abrigo-de-doca-rayflex/47563), [Megadoors — transvision](https://www.aecweb.com.br/empresa/megadoors/27557/produtos/1)
+- Câmaras frigoríficas: [AECweb — porta de correr frigorífica](https://www.aecweb.com.br/produto/porta-de-correr-frigorifica-cf/37622), [AECweb — portas isotérmicas](https://www.aecweb.com.br/produto/portas-isotermicas/15780), [AECweb — porta frigorífica giratória](https://www.aecweb.com.br/produto/porta-frigorifica-giratoria-com-chave/37623), [UBI — estudo de infiltração](https://ubibliorum.ubi.pt/bitstreams/efc0aa9c-655b-4d9e-a168-e89b3d246be9/download)
+- Saúde (radiologia e centro cirúrgico): [AECweb — porta radiológica](https://www.aecweb.com.br/produto/porta-radiologica/50174), [MedicalExpo — portas de radiologia](https://www.medicalexpo.com/pt/fabricante-medico/porta-servico-radiologia-16515.html), [Grupsa — porta de proteção HS-201](https://www.medicalexpo.com/pt/prod/grupsa/product-79432-805002.html), [Ebserh — manual de revestimentos](https://www.gov.br/hubrasil/pt-br/acesso-a-informacao/institucional/legislacao-e-normas/legislacao-e-normas-de-infraestrutura/manual-de-especificacao-de-materiais-de-revestimento-em-hosptais-universitarios.pdf/@@download/file)
+- Acessibilidade (NBR 9050): [Prefeitura de Macaé — orientações](https://www.macae.rj.gov.br/midia/uploads/file/Acessibilidade-orienta%C3%A7%C3%B5es-revisado-2017.pdf), [IFB — especificação de reforma](https://www.ifb.edu.br/attachments/article/19154/4-Administrativo_6-6_07-08-2018.pdf)
+- Hotelaria e corta-fogo acústica: [AECweb — Portaro corta-fogo](https://www.aecweb.com.br/produto/portaro-corta-fogo/31730), [AECweb — corta-fogo 30 min 33 dB](https://www.aecweb.com.br/produto/porta-corta-fogo-30min-ac33db/25563), [AECweb — corta-fogo customizada](https://www.aecweb.com.br/produto/porta-corta-fogo-customizada/34941)
+- Arquitetura penal: [UnB — Manual de Arquitetura Penal](https://repositorio.unb.br/bitstream/10482/51792/1/LIVRO_ManualArquiteturaPenal.pdf), [CNPCP — Resolução nº 3/2005](https://www.gov.br/senappen/pt-br/composicao/cnpcp/resolucoes/2005/resolucaono03de23desetembrode2005.pdf)
+- Esquadrias coloniais (rótulas, treliças, muxarabi): [Anais do Museu Paulista](https://revistas.usp.br/anaismp/article/download/184564/212864/751015), [Redalyc — muxarabi](https://www.redalyc.org/journal/273/27383019003/27383019003.epub)
+- Shoji e fusuma: [Wikipedia — Shoji](https://en.wikipedia.org/wiki/Shoji), [Wikipedia — Fusuma](https://EN.wikipedia.com/wiki/Fusuma), [Japan Visitor — fusuma](https://www.japanvisitor.com/plan-your-trip/to-know/understanding-japan/fusuma-the-sliding-panels)
+- Fachadas (pele de vidro, structural glazing, unitizada, BIPV): [UTFPR — fachadas de vidro](https://riut.utfpr.edu.br/jspui/bitstream/1/19180/1/CT_GEOB_XXII_2016_03.pdf), [Poli-USP — fotovoltaico em fachadas](https://poli-integra.poli.usp.br/wp-content/uploads/2022/11/2019_Alvaro-Lucatelli-Russi-de-Moraes.pdf), [TU Wien — produtos BIPV](https://repositum.tuwien.at/bitstream/20.500.12708/211166/2/Frontini-2024-BIPV%20products-vor.pdf)
+- Janelas basculantes e industriais: [Sienge — janela basculante](https://sienge.com.br/blog/janela-basculante-o-que-e/), [Sienge — tipos de esquadrias](https://www.sienge.com.br/blog/tipos-de-esquadrias/)

@@ -21,13 +21,22 @@ public static class Ampliacao
 
     internal static ReceitaBuilder Camarao(string id, string nome, int folhas)
     {
-        var b = Portas.Base(id, nome, "Porta camarão", folhas == 2
-                ? "Porta camarão: duas folhas articuladas que se dobram para um lado, sem ocupar o raio de giro."
-                : "Porta camarão de quatro folhas: dois pares articulados com abertura central.",
-            ModeloFamilia.Porta, folhas == 2 ? 800 : 1600);
+        var b = Portas.Base(id, nome, "Porta camarão", folhas switch
+            {
+                2 => "Porta camarão: duas folhas articuladas que se dobram para um lado, sem ocupar o raio de giro.",
+                4 => "Porta camarão de quatro folhas: dois pares articulados com abertura central.",
+                _ => $"Porta dobrável de vidro com {folhas} folhas articuladas aos pares (abre o vão inteiro para varanda, área gourmet ou loja).",
+            },
+            ModeloFamilia.Porta, folhas switch { 2 => 800, 4 => 1600, _ => 3600 });
         b.Comprimento("Sanfona_Profundidade", 250, grupo: GrupoParametro.Construcao, descricao: "Profundidade do símbolo de dobra em planta.")
          .Padrao("Dobradicas", 0).Padrao("Tipo_Folha", 7).Padrao("Folha_Espessura", 25).Padrao("Guarnicao", 0)
          .PadraoTexto("Material_Folha", "Alumínio branco").PadraoTexto("Material_Batente", "Alumínio branco");
+        if (folhas > 4)
+        {
+            Portas.FolhasBasicas(b);
+            b.Padrao("Tipo_Folha", 4).Padrao("Altura", 2400).Padrao("Folha_Espessura", 45).Padrao("Montante_Folha", 70)
+             .PadraoTexto("Material_Folha", "Alumínio anodizado").PadraoTexto("Material_Batente", "Alumínio anodizado").PadraoTexto("Uso", "Externa");
+        }
         b.Meta("Dobrável (camarão)", folhas, "camarão", "bifold", "dobrável", "lambril", "palheta");
         var q = Portas.Planos(b);
         Portas.Batente(b, q);
@@ -41,13 +50,14 @@ public static class Ampliacao
             var c = k == folhas - 1 ? bordas[^1] : b.X(bordas[k + 1], "-Folga / 2");
             var dob = k % 2 == 0 ? Dobradica.Esquerda : Dobradica.Direita;
             var r = new RetXZ(a, c, q.ZL0, q.ZL1);
-            Portas.Folha(b, $"Folha {k + 1}", r, q.YF0, q.YF1, dob, ocultarPlanta: true, dobradicas: false);
+            Portas.Folha(b, $"Folha {k + 1}", r, q.YF0, q.YF1, dob, ocultarPlanta: true, dobradicas: false, extras: folhas <= 4);
             b.SimboloAbertura($"Abertura folha {k + 1}", r, TipoFolha.Giro, dob, null);
         }
         // pares dobrados em planta: "V" com vértice na articulação
         for (var p = 0; p < folhas; p += 2)
             b.Simbolo($"Dobra par {p / 2 + 1}", VistaSimbolo.Planta, Contorno.Em(bordas[p], q.YF0).Linha(bordas[p + 1], yz).Linha(bordas[p + 2], q.YF0));
-        b.TipoMedidas().TipoMedidas(("Largura", folhas == 2 ? 700 : 1400)).TipoMedidas(("Largura", folhas == 2 ? 900 : 1800));
+        var lg = folhas switch { 2 => 800, 4 => 1600, _ => 3600 };
+        b.TipoMedidas().TipoMedidas(("Largura", lg - lg / 8)).TipoMedidas(("Largura", lg + lg / 8));
         return b;
     }
 
@@ -64,7 +74,7 @@ public static class Ampliacao
         var inf = new RetXZ(q.XL0, q.XL1, q.ZL0, b.Z(zd, "-Folga / 2"));
         var sup = new RetXZ(q.XL0, q.XL1, b.Z(zd, "Folga / 2"), q.ZL1);
         Portas.Folha(b, "Meia-folha inferior", inf, q.YF0, q.YF1, Dobradica.Esquerda, ocultarPlanta: true, visor: false);
-        Portas.Folha(b, "Meia-folha superior", sup, q.YF0, q.YF1, Dobradica.Esquerda, ocultarPlanta: true);
+        Portas.Folha(b, "Meia-folha superior", sup, q.YF0, q.YF1, Dobradica.Esquerda, ocultarPlanta: true, protecao: false);
         b.SimboloGiroPlanta("Giro", q.XL0, q.XL1, q.YF0, true, null);
         b.SimboloAbertura("Abertura inferior", inf, TipoFolha.Giro, Dobradica.Esquerda, null);
         b.SimboloAbertura("Abertura superior", sup, TipoFolha.Giro, Dobradica.Esquerda, null);
@@ -72,15 +82,17 @@ public static class Ampliacao
         return b;
     }
 
-    internal static ReceitaBuilder ComLaterais(int laterais)
+    internal static ReceitaBuilder ComLaterais(int laterais, string? id = null, string? nome = null, string? descricao = null, string? grupo = null,
+        Action<ReceitaBuilder>? ajustes = null)
     {
-        var id = laterais == 1 ? "POR-LAT-1" : "POR-LAT-2";
-        var b = Portas.Base(id, laterais == 1 ? "Vetra Porta com Painel Lateral" : "Vetra Porta com Dois Painéis Laterais", "Porta com painel lateral",
-            "Porta de giro com painel lateral fixo (vidro ou cheio) no mesmo batente; bandeira opcional sobre o conjunto.", ModeloFamilia.Porta,
+        id ??= laterais == 1 ? "POR-LAT-1" : "POR-LAT-2";
+        var b = Portas.Base(id, nome ?? (laterais == 1 ? "Vetra Porta com Painel Lateral" : "Vetra Porta com Dois Painéis Laterais"), grupo ?? "Porta com painel lateral",
+            descricao ?? "Porta de giro com painel lateral fixo (vidro ou cheio) no mesmo batente; bandeira opcional sobre o conjunto.", ModeloFamilia.Porta,
             laterais == 1 ? 1300 : 1800);
         b.Comprimento("Lateral_Largura", 400, coluna: true, descricao: "Largura de cada painel lateral.")
          .SimNao("Lateral_Vidro", true, "Painel lateral de vidro (senão, painel cheio).")
          .Padrao("Tipo_Folha", 4).PadraoTexto("Uso", "Externa");
+        ajustes?.Invoke(b);
         b.Meta("Giro", 1, "sidelight", "painel lateral", "visor lateral");
         var q = Portas.Planos(b);
         Portas.Batente(b, q);
@@ -109,7 +121,8 @@ public static class Ampliacao
         Portas.Folha(b, "Folha", rf, q.YF0, q.YF1, Dobradica.Esquerda, ocultarPlanta: true);
         b.SimboloGiroPlanta("Giro", xl0, xl1, q.YF0, true, null);
         b.SimboloAbertura("Abertura", rf, TipoFolha.Giro, Dobradica.Esquerda, null);
-        b.TipoMedidas().TipoMedidas(("Largura", laterais == 1 ? 1500 : 2200));
+        var lg = b.AvaliarPadrao().Numero("Largura");
+        b.TipoMedidas().TipoMedidas(("Largura", lg + (laterais == 1 ? 200 : 400)));
         return b;
     }
 

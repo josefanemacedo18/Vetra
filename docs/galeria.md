@@ -3,7 +3,7 @@
 > Gerada por `dotnet run --project tools/GerarDoc`. Elevação vista do lado interno e planta em corte (portas a 1,20 m, janelas a meia altura).
 > Claraboias e vãos em laje: vista lateral e planta de topo. Linhas tracejadas vermelhas: recortes (vazios) e símbolos de abertura.
 
-## Portas (59)
+## Portas (102)
 
 | | |
 |---|---|
@@ -36,9 +36,30 @@
 | <img src="miniaturas/POR-ACU.svg" width="420" alt="Vetra Porta Acústica"><br>**Porta Acústica** `POR-ACU` | <img src="miniaturas/POR-CEL-1.svg" width="420" alt="Vetra Porta Celeiro 1 Folha"><br>**Porta Celeiro 1 Folha** `POR-CEL-1` |
 | <img src="miniaturas/POR-CEL-2.svg" width="420" alt="Vetra Porta Celeiro 2 Folhas"><br>**Porta Celeiro 2 Folhas** `POR-CEL-2` | <img src="miniaturas/POR-ELC-2.svg" width="420" alt="Vetra Porta Elevar e Correr 2 Folhas"><br>**Porta Elevar e Correr 2 Folhas** `POR-ELC-2` |
 | <img src="miniaturas/POR-ELC-4.svg" width="420" alt="Vetra Porta Elevar e Correr 4 Folhas"><br>**Porta Elevar e Correr 4 Folhas** `POR-ELC-4` | <img src="miniaturas/POR-EMP-6.svg" width="420" alt="Vetra Porta de Correr Empilhável 6 Folhas"><br>**Porta de Correr Empilhável 6 Folhas** `POR-EMP-6` |
-| <img src="miniaturas/POR-ALC.svg" width="420" alt="Vetra Alçapão de Inspeção"><br>**Alçapão de Inspeção** `POR-ALC` |  |
+| <img src="miniaturas/POR-ALC.svg" width="420" alt="Vetra Alçapão de Inspeção"><br>**Alçapão de Inspeção** `POR-ALC` | <img src="miniaturas/POR-PTA-PED.svg" width="420" alt="Vetra Portão Social de Pedestre"><br>**Portão Social de Pedestre** `POR-PTA-PED` |
+| <img src="miniaturas/POR-PTA-COR2.svg" width="420" alt="Vetra Portão de Correr 2 Folhas"><br>**Portão de Correr 2 Folhas** `POR-PTA-COR2` | <img src="miniaturas/POR-PTA-AUT.svg" width="420" alt="Vetra Portão Deslizante Autoportante"><br>**Portão Deslizante Autoportante** `POR-PTA-AUT` |
+| <img src="miniaturas/POR-PTA-PIV.svg" width="420" alt="Vetra Portão Pivotante Automático 2 Folhas"><br>**Portão Pivotante Automático 2 Folhas** `POR-PTA-PIV` | <img src="miniaturas/POR-PTA-ART.svg" width="420" alt="Vetra Portão Articulado (Sanfonado)"><br>**Portão Articulado (Sanfonado)** `POR-PTA-ART` |
+| <img src="miniaturas/POR-PTA-CAN.svg" width="420" alt="Vetra Cancela de Estacionamento"><br>**Cancela de Estacionamento** `POR-PTA-CAN` | <img src="miniaturas/POR-PTA-IND.svg" width="420" alt="Vetra Portão Industrial de Correr com Postigo"><br>**Portão Industrial de Correr com Postigo** `POR-PTA-IND` |
+| <img src="miniaturas/POR-MUR-SOC.svg" width="420" alt="Vetra Portão Social de Muro com Pilares"><br>**Portão Social de Muro com Pilares** `POR-MUR-SOC` | <img src="miniaturas/POR-MUR-GAR.svg" width="420" alt="Vetra Portão de Garagem de Muro com Pilares"><br>**Portão de Garagem de Muro com Pilares** `POR-MUR-GAR` |
+| <img src="miniaturas/POR-MUR-CNJ.svg" width="420" alt="Vetra Conjunto de Muro Garagem e Social"><br>**Conjunto de Muro Garagem e Social** `POR-MUR-CNJ` | <img src="miniaturas/POR-FAC-PIV.svg" width="420" alt="Vetra Porta Social Pivotante de Fachada"><br>**Porta Social Pivotante de Fachada** `POR-FAC-PIV` |
+| <img src="miniaturas/POR-FAC-GRA.svg" width="420" alt="Vetra Porta com Grade de Segurança Externa"><br>**Porta com Grade de Segurança Externa** `POR-FAC-GRA` | <img src="miniaturas/POR-FAC-VLT.svg" width="420" alt="Vetra Porta de Entrada Envidraçada com Laterais"><br>**Porta de Entrada Envidraçada com Laterais** `POR-FAC-VLT` |
+| <img src="miniaturas/POR-FAC-SER.svg" width="420" alt="Vetra Porta de Serviço"><br>**Porta de Serviço** `POR-FAC-SER` | <img src="miniaturas/POR-ENR-TRV.svg" width="420" alt="Vetra Porta de Enrolar Transvision"><br>**Porta de Enrolar Transvision** `POR-ENR-TRV` |
+| <img src="miniaturas/POR-VID-COR.svg" width="420" alt="Vetra Porta de Vidro Temperado de Correr"><br>**Porta de Vidro Temperado de Correr** `POR-VID-COR` | <img src="miniaturas/POR-PVC-TIR.svg" width="420" alt="Vetra Cortina de Tiras de PVC"><br>**Cortina de Tiras de PVC** `POR-PVC-TIR` |
+| <img src="miniaturas/POR-RAP.svg" width="420" alt="Vetra Porta Rápida de Lona"><br>**Porta Rápida de Lona** `POR-RAP` | <img src="miniaturas/POR-GUI-IND.svg" width="420" alt="Vetra Porta Guilhotina Industrial"><br>**Porta Guilhotina Industrial** `POR-GUI-IND` |
+| <img src="miniaturas/POR-PCF-COR.svg" width="420" alt="Vetra Porta Corta-Fogo de Correr"><br>**Porta Corta-Fogo de Correr** `POR-PCF-COR` | <img src="miniaturas/POR-DOC.svg" width="420" alt="Vetra Porta de Doca com Abrigo e Niveladora"><br>**Porta de Doca com Abrigo e Niveladora** `POR-DOC` |
+| <img src="miniaturas/POR-CAM-6.svg" width="420" alt="Vetra Porta Camarão de Vidro 6 Folhas"><br>**Porta Camarão de Vidro 6 Folhas** `POR-CAM-6` | <img src="miniaturas/POR-HOS-LEI.svg" width="420" alt="Vetra Porta Hospitalar de Leito"><br>**Porta Hospitalar de Leito** `POR-HOS-LEI` |
+| <img src="miniaturas/POR-HOS-HER.svg" width="420" alt="Vetra Porta Hermética de Correr"><br>**Porta Hermética de Correr** `POR-HOS-HER` | <img src="miniaturas/POR-HOS-RX.svg" width="420" alt="Vetra Porta Radiológica"><br>**Porta Radiológica** `POR-HOS-RX` |
+| <img src="miniaturas/POR-HOS-RXC.svg" width="420" alt="Vetra Porta Radiológica de Correr"><br>**Porta Radiológica de Correr** `POR-HOS-RXC` | <img src="miniaturas/POR-FRI-GIR.svg" width="420" alt="Vetra Porta Frigorífica de Giro"><br>**Porta Frigorífica de Giro** `POR-FRI-GIR` |
+| <img src="miniaturas/POR-FRI-COR.svg" width="420" alt="Vetra Porta Frigorífica de Correr"><br>**Porta Frigorífica de Correr** `POR-FRI-COR` | <img src="miniaturas/POR-SLI.svg" width="420" alt="Vetra Porta de Sala Limpa"><br>**Porta de Sala Limpa** `POR-SLI` |
+| <img src="miniaturas/POR-ESC.svg" width="420" alt="Vetra Porta de Sala de Aula"><br>**Porta de Sala de Aula** `POR-ESC` | <img src="miniaturas/POR-ACE.svg" width="420" alt="Vetra Porta Acessível NBR 9050"><br>**Porta Acessível NBR 9050** `POR-ACE` |
+| <img src="miniaturas/POR-PRI-CHA.svg" width="420" alt="Vetra Porta de Cela em Chapa"><br>**Porta de Cela em Chapa** `POR-PRI-CHA` | <img src="miniaturas/POR-PRI-GRA.svg" width="420" alt="Vetra Porta de Cela em Grade"><br>**Porta de Cela em Grade** `POR-PRI-GRA` |
+| <img src="miniaturas/POR-BLI-VID.svg" width="420" alt="Vetra Porta de Vidro Blindado"><br>**Porta de Vidro Blindado** `POR-BLI-VID` | <img src="miniaturas/POR-GRT-DET.svg" width="420" alt="Vetra Porta Giratória Detectora de Metais"><br>**Porta Giratória Detectora de Metais** `POR-GRT-DET` |
+| <img src="miniaturas/POR-HOT-QUA.svg" width="420" alt="Vetra Porta de Quarto de Hotel"><br>**Porta de Quarto de Hotel** `POR-HOT-QUA` | <img src="miniaturas/POR-HOT-CON.svg" width="420" alt="Vetra Porta de Comunicação entre Quartos"><br>**Porta de Comunicação entre Quartos** `POR-HOT-CON` |
+| <img src="miniaturas/POR-VAI-INX.svg" width="420" alt="Vetra Porta Vaivém Inox com Visor"><br>**Porta Vaivém Inox com Visor** `POR-VAI-INX` | <img src="miniaturas/POR-COL-ALM.svg" width="420" alt="Vetra Porta Colonial Almofadada 2 Folhas"><br>**Porta Colonial Almofadada 2 Folhas** `POR-COL-ALM` |
+| <img src="miniaturas/POR-SHO.svg" width="420" alt="Vetra Porta Shoji"><br>**Porta Shoji** `POR-SHO` | <img src="miniaturas/POR-FUS.svg" width="420" alt="Vetra Porta Fusuma"><br>**Porta Fusuma** `POR-FUS` |
+| <img src="miniaturas/POR-FER.svg" width="420" alt="Vetra Porta de Ferro Forjado com Vidro"><br>**Porta de Ferro Forjado com Vidro** `POR-FER` | <img src="miniaturas/POR-ART.svg" width="420" alt="Vetra Porta Art Déco"><br>**Porta Art Déco** `POR-ART` |
 
-## Janelas (64)
+## Janelas (76)
 
 | | |
 |---|---|
@@ -74,8 +95,14 @@
 | <img src="miniaturas/JAN-GIR-PER.svg" width="420" alt="Vetra Janela Integrada de Giro com Persiana"><br>**Janela Integrada de Giro com Persiana** `JAN-GIR-PER` | <img src="miniaturas/JAN-MAX-3.svg" width="420" alt="Vetra Janela Maxim-Ar 3 Folhas"><br>**Janela Maxim-Ar 3 Folhas** `JAN-MAX-3` |
 | <img src="miniaturas/JAN-MAX-V.svg" width="420" alt="Vetra Janela Maxim-Ar Dupla Vertical"><br>**Janela Maxim-Ar Dupla Vertical** `JAN-MAX-V` | <img src="miniaturas/JAN-FIX-BAS.svg" width="420" alt="Vetra Janela Fixa com Basculante"><br>**Janela Fixa com Basculante** `JAN-FIX-BAS` |
 | <img src="miniaturas/JAN-DOB.svg" width="420" alt="Vetra Janela Dobrável 4 Folhas"><br>**Janela Dobrável 4 Folhas** `JAN-DOB` | <img src="miniaturas/JAN-ENV.svg" width="420" alt="Vetra Envidraçamento de Sacada"><br>**Envidraçamento de Sacada** `JAN-ENV` |
+| <img src="miniaturas/JAN-FIT.svg" width="420" alt="Vetra Janela em Fita Contínua"><br>**Janela em Fita Contínua** `JAN-FIT` | <img src="miniaturas/JAN-BAS-IND.svg" width="420" alt="Vetra Janela Basculante Industrial"><br>**Janela Basculante Industrial** `JAN-BAS-IND` |
+| <img src="miniaturas/JAN-VEN-IND.svg" width="420" alt="Vetra Veneziana Industrial 3 Módulos"><br>**Veneziana Industrial 3 Módulos** `JAN-VEN-IND` | <img src="miniaturas/JAN-GUI-BLI.svg" width="420" alt="Vetra Guichê Blindado com Passa-Documentos"><br>**Guichê Blindado com Passa-Documentos** `JAN-GUI-BLI` |
+| <img src="miniaturas/JAN-ESC.svg" width="420" alt="Vetra Janela de Sala de Aula"><br>**Janela de Sala de Aula** `JAN-ESC` | <img src="miniaturas/JAN-LIM.svg" width="420" alt="Vetra Janela com Limitador de Abertura"><br>**Janela com Limitador de Abertura** `JAN-LIM` |
+| <img src="miniaturas/JAN-PEV.svg" width="420" alt="Vetra Janela com Persiana entre Vidros"><br>**Janela com Persiana entre Vidros** `JAN-PEV` | <img src="miniaturas/JAN-ACU.svg" width="420" alt="Vetra Janela Acústica"><br>**Janela Acústica** `JAN-ACU` |
+| <img src="miniaturas/JAN-PRI.svg" width="420" alt="Vetra Janela de Cela Gradeada"><br>**Janela de Cela Gradeada** `JAN-PRI` | <img src="miniaturas/JAN-COL-GUI.svg" width="420" alt="Vetra Janela Colonial de Guilhotina"><br>**Janela Colonial de Guilhotina** `JAN-COL-GUI` |
+| <img src="miniaturas/JAN-COL-GIR.svg" width="420" alt="Vetra Janela Colonial de Giro com Escuros"><br>**Janela Colonial de Giro com Escuros** `JAN-COL-GIR` | <img src="miniaturas/JAN-TRE.svg" width="420" alt="Vetra Janela com Treliça (Rótula)"><br>**Janela com Treliça (Rótula)** `JAN-TRE` |
 
-## Claraboias (35)
+## Claraboias (36)
 
 | | |
 |---|---|
@@ -96,9 +123,9 @@
 | <img src="miniaturas/CLA-ESC.svg" width="420" alt="Vetra Escotilha de Acesso ao Telhado"><br>**Escotilha de Acesso ao Telhado** `CLA-ESC` | <img src="miniaturas/CLA-FUM.svg" width="420" alt="Vetra Exaustor de Fumaça"><br>**Exaustor de Fumaça** `CLA-FUM` |
 | <img src="miniaturas/CLA-ATR-2A.svg" width="420" alt="Vetra Cobertura de Átrio Duas Águas"><br>**Cobertura de Átrio Duas Águas** `CLA-ATR-2A` | <img src="miniaturas/CLA-ATR-4A.svg" width="420" alt="Vetra Cobertura de Átrio Quatro Águas"><br>**Cobertura de Átrio Quatro Águas** `CLA-ATR-4A` |
 | <img src="miniaturas/CLA-MON.svg" width="420" alt="Vetra Monitor de Galpão"><br>**Monitor de Galpão** `CLA-MON` | <img src="miniaturas/CLA-DOM-Q.svg" width="420" alt="Vetra Domo de Base Quadrada"><br>**Domo de Base Quadrada** `CLA-DOM-Q` |
-| <img src="miniaturas/CLA-JTE.svg" width="420" alt="Vetra Janela de Telhado Pivotante"><br>**Janela de Telhado Pivotante** `CLA-JTE` |  |
+| <img src="miniaturas/CLA-JTE.svg" width="420" alt="Vetra Janela de Telhado Pivotante"><br>**Janela de Telhado Pivotante** `CLA-JTE` | <img src="miniaturas/CLA-ABO.svg" width="420" alt="Vetra Abóbada Zenital Contínua"><br>**Abóbada Zenital Contínua** `CLA-ABO` |
 
-## Parede cortina (18)
+## Parede cortina (22)
 
 | | |
 |---|---|
@@ -111,8 +138,10 @@
 | <img src="miniaturas/COR-PNL-BRI.svg" width="420" alt="Vetra Painel Cortina com Brise"><br>**Painel Cortina com Brise** `COR-PNL-BRI` | <img src="miniaturas/COR-JAN-BAS.svg" width="420" alt="Vetra Janela Basculante para Cortina"><br>**Janela Basculante para Cortina** `COR-JAN-BAS` |
 | <img src="miniaturas/COR-JAN-OSC.svg" width="420" alt="Vetra Janela Oscilo-Batente para Cortina"><br>**Janela Oscilo-Batente para Cortina** `COR-JAN-OSC` | <img src="miniaturas/COR-POR-COR.svg" width="420" alt="Vetra Porta de Correr para Cortina"><br>**Porta de Correr para Cortina** `COR-POR-COR` |
 | <img src="miniaturas/COR-POR-PIV.svg" width="420" alt="Vetra Porta Pivotante para Cortina"><br>**Porta Pivotante para Cortina** `COR-POR-PIV` | <img src="miniaturas/COR-POR-AUT.svg" width="420" alt="Vetra Porta Automática para Cortina"><br>**Porta Automática para Cortina** `COR-POR-AUT` |
+| <img src="miniaturas/COR-PNL-SSG.svg" width="420" alt="Vetra Painel Structural Glazing"><br>**Painel Structural Glazing** `COR-PNL-SSG` | <img src="miniaturas/COR-PNL-PV.svg" width="420" alt="Vetra Painel Pele de Vidro com Tampas"><br>**Painel Pele de Vidro com Tampas** `COR-PNL-PV` |
+| <img src="miniaturas/COR-PNL-BIPV.svg" width="420" alt="Vetra Painel Fotovoltaico BIPV"><br>**Painel Fotovoltaico BIPV** `COR-PNL-BIPV` | <img src="miniaturas/COR-PNL-MUX.svg" width="420" alt="Vetra Painel Muxarabi"><br>**Painel Muxarabi** `COR-PNL-MUX` |
 
-## Vãos (15)
+## Vãos (21)
 
 | | |
 |---|---|
@@ -123,5 +152,8 @@
 | <img src="miniaturas/VAO-NIC-ARC.svg" width="420" alt="Vetra Nicho em Arco"><br>**Nicho em Arco** `VAO-NIC-ARC` | <img src="miniaturas/VAO-PPR.svg" width="420" alt="Vetra Passa-Prato"><br>**Passa-Prato** `VAO-PPR` |
 | <img src="miniaturas/VAO-VEN.svg" width="420" alt="Vetra Grelha de Ventilação"><br>**Grelha de Ventilação** `VAO-VEN` | <img src="miniaturas/VAO-DUT.svg" width="420" alt="Vetra Passagem de Duto"><br>**Passagem de Duto** `VAO-DUT` |
 | <img src="miniaturas/VAO-TUB.svg" width="420" alt="Vetra Passagem de Tubulação"><br>**Passagem de Tubulação** `VAO-TUB` | <img src="miniaturas/VAO-LAJ-RET.svg" width="420" alt="Vetra Vão Retangular em Laje"><br>**Vão Retangular em Laje** `VAO-LAJ-RET` |
-| <img src="miniaturas/VAO-LAJ-CIR.svg" width="420" alt="Vetra Vão Circular em Laje"><br>**Vão Circular em Laje** `VAO-LAJ-CIR` |  |
+| <img src="miniaturas/VAO-LAJ-CIR.svg" width="420" alt="Vetra Vão Circular em Laje"><br>**Vão Circular em Laje** `VAO-LAJ-CIR` | <img src="miniaturas/VAO-ARC.svg" width="420" alt="Vetra Vão para Ar-Condicionado"><br>**Vão para Ar-Condicionado** `VAO-ARC` |
+| <img src="miniaturas/VAO-INS.svg" width="420" alt="Vetra Portinhola de Inspeção"><br>**Portinhola de Inspeção** `VAO-INS` | <img src="miniaturas/VAO-CXC.svg" width="420" alt="Vetra Caixa de Correspondência Embutida"><br>**Caixa de Correspondência Embutida** `VAO-CXC` |
+| <img src="miniaturas/VAO-MED.svg" width="420" alt="Vetra Nicho de Medidores"><br>**Nicho de Medidores** `VAO-MED` | <img src="miniaturas/VAO-PET.svg" width="420" alt="Vetra Portinhola Pet"><br>**Portinhola Pet** `VAO-PET` |
+| <img src="miniaturas/VAO-COB.svg" width="420" alt="Vetra Vão com Cobogó"><br>**Vão com Cobogó** `VAO-COB` |  |
 

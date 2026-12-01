@@ -11,7 +11,7 @@ public class AmpliacaoTests
     [Fact]
     public void CatalogoTemTodasAsCategoriasDaVersao11()
     {
-        Assert.True(Todas.Count >= 191, $"Catálogo com {Todas.Count} famílias.");
+        Assert.True(Todas.Count >= 257, $"Catálogo com {Todas.Count} famílias.");
         var porGrupo = Todas.GroupBy(CatalogoVetra.CategoriaDoCatalogo).ToDictionary(g => g.Key, g => g.Count());
         Assert.True(porGrupo[CategoriaVetra.Vao] >= 15);
         Assert.True(porGrupo[CategoriaVetra.Cortina] >= 18);
@@ -100,5 +100,74 @@ public class AmpliacaoTests
         var a = AvaliacaoReceita.Avaliar(r);
         Assert.Equal(1200, Miniatura.AlturaDeCorte(r, a));
         Assert.Null(Miniatura.AlturaDeCorte(CatalogoVetra.Criar("CLA-FIX"), AvaliacaoReceita.Avaliar(CatalogoVetra.Criar("CLA-FIX"))));
+    }
+}
+
+public class ImoveisTests
+{
+    private static readonly List<Receita> Todas = CatalogoVetra.Todas().ToList();
+
+    [Fact]
+    public void CatalogoDaVersao12TemAsNovasFamilias()
+    {
+        Assert.True(Todas.Count >= 257, $"Catálogo com {Todas.Count} famílias.");
+        foreach (var id in new[] { "POR-PTA-AUT", "POR-PTA-CAN", "POR-MUR-CNJ", "POR-ACE", "POR-HOS-RX", "POR-DOC", "POR-SHO", "JAN-GUI-BLI", "CLA-ABO", "COR-PNL-BIPV", "VAO-COB" })
+            Assert.Contains(Todas, r => r.Id == id);
+    }
+
+    [Fact]
+    public void TodaReceitaIndicaTiposDeImovelValidos()
+    {
+        foreach (var r in Todas)
+        {
+            Assert.NotEmpty(r.Usos);
+            Assert.All(r.Usos, u => Assert.Contains(u, UsosImovel.Todos));
+            Assert.Equal(string.Join(", ", r.Usos), r.Parametro("Usos_Indicados")!.PadraoTexto);
+        }
+        foreach (var u in UsosImovel.Todos)
+            Assert.True(CatalogoVetra.Itens.Count(i => i.Facetas.Usos.Contains(u)) >= 10, $"Poucos modelos para {u}.");
+    }
+
+    [Fact]
+    public void FiltroDeImovelEBuscaEncontramModelosEspecificos()
+    {
+        var saude = CatalogoVetra.Itens.Where(i => i.Facetas.Usos.Contains(UsosImovel.Saude)).Select(i => i.Id).ToList();
+        Assert.Contains("POR-HOS-LEI", saude);
+        Assert.Contains("POR-HOS-HER", saude);
+        var prisional = CatalogoVetra.Itens.Where(i => i.Facetas.TextoBusca.Contains("cela")).Select(i => i.Id).ToList();
+        Assert.Contains("POR-PRI-CHA", prisional);
+        Assert.Contains("JAN-PRI", prisional);
+    }
+
+    [Fact]
+    public void PortasTemProtecaoEPortoesTemPreenchimento()
+    {
+        foreach (var r in Todas.Where(r => r.Categoria == CategoriaVetra.Porta && r.Parametro("Tipo_Folha") != null))
+            Assert.True(r.Parametro("Protecao_Impacto") != null && r.Parametro("Bate_Maca") != null, r.Id);
+        foreach (var id in new[] { "POR-PTA-COR", "POR-PTA-G1", "POR-PTA-G2", "POR-PTA-BAS", "POR-PTA-PED", "POR-MUR-SOC" })
+            Assert.NotNull(CatalogoVetra.Criar(id).Parametro("Tipo_Preenchimento"));
+        Assert.Equal(1, CatalogoVetra.Criar("POR-MUR-SOC").Parametro("Pilares")!.Padrao);
+    }
+
+    [Fact]
+    public void PortaAcessivelAtendeVaoLivreDaNbr9050EmTodosOsTipos()
+    {
+        var r = CatalogoVetra.Criar("POR-ACE");
+        foreach (var t in r.Tipos)
+        {
+            var a = AvaliacaoReceita.Avaliar(r, t);
+            Assert.True(a.Numero("Vao_Livre") >= 800, $"{t.Nome}: vão livre {a.Numero("Vao_Livre")}");
+            Assert.Equal(1, a.Numero("Atende_NBR9050"));
+        }
+        var estreito = AvaliacaoReceita.Avaliar(r, new TipoFamilia { Nome = "x", Valores = { ["Largura"] = 800 } });
+        Assert.Equal(0, estreito.Numero("Atende_NBR9050"));
+    }
+
+    [Fact]
+    public void ConjuntoDeMuroSomaOsVaos()
+    {
+        var r = CatalogoVetra.Criar("POR-MUR-CNJ");
+        var a = AvaliacaoReceita.Avaliar(r, r.Tipos[1]);
+        Assert.Equal(2500 + 300 + 900, a.Numero("Largura"));
     }
 }

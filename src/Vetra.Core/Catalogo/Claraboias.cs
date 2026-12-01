@@ -303,7 +303,7 @@ public static class Claraboias
 
     // ================================================================== lanternas
 
-    internal enum Lanterna { Linear, Retangular, Arco, Piramide, Exaustao, Atrio2, Atrio4, Monitor }
+    internal enum Lanterna { Linear, Retangular, Arco, Piramide, Exaustao, Atrio2, Atrio4, Monitor, Abobada }
 
     internal static ReceitaBuilder LanternaZenital(string id, string nome, string descricao, Lanterna tipo)
     {
@@ -313,10 +313,15 @@ public static class Claraboias
             Lanterna.Atrio2 => (3000, 6000),
             Lanterna.Atrio4 => (3000, 5000),
             Lanterna.Monitor => (2000, 6000),
+            Lanterna.Abobada => (2000, 12000),
             _ => (1500, 2400),
         };
         var comParedes = tipo is Lanterna.Retangular or Lanterna.Arco or Lanterna.Piramide or Lanterna.Exaustao or Lanterna.Monitor;
-        var b = Base(id, nome, tipo is Lanterna.Atrio2 or Lanterna.Atrio4 ? "Cobertura de átrio" : "Lanterna", descricao, lg, cp);
+        var b = Base(id, nome, tipo switch { Lanterna.Atrio2 or Lanterna.Atrio4 => "Cobertura de átrio", Lanterna.Abobada => "Abóbada zenital", _ => "Lanterna" },
+            descricao, lg, cp);
+        if (tipo == Lanterna.Abobada)
+            b.Padrao("Divisoes_Y", 5).Padrao("Barra_Largura", 50).Padrao("Vidro_Espessura", 10).PadraoTexto("Tipo_Vidro", "Policarbonato alveolar 10 mm")
+             .PadraoTexto("Material_Vidro", "Policarbonato alveolar");
         if (tipo is Lanterna.Atrio2 or Lanterna.Atrio4) b.Padrao("Divisoes_Y", 3).Padrao("Barra_Largura", 60).Padrao("Caixilho_Face", 80);
         if (tipo == Lanterna.Monitor) b.Padrao("Moldura_Altura", 300);
         b.Comprimento("Altura_Telhado", 500, grupo: GrupoParametro.Dimensoes, coluna: true, descricao: "Altura da cobertura da lanterna.");
@@ -418,6 +423,7 @@ public static class Claraboias
                 break;
             }
             case Lanterna.Arco:
+            case Lanterna.Abobada:
             {
                 b.Formula("Altura_Telhado", "Largura / 2");
                 var zTopi = b.Z(zBase, "Largura / 2 - Vidro_Espessura");
@@ -469,6 +475,7 @@ public static class Claraboias
             Lanterna.Atrio2 => "Cobertura de átrio de duas águas",
             Lanterna.Atrio4 => "Cobertura de átrio de quatro águas",
             Lanterna.Monitor => "Monitor de galpão (lanterna com laterais envidraçadas)",
+            Lanterna.Abobada => "Abóbada zenital contínua (sem paredes, policarbonato)",
             _ => "Lanterna de exaustão (ventilação natural)",
         });
         Tipos(b);

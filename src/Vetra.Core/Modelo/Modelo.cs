@@ -221,6 +221,8 @@ public sealed class Receita
     public int Folhas { get; set; }
     /// <summary>Palavras-chave adicionais para busca.</summary>
     public List<string> Etiquetas { get; } = new();
+    /// <summary>Tipos de imóvel indicados (residencial, comercial, industrial, saúde...). Vazio = definido pelas regras do catálogo.</summary>
+    public List<string> Usos { get; } = new();
 
     public Parametro? Parametro(string nome) => Parametros.FirstOrDefault(p => p.Nome == nome);
 
@@ -247,6 +249,7 @@ public sealed class Receita
         foreach (var t in Tipos) c.Tipos.Add(new TipoFamilia { Nome = t.Nome, Valores = new Dictionary<string, double>(t.Valores, StringComparer.Ordinal) });
         c.Cobertura.AddRange(Cobertura);
         c.Etiquetas.AddRange(Etiquetas);
+        c.Usos.AddRange(Usos);
         return c;
     }
     public Plano? PlanoPorNome(string nome) => Planos.FirstOrDefault(p => p.Nome == nome);

@@ -1,5 +1,26 @@
 # Histórico de versões
 
+## 1.2.0
+
+### Catálogo (191 → 257 famílias), para todo tipo de imóvel
+- **Portões e fachada de muro (+10)**: portão social de pedestre, correr de 2 folhas, deslizante autoportante (sem trilho), pivotante automático com motores de braço, articulado (sanfonado), cancela de estacionamento, portão industrial com postigo, portão social de muro com pilares, portão de garagem de muro e conjunto de muro (garagem + social + pilares). Todos os portões ganharam preenchimento paramétrico (barras, chapa cega, lambril, gradil, ripado), postigo e pilares com chapéu, cobertura de entrada, caixa de correspondência e interfone.
+- **Entrada e fachada (+4)**: social pivotante com puxador vertical, porta com grade de segurança externa, entrada envidraçada com laterais e bandeira (storefront), porta de serviço.
+- **Comerciais e industriais (+8)**: enrolar transvision/microperfurada, vidro temperado de correr (kit aparente), cortina de tiras de PVC, porta rápida de lona, guilhotina industrial, corta-fogo de correr com contrapeso, doca com abrigo, niveladora e para-choques, camarão de vidro de 6 folhas.
+- **Saúde, educação e acessibilidade (+9)**: porta de leito (folha e meia, bate-maca), hermética de correr (centro cirúrgico), radiológica de giro e de correr, frigorífica de giro e de correr, sala limpa, sala de aula e porta acessível NBR 9050 (vão livre calculado e verificado, puxador horizontal, proteção de 40 cm).
+- **Segurança, hotelaria e estilos (+12)**: cela em chapa (guichê e visor) e em grade, vidro blindado, giratória detectora de metais, quarto de hotel (corta-fogo, acústica, olho mágico), porta de comunicação entre quartos, vaivém inox, colonial almofadada, shoji, fusuma, ferro forjado com arabescos, art déco.
+- **Janelas (+12)**: fita contínua, basculante industrial com haste, veneziana industrial, guichê/bilheteria blindada com passa-documentos e fala-escuta, sala de aula, limitador de abertura, persiana entre vidros, acústica, cela gradeada, colonial de guilhotina, colonial de giro com escuros, treliça (rótula/muxarabi).
+- **Claraboias (+1)**: abóbada zenital contínua em policarbonato.
+- **Parede cortina (+4)**: structural glazing, pele de vidro com tampas, painel fotovoltaico (BIPV), muxarabi.
+- **Vãos (+6)**: ar-condicionado com suporte e dreno, portinhola de inspeção, caixa de correspondência embutida, nicho de medidores com visor, portinhola pet, cobogó.
+- **Todas as portas**: chapa de proteção contra impacto e faixa bate-maca opcionais, com material próprio.
+
+### Ferramentas
+- **Tipo de imóvel**: filtro no gerador, indicação na descrição do modelo, busca por tipo de imóvel e parâmetro `Usos_Indicados` nas famílias e nas tabelas.
+- Largura máxima das portas e portões ampliada para 12 m.
+
+### Correções
+- A porta acessível herdava tipos de 600, 700 e 900 mm, que não atendem o vão livre de 0,80 m; agora tem tipos de 1000, 1100 e 1200 mm, verificados por teste.
+
 ## 1.1.0
 
 ### Catálogo (130 → 191 famílias)

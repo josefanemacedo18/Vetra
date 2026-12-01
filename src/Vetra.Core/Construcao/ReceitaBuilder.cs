@@ -36,6 +36,14 @@ public sealed class ReceitaBuilder
         return this;
     }
 
+    /// <summary>Tipos de imóvel indicados (ver <c>UsosImovel</c>); substitui as regras automáticas do catálogo.</summary>
+    public ReceitaBuilder Usos(params string[] usos)
+    {
+        Receita.Usos.Clear();
+        Receita.Usos.AddRange(usos);
+        return this;
+    }
+
     public ReceitaBuilder Cobre(params string[] itens)
     {
         Receita.Cobertura.AddRange(itens);
