@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Instalador do Vetra (VetraSetup.exe): um único executável com o plugin embutido.
+    .NET Framework 4.8 já vem no Windows 10/11, então o instalador roda sem pré-requisitos.
+    Compilar:  dotnet build tools/Instalador -c Release   (compila o plugin antes, em Release)
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>VetraSetup</AssemblyName>
+    <RootNamespace>Vetra.Instalador</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AssemblyTitle>Instalador do Vetra para Revit</AssemblyTitle>
+    <VetraSaida>$(MSBuildThisFileDirectory)..\..\src\Vetra.Revit\bin\Release\net10.0-windows\</VetraSaida>
+  </PropertyGroup>
+
+  <!-- compila o plugin (Release) antes de embutir os arquivos -->
+  <Target Name="CompilarPlugin" BeforeTargets="BeforeBuild">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)..\..\src\Vetra.Revit\Vetra.Revit.csproj" Properties="Configuration=Release" Targets="Restore;Build" />
+    <ItemGroup>
+      <_VetraCarga Include="$(VetraSaida)Vetra.Revit.dll;$(VetraSaida)Vetra.Core.dll;$(VetraSaida)Vetra.Revit.deps.json" />
+      <EmbeddedResource Include="@(_VetraCarga)" LogicalName="carga/%(_VetraCarga.Filename)%(_VetraCarga.Extension)" />
+      <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\deploy\Vetra.addin">
+        <LogicalName>manifesto/Vetra.addin</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+
+</Project>

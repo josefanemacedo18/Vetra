@@ -21,6 +21,12 @@
 ### Portões (+13)
 - Brise de lâminas inclinadas, vidro com quadro de alumínio, barras com lanças, arqueado, madeira com mão-francesa, porteira tubular, chapa perfurada, misto, ripas horizontais, alambrado, correr suspenso, telescópico e pivô central.
 
+### Instalação
+- **Instalador `VetraSetup.exe`**: um único arquivo (~1 MB, .NET Framework 4.8 já presente no Windows) com o plugin embutido. Encontra o Revit 2027, avisa se ele estiver aberto, instala para o usuário (sem administrador) ou para todos os usuários, registra o Vetra em Configurações › Aplicativos, atualiza, repara e desinstala (mantendo ou apagando a biblioteca do usuário).
+- Modo silencioso para TI: `/silent`, `/allusers`, `/uninstall`, `/removerdados`, `/revit:2027`.
+- Workflow do GitHub que testa e gera o instalador a cada envio (e publica numa release nas tags `v*`).
+- Versão única em `Directory.Build.props`, conferida contra a versão do catálogo por teste.
+
 ### Correções
 - O guarda-corpo de balaústres vinha com 1,00 m de altura; agora 1,10 m (mínimo da NBR 14718).
 - Tipos de famílias sem largura (guarda-corpos) recebiam nome " x 1100"; agora "Altura 1100".

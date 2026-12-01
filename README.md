@@ -58,25 +58,47 @@ src/Vetra.Core      núcleo independente do Revit: fórmulas, receitas, catálog
 src/Vetra.Revit     add-in: motor de geração de famílias, interface WPF, comandos e faixa de opções
 tests/              testes do núcleo (rodam sem Revit)
 tools/GerarDoc      gera docs/receitas.md e os exemplos de especificação
-deploy/             manifesto .addin e scripts de instalação
+tools/Instalador    instalador VetraSetup.exe (um arquivo, com o plugin embutido)
+deploy/             manifesto .addin e scripts de instalação para desenvolvedores
 docs/               catálogo, ferramentas, receitas e exemplos
 ```
 
 Ver [`docs/plugin-ferramentas.md`](docs/plugin-ferramentas.md) para a arquitetura e as funções.
 
-## Compilar e instalar (Windows)
+## Instalar
 
-Requisitos: Revit 2027 e o SDK do .NET 10. As referências da API do Revit vêm do pacote NuGet `Nice3point.Revit.Api` 2027, então não é preciso apontar para a pasta do Revit.
+1. Baixe o **`VetraSetup.exe`** (um único arquivo, ~1 MB; gerado pelo workflow "Instalador" do GitHub ou por `dotnet build tools/Instalador -c Release`).
+2. Feche o Revit e dê dois cliques no `VetraSetup.exe`.
+3. Clique em **Instalar** (para o seu usuário, sem administrador) ou marque **Para todos os usuários** (pede administrador).
+4. Abra o Revit 2027: a aba **Vetra** aparece na faixa de opções. Na primeira vez o Revit pode avisar que o add-in não é assinado: escolha **Sempre carregar**.
 
-```powershell
-dotnet build src/Vetra.Revit -c Release
+O instalador encontra o Revit 2027, avisa se ele estiver aberto, copia o plugin para a pasta de add-ins e registra o Vetra em **Configurações › Aplicativos** (para desinstalar por lá). Rodar de novo atualiza ou repara. Como o executável não tem assinatura digital, o Windows SmartScreen pode pedir confirmação ("Mais informações › Executar assim mesmo").
+
+Instalação sem janela (TI, vários computadores):
+
+```bat
+VetraSetup.exe /silent
 ```
 
-```powershell
-powershell -ExecutionPolicy Bypass -File deploy/Instalar.ps1
+```bat
+VetraSetup.exe /silent /allusers
 ```
 
-O script copia `Vetra.Revit.dll` e `Vetra.Core.dll` para `%AppData%\Autodesk\Revit\Addins\2027\Vetra\` e instala o `Vetra.addin`. Ao abrir o Revit, aparece a aba **Vetra**.
+```bat
+VetraSetup.exe /uninstall /silent
+```
+
+`/allusers` instala em `%ProgramData%` (exige administrador); `/removerdados` na desinstalação apaga também `%AppData%\Vetra` (configurações e biblioteca de esquadrias). Código de saída 0 = sucesso; o registro fica em `%TEMP%\Vetra-instalador.log`.
+
+### Compilar a partir do código (desenvolvedores)
+
+Requisito: SDK do .NET 10. As referências da API do Revit vêm do pacote NuGet `Nice3point.Revit.Api` 2027.
+
+```powershell
+dotnet build tools/Instalador -c Release
+```
+
+Esse comando compila o plugin em Release e gera `tools/Instalador/bin/Release/net48/VetraSetup.exe` com o plugin embutido. A versão vem de `Directory.Build.props` (igual a `CatalogoVetra.Versao`, conferido por teste). Para instalar direto da pasta de compilação, sem instalador: `powershell -ExecutionPolicy Bypass -File deploy/Instalar.ps1`.
 
 Para rodar os testes do núcleo (Windows, macOS ou Linux):
 

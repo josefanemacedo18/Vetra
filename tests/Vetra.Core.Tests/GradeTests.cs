@@ -259,4 +259,12 @@ public class GradeTests
         Assert.NotNull(Cortina.ProblemaNoTamanho(r, 1500, 600));
         Assert.Null(Cortina.ProblemaNoTamanho(CatalogoVetra.Criar("COR-PNL-VID"), 900, 900));
     }
+
+    /// <summary>A versão do catálogo (gravada nas famílias) é a mesma do Directory.Build.props (plugin e instalador).</summary>
+    [Fact]
+    public void VersaoDoCatalogoIgualAVersaoDosAssemblies()
+    {
+        var v = typeof(CatalogoVetra).Assembly.GetName().Version!;
+        Assert.Equal(CatalogoVetra.Versao, $"{v.Major}.{v.Minor}.{v.Build}");
+    }
 }

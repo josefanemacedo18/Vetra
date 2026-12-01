@@ -16,6 +16,7 @@ Add-in para o Revit 2027 (.NET 10) que gera **famílias paramétricas reais** de
 | `Vetra.Revit` | Motor de geração (`GeradorFamilia`, `ContextoFamilia`), interface WPF, comandos, faixa de opções e configuração | Não |
 | `Vetra.Core.Tests` | Testes do motor de fórmulas e validação de todas as receitas em todos os tipos | Sim |
 | `tools/GerarDoc` | Gera `receitas.md` e os exemplos de especificação | Sim |
+| `tools/Instalador` | Instalador `VetraSetup.exe` com o plugin embutido (instala, atualiza, repara e desinstala; modo silencioso) | Compila em qualquer sistema; roda no Windows |
 | `deploy/` | `Vetra.addin`, `Instalar.ps1`, `Desinstalar.ps1` | — |
 
 Fluxo de geração:
