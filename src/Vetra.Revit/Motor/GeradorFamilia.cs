@@ -1,0 +1,215 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Autodesk.Revit.ApplicationServices;
+using Autodesk.Revit.DB;
+using Vetra.Core.Especificacao;
+using Vetra.Core.Modelo;
+using Vetra.Core.Validacao;
+
+namespace Vetra.Revit.Motor;
+
+/// <summary>Gera arquivos .rfa a partir de especificações e, opcionalmente, carrega no projeto.</summary>
+public sealed class GeradorFamilia
+{
+    private readonly Application _app;
+    private readonly ConfiguracaoVetra _cfg;
+
+    public GeradorFamilia(Application app, ConfiguracaoVetra cfg)
+    {
+        _app = app;
+        _cfg = cfg;
+    }
+
+    public RegistroGeracao Gerar(EspecificacaoFamilia spec, string pastaSaida)
+    {
+        var relogio = Stopwatch.StartNew();
+        var log = new RegistroGeracao { Familia = spec.NomeFamilia ?? spec.ReceitaId };
+        Document? fam = null;
+        try
+        {
+            var (receita, erros) = spec.AplicarEValidar();
+            log.Familia = receita.Nome;
+            if (erros.Count > 0)
+            {
+                foreach (var e in erros) log.Erro(e);
+                return log;
+            }
+            var template = ResolvedorTemplate.Resolver(_cfg, _app.FamilyTemplatePath, receita.Modelo);
+            log.Info($"Template: {template}");
+            fam = _app.NewFamilyDocument(template) ?? throw new InvalidOperationException("O Revit não criou o documento de família.");
+
+            var ctx = new ContextoFamilia(fam, receita, log);
+            ctx.Preparar();
+            ctx.CriarParametros();
+            ctx.CriarPlanos();
+            ctx.CriarFormas();
+            ctx.CriarSimbolos();
+            ctx.CriarTipos();
+            ctx.GravarEspecificacao(spec.ParaJson());
+            if (_cfg.TestarTipos) ctx.TestarTipos();
+
+            Directory.CreateDirectory(pastaSaida);
+            var caminho = Path.Combine(pastaSaida, Texto.NomeArquivo(receita.Nome) + ".rfa");
+            fam.SaveAs(caminho, new SaveAsOptions { OverwriteExistingFile = true, MaximumBackups = 1 });
+            log.Arquivo = caminho;
+            ApagarBackups(caminho);
+        }
+        catch (Exception ex)
+        {
+            log.Erro(ex.Message);
+        }
+        finally
+        {
+            try { fam?.Close(false); } catch { /* documento já fechado */ }
+            log.Duracao = relogio.Elapsed;
+        }
+        return log;
+    }
+
+    private static void ApagarBackups(string caminho)
+    {
+        try
+        {
+            var pasta = Path.GetDirectoryName(caminho)!;
+            var nome = Path.GetFileNameWithoutExtension(caminho);
+            foreach (var b in Directory.GetFiles(pasta, nome + ".0*.rfa")) File.Delete(b);
+        }
+        catch { /* backups são opcionais */ }
+    }
+
+    /// <summary>Carrega (ou recarrega, sobrescrevendo) o arquivo no projeto.</summary>
+    public static Family? Carregar(Document projeto, string caminho, RegistroGeracao log)
+    {
+        Family? familia = null;
+        using var t = new Transaction(projeto, "Vetra: carregar família");
+        t.Start();
+        try
+        {
+            if (!projeto.LoadFamily(caminho, new SobrescreverFamilia(), out familia))
+            {
+                // LoadFamily retorna false quando a família já está idêntica no projeto
+                familia = new FilteredElementCollector(projeto).OfClass(typeof(Family)).Cast<Family>()
+                    .FirstOrDefault(f => f.Name == Path.GetFileNameWithoutExtension(caminho));
+            }
+            if (familia != null)
+                foreach (var id in familia.GetFamilySymbolIds())
+                    if (projeto.GetElement(id) is FamilySymbol fs && !fs.IsActive) fs.Activate();
+            t.Commit();
+            log.Info("Carregada no projeto.");
+        }
+        catch (Exception ex)
+        {
+            t.RollBack();
+            log.Aviso("Não foi possível carregar no projeto: " + ex.Message);
+        }
+        return familia;
+    }
+
+    public static string Relatorio(IEnumerable<RegistroGeracao> registros)
+    {
+        var lista = registros.ToList();
+        var sb = new StringBuilder();
+        sb.AppendLine($"Vetra — {lista.Count(r => r.Sucesso)} de {lista.Count} famílias geradas sem erros.");
+        sb.AppendLine();
+        foreach (var r in lista) sb.AppendLine(r.Resumo());
+        return sb.ToString();
+    }
+}
+
+/// <summary>Leitura de famílias Vetra já carregadas no projeto.</summary>
+public static class InspecaoProjeto
+{
+    public static string? LerEspecificacao(Element el)
+    {
+        var simbolo = el switch
+        {
+            FamilyInstance fi => fi.Symbol,
+            FamilySymbol fs => fs,
+            _ => null,
+        };
+        return simbolo?.LookupParameter("Vetra_Especificacao")?.AsString();
+    }
+
+    public static IEnumerable<FamilySymbol> SimbolosVetra(Document doc) =>
+        new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol)).Cast<FamilySymbol>()
+            .Where(s => !string.IsNullOrEmpty(s.LookupParameter("Vetra_Receita")?.AsString()));
+
+    /// <summary>CSV com todos os tipos Vetra do projeto e suas dimensões principais.</summary>
+    public static string RelatorioCsv(Document doc)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("Familia;Tipo;Receita;Categoria;Largura (mm);Altura/Comprimento (mm);Instancias");
+        var contagem = new FilteredElementCollector(doc).OfClass(typeof(FamilyInstance)).Cast<FamilyInstance>()
+            .GroupBy(i => i.Symbol.Id).ToDictionary(g => g.Key, g => g.Count());
+        foreach (var s in SimbolosVetra(doc).OrderBy(s => s.FamilyName).ThenBy(s => s.Name))
+        {
+            double Dim(params string[] nomes)
+            {
+                foreach (var n in nomes)
+                {
+                    var p = s.LookupParameter(n);
+                    if (p is { StorageType: StorageType.Double }) return Unidades.ParaMm(p.AsDouble());
+                }
+                return 0;
+            }
+            sb.AppendLine(string.Join(";",
+                s.FamilyName, s.Name, s.LookupParameter("Vetra_Receita")?.AsString(), s.Category?.Name,
+                Dim("Largura", "Width").ToString("0"), Dim("Altura", "Height", "Comprimento").ToString("0"),
+                contagem.TryGetValue(s.Id, out var n) ? n : 0));
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>Abre a família selecionada, testa todos os tipos e devolve o relatório (sem salvar).</summary>
+    public static RegistroGeracao Validar(Document projeto, Family familia)
+    {
+        var log = new RegistroGeracao { Familia = familia.Name };
+        var relogio = Stopwatch.StartNew();
+        Document? fam = null;
+        try
+        {
+            fam = projeto.EditFamily(familia);
+            var json = fam.FamilyManager.get_Parameter("Vetra_Especificacao") is { } fp && fam.FamilyManager.CurrentType != null
+                ? fam.FamilyManager.CurrentType.AsString(fp)
+                : null;
+            if (!string.IsNullOrEmpty(json))
+            {
+                var (_, erros) = EspecificacaoFamilia.DeJson(json!).AplicarEValidar();
+                foreach (var e in erros) log.Aviso("Especificação: " + e);
+            }
+            else log.Aviso("Família sem especificação Vetra (não foi gerada pelo Vetra ou foi editada manualmente).");
+            log.Tipos = fam.FamilyManager.Types.Size;
+            var atual = fam.FamilyManager.CurrentType?.Name;
+            foreach (var t in fam.FamilyManager.Types.Cast<FamilyType>().ToList())
+            {
+                var ok = ColetorFalhas.Executar(fam, "teste " + t.Name, true, () =>
+                {
+                    fam.FamilyManager.CurrentType = t;
+                    fam.Regenerate();
+                }, out var c);
+                if (!ok)
+                {
+                    log.TiposComFalha++;
+                    log.Aviso($"Tipo '{t.Name}': {string.Join("; ", c.Erros.Distinct())}");
+                }
+            }
+            _ = atual;
+            log.Info($"{log.Tipos - log.TiposComFalha} de {log.Tipos} tipos flexionaram corretamente.");
+            log.Arquivo = familia.Name;
+        }
+        catch (Exception ex)
+        {
+            log.Erro(ex.Message);
+        }
+        finally
+        {
+            try { fam?.Close(false); } catch { /* ignorado */ }
+            log.Duracao = relogio.Elapsed;
+        }
+        return log;
+    }
+}

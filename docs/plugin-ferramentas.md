@@ -1,153 +1,157 @@
 # Vetra — Ferramentas e funções do plugin
 
-Plugin de add-in para o Revit 2027 que gera **famílias paramétricas reais** (portas, janelas e claraboias) a partir de especificações. Cada família gerada tem planos de referência, parâmetros de instância e de tipo, fórmulas, tipos múltiplos e geometria editável.
+Add-in para o Revit 2027 (.NET 10) que gera **famílias paramétricas reais** de portas, janelas, claraboias e componentes de parede cortina.
 
-Base do catálogo: `docs/catalogo.md`.
+- Catálogo de requisitos: [`catalogo.md`](catalogo.md)
+- Índice das receitas implementadas: [`receitas.md`](receitas.md)
 
 ---
 
 ## 1. Arquitetura
 
-| Projeto | Responsabilidade | Testável sem Revit |
+| Projeto | Responsabilidade | Roda sem Revit |
 |---|---|---|
-| `Vetra.Core` | Especificações (`WindowSpec`, `DoorSpec`, `SkylightSpec`), validação, fórmulas e mapa de parâmetros | Sim |
-| `Vetra.Revit` | Criação de famílias, tipos, carregamento e leitura via API do Revit | Não (exige Revit) |
-| `Vetra.UI` | Ribbon, janelas WPF e formulários de especificação | Não |
-| `Vetra.Tests` | Testes unitários da `Vetra.Core` | Sim |
-| `templates/` | Templates `.rft` oficiais e arquivo de parâmetros compartilhados | — |
-| `specs/` | Especificações em JSON, versionadas no repositório | — |
-| `docs/` | Catálogo e documentação | — |
+| `Vetra.Core` | Motor de fórmulas (sintaxe do Revit, unidades), modelo de receitas, `ReceitaBuilder`, peças reutilizáveis, catálogo, validador, especificação JSON e CSV de tipos | Sim |
+| `Vetra.Revit` | Motor de geração (`GeradorFamilia`, `ContextoFamilia`), interface WPF, comandos, faixa de opções e configuração | Não |
+| `Vetra.Core.Tests` | Testes do motor de fórmulas e validação de todas as receitas em todos os tipos | Sim |
+| `tools/GerarDoc` | Gera `receitas.md` e os exemplos de especificação | Sim |
+| `deploy/` | `Vetra.addin`, `Instalar.ps1`, `Desinstalar.ps1` | — |
 
-Especificações em JSON permitem regerar famílias de forma idêntica e rastrear mudanças no Git.
+Fluxo de geração:
+
+```
+Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
+   → template .rft → parâmetros → planos cotados e rotulados → formas travadas
+   → vazios e recortes → símbolos 2D → tipos → teste de flexão → .rfa → carregar no projeto
+```
 
 ---
 
-## 2. Ribbon (interface no Revit)
-
-Aba **Vetra** com quatro painéis:
+## 2. Faixa de opções (aba "Vetra")
 
 ### Painel "Gerar"
 | Botão | Função |
 |---|---|
-| **Porta** | Abre o formulário de porta, escolhe a família e gera |
-| **Janela** | Abre o formulário de janela, escolhe a família e gera |
-| **Claraboia** | Abre o formulário de claraboia, escolhe a família e gera |
-| **Gerar a partir de arquivo** | Gera a família a partir de um JSON de especificação |
+| **Porta** | Gerador filtrado em portas (45 modelos) |
+| **Janela** | Gerador filtrado em janelas (47 modelos) |
+| **Claraboia** | Gerador filtrado em claraboias (28 modelos) |
+| **Parede cortina** | Painéis, janelas e portas de parede cortina (10 modelos) |
 
 ### Painel "Catálogo"
 | Botão | Função |
 |---|---|
-| **Biblioteca** | Lista todas as famílias do catálogo, com pré-visualização |
-| **Tipos em lote** | Cria vários tamanhos em uma família (importa CSV de medidas) |
-| **Favoritos** | Marca famílias e tipos usados com frequência |
+| **Biblioteca** | Todos os modelos, com busca por nome, grupo ou código |
+| **Gerar catálogo** | Gera as 130 famílias com os tipos padrão (opcionalmente carrega no projeto) |
+| **De arquivo JSON** | Gera a partir de uma ou várias especificações JSON |
 
 ### Painel "Ferramentas"
 | Botão | Função |
 |---|---|
-| **Editar família** | Lê uma família Vetra existente e reabre o formulário com os valores |
-| **Regerar família** | Atualiza uma família existente com uma nova especificação |
-| **Validar família** | Checa planos de referência, fórmulas, parâmetros obrigatórios e tipos |
-| **Relatório de tipos** | Exporta CSV ou Excel com tipos, dimensões e parâmetros |
+| **Editar família** | Lê a especificação gravada na família selecionada, reabre o gerador e regenera no lugar |
+| **Validar família** | Abre a família selecionada, testa a flexão de todos os tipos e confere a especificação |
+| **Relatório de tipos** | CSV com todas as famílias e tipos Vetra do projeto e a quantidade de instâncias |
 
 ### Painel "Configuração"
 | Botão | Função |
 |---|---|
-| **Templates** | Define a pasta dos templates `.rft` |
-| **Parâmetros compartilhados** | Cria ou atualiza o arquivo de parâmetros compartilhados do Vetra |
-| **Unidades** | Define unidades padrão (mm, cm, m) |
+| **Configurar** | Pasta de templates, pasta de saída, carregar no projeto, testar tipos, template específico por modelo |
+| **Sobre** | Versão e quantidade de modelos por categoria |
+
+### Janela do gerador
+- Lista do catálogo com filtro por categoria e busca.
+- Aba **Parâmetros**: todos os parâmetros editáveis, com unidade, grupo e descrição.
+- Aba **Tipos**: tabela de tipos (adicionar, remover, adicionar coluna, importar e exportar CSV).
+- **Validar**: confere todas as fórmulas, cotas e perfis em todos os tipos antes de gerar.
+- **Gerar família**: com pasta de saída e opção de carregar no projeto.
 
 ---
 
-## 3. Especificação (modelo de dados)
+## 3. Especificação (JSON)
 
-Campos comuns a todas as famílias:
+```json
+{
+  "ReceitaId": "POR-GIR-1",
+  "NomeFamilia": "Porta Interna Visor 80",
+  "Valores": { "Tipo_Folha": 2 },
+  "Textos": { "Material_Folha": "Madeira carvalho" },
+  "Tipos": [
+    { "Nome": "P1 - 0700 x 2100", "Valores": { "Largura": 700 } },
+    { "Nome": "P2 - 0800 x 2100", "Valores": { "Largura": 800 } }
+  ]
+}
+```
 
-| Campo | Exemplo | Observação |
+| Campo | Descrição |
+|---|---|
+| `ReceitaId` | Código do modelo (ver `receitas.md`) |
+| `NomeFamilia` | Nome da família e do arquivo `.rfa` |
+| `Valores` | Padrões numéricos alterados (mm, graus, inteiros; sim/não = 1/0) |
+| `Textos` | Materiais (por nome) e parâmetros de texto |
+| `Tipos` | Tipos da família; omitido = tipos padrão do modelo |
+
+A especificação é gravada no parâmetro `Vetra_Especificacao` de cada família, junto com `Vetra_Receita` e `Vetra_Versao`.
+
+O CSV de tipos tem a coluna `Nome` seguida de colunas com nomes de parâmetros. Aceita separador `;` ou `,` e decimal com vírgula ou ponto.
+
+---
+
+## 4. Núcleo (`Vetra.Core`)
+
+| Componente | Função |
+|---|---|
+| `Expressao` | Analisa, imprime de forma canônica (combina termos lineares) e avalia fórmulas com unidades; aponta construções incompatíveis com o Revit |
+| `ReceitaBuilder` | Cria parâmetros, planos (`X/Y/Z`, relativos a outro plano), caixas, extrusões com furos, revoluções, misturas, arcos e tipos |
+| `Pecas` | Molduras, vidros, divisões, lâminas, barras, símbolos de abertura e giro |
+| `Portas`, `Janelas`, `Claraboias`, `Cortina` | Geradores de receitas e o catálogo de cada grupo |
+| `CatalogoVetra` | Registro e criação de receitas por código |
+| `AvaliacaoReceita` | Valores de parâmetros e posições de planos para um tipo |
+| `ValidadorReceita` | Validação completa por tipo |
+| `EspecificacaoFamilia`, `CsvTipos` | Serialização e aplicação de especificações e tabelas de tipos |
+
+### Convenção de eixos
+- **Portas e janelas**: X ao longo da parede, Y através da parede (+Y = face externa), Z a partir do piso (portas) ou do peitoril (janelas).
+- **Claraboias**: X = Largura, Y = Comprimento, Z perpendicular à face hospedeira. O template baseado em face acompanha a inclinação do telhado.
+- **Parede cortina**: X e Z no plano do painel; Largura e Altura vêm da grade (parâmetros de relatório).
+
+---
+
+## 5. Motor Revit (`Vetra.Revit/Motor`)
+
+| Etapa | O que faz | API do Revit |
 |---|---|---|
-| `Categoria` | `Porta`, `Janela`, `Claraboia` | Define a categoria Revit |
-| `Familia` | `GiroBattente`, `Correr`, `Modular` | Identificador do catálogo (ver `catalogo.md`) |
-| `Variante` | `1_folha_direita_para_dentro` | Chave da variante dentro da família |
-| `Largura`, `Altura` | `900`, `2100` | Em milímetros |
-| `Peitoril` | `1100` | Só para janelas |
-| `Inclinacao` | `30` | Só para claraboias |
-| `Folhas` | `2` | Número de folhas |
-| `Divisoes` | `{linhas: 2, colunas: 3}` | Para grades e módulos |
-| `Lado` | `direita`, `esquerda` | Lado de abertura |
-| `Sentido` | `dentro`, `fora` | Sentido de abertura |
-| `Vidro` | `laminado_6+6` | Tipo de vidro |
-| `Material` | `aluminio_anodizado` | Material de moldura |
-| `Corta_fogo` | `60` | Minutos, vazio se não aplicável |
-| `Acessorios` | `["bandeira_fixa", "tela"]` | Lista de acessórios |
-| `Tipos` | `[{"Largura":800,"Altura":2100}, ...]` | Tipos múltiplos na mesma família |
+| Template | Localiza o `.rft` (português ou inglês, métrico ou imperial) ou usa o definido em Configurar | `Application.NewFamilyDocument` |
+| Preparar | Categoria, vistas, origens (plano central, centro da parede com +Y externo, nível, peitoril ou base do painel) | `Family.FamilyCategory`, `Wall.Orientation`, `Opening.BoundaryRect` |
+| Parâmetros | Cria ou mapeia os nativos (Largura, Altura, Peitoril), define valores, fórmulas e materiais | `FamilyManager.AddParameter`, `SetFormula`, `Set`, `Material.Create` |
+| Planos | Um plano por posição, cota até o plano base e rótulo com parâmetro de fórmula `Cota_###` | `NewReferencePlane`, `NewDimension`, `Dimension.FamilyLabel` |
+| Formas | Extrusões (esboço hospedado no plano inicial), revoluções e misturas | `SketchPlane.Create`, `NewExtrusion`, `NewRevolution`, `NewBlend` |
+| Travamento | Faces alinhadas e travadas nos planos, arestas de vértices inclinados, cotas de raio rotuladas (`Raio_###`), altura de misturas associada | `NewAlignment`, `NewRadialDimension`, `AssociateElementParameterToFamilyParameter` |
+| Visibilidade | Parâmetros sim/não, ocultar em planta, somente nível de detalhe alto, subcategorias | `IS_VISIBLE_PARAM`, `FamilyElementVisibility`, `NewSubcategory` |
+| Recortes | Liga vazios ao hospedeiro, impede que cortem a própria esquadria, substitui a abertura retangular nas formas especiais | `SolidSolidCutUtils` |
+| Símbolos 2D | Giro em planta e abertura em elevação nas subcategorias de giro | `NewSymbolicCurve` |
+| Tipos | Cria todos os tipos com valores completos e remove os tipos do template | `FamilyManager.NewType` |
+| Teste de flexão | Ativa cada tipo e regenera, registrando falhas | `FamilyManager.CurrentType` |
+| Salvar e carregar | Salva o `.rfa` e carrega no projeto, sobrescrevendo | `SaveAs`, `LoadFamily` |
+
+Cada plano, forma e símbolo é criado em uma transação própria. Se o travamento falhar, a forma é recriada sem travamento e o relatório registra o motivo.
 
 ---
 
-## 4. Funções do Vetra.Core
+## 6. Regras de validação (núcleo)
 
-| Função | Entrada → saída | Descrição |
-|---|---|---|
-| `SpecLoader.FromJson(path)` | arquivo → `Spec` | Lê uma especificação |
-| `SpecLoader.ToJson(spec, path)` | `Spec` → arquivo | Grava uma especificação |
-| `SpecValidator.Validate(spec)` | `Spec` → lista de erros | Dimensões mínimas e máximas, folhas coerentes com a largura, peitoril e claraboia |
-| `CatalogRegistry.Get(familia, variante)` | chave → definição | Busca a definição da família no catálogo |
-| `ParameterMap.Build(spec)` | `Spec` → lista de parâmetros | Nomes, tipos e fórmulas dos parâmetros da família |
-| `TypeExpander.Expand(spec)` | `Spec` → lista de tipos | Gera os tipos a partir da lista de tamanhos |
-| `RoughOpening.Calculate(spec)` | `Spec` → vão de alvenaria | Vão de alvenaria a partir da largura, altura e moldura |
+- Fórmulas só com funções nativas do Revit e sem números decimais (o separador decimal varia com o idioma).
+- Unidades coerentes: comprimento com comprimento, condições sim/não, `sqrt` de área etc.
+- Sem referências circulares e sem parâmetros inexistentes.
+- Cada plano a uma distância não nula do plano base, sempre do mesmo lado em todos os tipos.
+- Perfis fechados, sem vértices coincidentes, sem autointerseção, sem inversão entre tipos e com furos dentro do contorno.
+- Arcos com raio compatível com a corda; revoluções sem atravessar o eixo; misturas com topo acima da base.
+- Valores dentro dos limites mínimo e máximo de cada parâmetro.
 
 ---
 
-## 5. Funções do Vetra.Revit (API)
+## 7. Decisões tomadas
 
-| Função | Descrição | Classes da API |
-|---|---|---|
-| `FamilyBuilder.Create(spec)` | Cria o documento da família a partir do template, gera geometria, parâmetros e tipos, e salva o `.rfa` | `Application.NewFamilyDocument`, `Document.SaveAs` |
-| `FamilyBuilder.Regenerate(path, spec)` | Reconstrói uma família existente com nova especificação | `Document.OpenDocumentFile`, `FamilyManager` |
-| `ReferenceBuilder.Build(doc, spec)` | Cria planos de referência (Left/Right, Front/Back, Center) e as cotas | `FamilyCreate.NewReferencePlane`, `NewDimension` |
-| `ParameterBuilder.Apply(doc, params)` | Cria parâmetros de instância e tipo e aplica fórmulas | `FamilyManager.AddParameter`, `SetFormula` |
-| `TypeBuilder.AddTypes(doc, types)` | Cria tipos e define os valores de cada um | `FamilyManager.NewType`, `Set` |
-| `GeometryBuilder.Extrude(...)` | Extrusões de folha, batente, vidro e moldura | `FamilyCreate.NewExtrusion` |
-| `GeometryBuilder.Sweep(...)` | Molduras com perfil contínuo | `FamilyCreate.NewSweep` |
-| `GeometryBuilder.Blend(...)` | Formas de transição (arco, cúpula) | `FamilyCreate.NewBlend` |
-| `GeometryBuilder.Void(...)` | Abertura na parede ou no telhado | `FamilyCreate.NewVoidForm` |
-| `NestedBuilder.Place(...)` | Insere famílias aninhadas (maçaneta, dobradiça, bandeira) | `FamilyCreate.NewFamilyInstance` |
-| `SubcategoryBuilder.Apply(...)` | Cria subcategorias de moldura, vidro e folha | `Category.SubCategories` |
-| `FamilyLoader.LoadIntoProject(path)` | Carrega a família no projeto e ativa o tipo | `Document.LoadFamily`, `FamilySymbol.Activate` |
-| `FamilyReader.ReadSpec(doc)` | Lê uma família Vetra e devolve a especificação | `FamilyManager.Types`, `Parameters` |
-| `FamilyValidator.Check(doc)` | Verifica planos, fórmulas, tipos e parâmetros obrigatórios | `FamilyManager`, `FamilyType` |
-| `TypeReporter.Export(doc, path)` | Gera relatório de tipos em CSV | `FamilyManager.Types` |
-| `SharedParamsManager.Ensure(path)` | Cria ou atualiza o arquivo de parâmetros compartilhados | `SharedParameterFile` |
-
----
-
-## 6. Regras de validação
-
-- Largura e altura dentro dos limites da família (por exemplo, porta de 600 a 1.200 mm)
-- Número de folhas compatível com a largura (folha mínima e máxima)
-- Peitoril maior ou igual a zero (janelas)
-- Inclinação entre 0° e 90° (claraboias)
-- Corta-fogo somente com valores aceitos (30, 60, 90)
-- Vidro compatível com o uso (temperado obrigatório em porta de vidro frameless)
-- Nomes de planos de referência obrigatórios (Left, Right, Front, Back, Center)
-
----
-
-## 7. Fases de implementação
-
-| Fase | Conteúdo | Ferramentas |
-|---|---|---|
-| **1** | Núcleo, especificação, validador, porta de giro (1 e 2 folhas) | Vetra.Core, FamilyBuilder, ParameterBuilder, Painel Gerar |
-| **2** | Janelas de correr, giro, maxim-ar, fixa, basculante | GeometryBuilder, Biblioteca |
-| **3** | Claraboias: fixa, basculante, de abrir, modular | RoofWindows, GeometryBuilder.Void |
-| **4** | Variantes complexas: pivô, oscilo-batente, sanfonada, seccional, formas especiais | Sweep, Blend, NestedBuilder |
-| **5** | Ferramentas de manutenção: Editar, Regerar, Validar, Relatório, Lote | FamilyReader, FamilyValidator, TypeReporter |
-
-O catálogo cobre todas as famílias desde o início. A implementação segue as fases acima, porque cada família exige geometria e testes próprios no Revit.
-
----
-
-## 8. Decisões pendentes
-
-- Versão do .NET do Revit 2027 (define o `.csproj`)
-- Templates `.rft` a usar para claraboias (janela em telhado ou genérico)
-- Se o sistema de fachada cortina entra nesta versão
-- Se o Vetra será só uso interno ou distribuído (impacta licenças e marcas)
+- **.NET**: o Revit 2027 usa `net10.0-windows`.
+- **Parede cortina**: incluída como componentes (painéis, janelas, portas). O sistema de parede cortina continua sendo o nativo do Revit.
+- **Variantes como parâmetros**: lado, sentido, bandeira, tipo de folha, acessórios e quantidades são parâmetros, para reduzir o número de arquivos sem perder modelos.
+- **Formas especiais**: oval implementada como oblonga (semicírculos + retas); domo elíptico como domo alongado; domo poligonal como octogonal facetado.
+- **Janela de canto**: a ala perpendicular é gerada na família, mas o Revit não recorta automaticamente a segunda parede.

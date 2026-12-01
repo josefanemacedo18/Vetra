@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vetra.Core/Vetra.Core.csproj" />
+    <Project Path="src/Vetra.Revit/Vetra.Revit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vetra.Core.Tests/Vetra.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/GerarDoc/GerarDoc.csproj" />
+  </Folder>
+</Solution>

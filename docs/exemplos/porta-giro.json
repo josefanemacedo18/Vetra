@@ -1,0 +1,32 @@
+{
+  "ReceitaId": "POR-GIR-1",
+  "NomeFamilia": "Porta Interna Visor 80",
+  "Versao": "1.0.0",
+  "Valores": {
+    "Tipo_Folha": 2,
+    "Bandeira": 0
+  },
+  "Textos": {
+    "Material_Folha": "Madeira carvalho"
+  },
+  "Tipos": [
+    {
+      "Nome": "P1 - 0700 x 2100",
+      "Valores": {
+        "Largura": 700
+      }
+    },
+    {
+      "Nome": "P2 - 0800 x 2100",
+      "Valores": {
+        "Largura": 800
+      }
+    },
+    {
+      "Nome": "P3 - 0900 x 2100",
+      "Valores": {
+        "Largura": 900
+      }
+    }
+  ]
+}

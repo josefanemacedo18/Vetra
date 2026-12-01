@@ -1,0 +1,28 @@
+[
+{
+  "ReceitaId": "JAN-COR-2",
+  "NomeFamilia": "Janela Correr J1",
+  "Versao": "1.0.0",
+  "Valores": {},
+  "Textos": {}
+},
+{
+  "ReceitaId": "JAN-MAX-1",
+  "NomeFamilia": "Janela Maxim-Ar Banheiro",
+  "Versao": "1.0.0",
+  "Valores": {
+    "Peitoril": 1600
+  },
+  "Textos": {}
+},
+{
+  "ReceitaId": "CLA-MOD",
+  "NomeFamilia": "Claraboia Modular 3x2",
+  "Versao": "1.0.0",
+  "Valores": {
+    "Colunas": 3,
+    "Linhas": 2
+  },
+  "Textos": {}
+}
+]

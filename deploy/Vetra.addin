@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Vetra</Name>
+    <Assembly>Vetra\Vetra.Revit.dll</Assembly>
+    <FullClassName>Vetra.Revit.App</FullClassName>
+    <ClientId>da418aa1-f75e-490e-9f3a-1801d709c268</ClientId>
+    <VendorId>VETRA</VendorId>
+    <VendorDescription>Vetra - gerador de portas, janelas e claraboias parametricas</VendorDescription>
+  </AddIn>
+</RevitAddIns>

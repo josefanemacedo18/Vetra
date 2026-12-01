@@ -307,7 +307,7 @@ Categorias no Revit:
 
 ---
 
-## 5. Itens de decisão (fora da família Revit padrão)
+## 5. Decisões
 
-- **Painel de fachada cortina (curtain wall):** no Revit é um sistema próprio, não uma família de porta ou janela. O Vetra gera os componentes (painel, porta e janela de fachada). O sistema completo fica para uma fase futura, a ser confirmada.
-- **Guarda-corpo e grade de proteção:** incluídos apenas como acessórios de janelas e portas. Não são famílias independentes nesta versão.
+- **Painel de fachada cortina (curtain wall):** incluído. O Vetra gera os componentes (painéis de vidro, cego, com divisões e veneziana; janelas e portas de painel). O sistema de parede cortina em si continua sendo o nativo do Revit.
+- **Guarda-corpo e grade de proteção:** incluídos como acessórios de janelas e portas (parâmetros de visibilidade), não como famílias independentes.

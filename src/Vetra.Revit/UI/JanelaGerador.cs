@@ -1,0 +1,479 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using Vetra.Core.Catalogo;
+using Vetra.Core.Especificacao;
+using Vetra.Core.Modelo;
+using Vetra.Core.Validacao;
+
+namespace Vetra.Revit.UI;
+
+/// <summary>Janela principal: escolha do modelo, parâmetros, tabela de tipos e geração.</summary>
+public sealed class JanelaGerador : Window
+{
+    private readonly ComboBox _categoria = new() { Margin = new Thickness(0, 0, 0, 6) };
+    private readonly TextBox _busca = new() { Margin = new Thickness(0, 0, 0, 6) };
+    private readonly ListBox _lista = new();
+    private readonly TextBlock _titulo = new() { FontSize = 18, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+    private readonly TextBlock _descricao = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 8), Foreground = Brushes.DimGray };
+    private readonly TextBox _nome = new() { MinWidth = 300 };
+    private readonly DataGrid _gradeParams = Grade();
+    private readonly DataGrid _gradeTipos = Grade();
+    private readonly TextBox _pasta = new() { MinWidth = 380 };
+    private readonly CheckBox _carregar = new() { Content = "Carregar no projeto", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+    private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
+
+    private Receita? _receita;
+    private DataTable? _tabParams;
+    private DataTable? _tabTipos;
+    private readonly CategoriaVetra? _filtroInicial;
+
+    public EspecificacaoFamilia? Resultado { get; private set; }
+    public string PastaSaida => _pasta.Text.Trim();
+    public bool Carregar => _carregar.IsChecked == true;
+
+    public JanelaGerador(ConfiguracaoVetra cfg, CategoriaVetra? filtro, EspecificacaoFamilia? inicial = null, bool permitirTrocarModelo = true)
+    {
+        _filtroInicial = filtro;
+        Title = $"Vetra — Gerador de famílias paramétricas ({CatalogoVetra.Itens.Count} modelos)";
+        Width = 1180;
+        Height = 760;
+        MinWidth = 900;
+        MinHeight = 560;
+        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        _pasta.Text = cfg.PastaSaida;
+        _carregar.IsChecked = cfg.CarregarNoProjeto;
+
+        var raiz = new Grid { Margin = new Thickness(12) };
+        raiz.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(320) });
+        raiz.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(12) });
+        raiz.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        // ---------------- esquerda: catálogo
+        var esq = new DockPanel();
+        _categoria.Items.Add("Todas as categorias");
+        foreach (var c in Enum.GetValues<CategoriaVetra>()) _categoria.Items.Add(CatalogoVetra.NomeCategoria(c));
+        _categoria.SelectedIndex = filtro.HasValue ? (int)filtro.Value + 1 : 0;
+        _categoria.SelectionChanged += (_, _) => Filtrar();
+        _busca.TextChanged += (_, _) => Filtrar();
+        _busca.ToolTip = "Buscar por nome, grupo ou código";
+        DockPanel.SetDock(_categoria, Dock.Top);
+        DockPanel.SetDock(_busca, Dock.Top);
+        esq.Children.Add(_categoria);
+        esq.Children.Add(Rotulado("Buscar", _busca, Dock.Top));
+        _lista.SelectionChanged += (_, _) => Selecionar();
+        esq.Children.Add(_lista);
+        Grid.SetColumn(esq, 0);
+        raiz.Children.Add(esq);
+
+        // ---------------- direita: detalhes
+        var dir = new DockPanel();
+        var topo = new StackPanel();
+        topo.Children.Add(_titulo);
+        topo.Children.Add(_descricao);
+        var linhaNome = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
+        linhaNome.Children.Add(new TextBlock { Text = "Nome da família:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
+        linhaNome.Children.Add(_nome);
+        topo.Children.Add(linhaNome);
+        DockPanel.SetDock(topo, Dock.Top);
+        dir.Children.Add(topo);
+
+        var rodape = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
+        var linhaPasta = new StackPanel { Orientation = Orientation.Horizontal };
+        linhaPasta.Children.Add(new TextBlock { Text = "Pasta de saída:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
+        linhaPasta.Children.Add(_pasta);
+        linhaPasta.Children.Add(Botao("...", (_, _) => EscolherPasta(), 32));
+        linhaPasta.Children.Add(_carregar);
+        rodape.Children.Add(linhaPasta);
+        var botoes = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0) };
+        botoes.Children.Add(Botao("Validar", (_, _) => Validar(true)));
+        botoes.Children.Add(Botao("Gerar família", (_, _) => Gerar(), destaque: true));
+        botoes.Children.Add(Botao("Cancelar", (_, _) => { DialogResult = false; }));
+        rodape.Children.Add(botoes);
+        rodape.Children.Add(_status);
+        DockPanel.SetDock(rodape, Dock.Bottom);
+        dir.Children.Add(rodape);
+
+        var abas = new TabControl();
+        abas.Items.Add(new TabItem { Header = "Parâmetros", Content = _gradeParams });
+        var painelTipos = new DockPanel();
+        var botoesTipos = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
+        botoesTipos.Children.Add(Botao("Adicionar tipo", (_, _) => AdicionarTipo()));
+        botoesTipos.Children.Add(Botao("Remover tipo", (_, _) => RemoverTipo()));
+        botoesTipos.Children.Add(Botao("Importar CSV", (_, _) => ImportarCsv()));
+        botoesTipos.Children.Add(Botao("Exportar CSV", (_, _) => ExportarCsv()));
+        botoesTipos.Children.Add(Botao("Adicionar coluna", (_, _) => AdicionarColuna()));
+        DockPanel.SetDock(botoesTipos, Dock.Top);
+        painelTipos.Children.Add(botoesTipos);
+        painelTipos.Children.Add(_gradeTipos);
+        abas.Items.Add(new TabItem { Header = "Tipos", Content = painelTipos });
+        dir.Children.Add(abas);
+        Grid.SetColumn(dir, 2);
+        raiz.Children.Add(dir);
+        Content = raiz;
+
+        Filtrar();
+        if (inicial != null)
+        {
+            var item = _lista.Items.Cast<ItemLista>().FirstOrDefault(i => i.Item.Id == inicial.ReceitaId);
+            if (item == null)
+            {
+                _categoria.SelectedIndex = 0;
+                Filtrar();
+                item = _lista.Items.Cast<ItemLista>().FirstOrDefault(i => i.Item.Id == inicial.ReceitaId);
+            }
+            if (item != null)
+            {
+                _lista.SelectedItem = item;
+                Preencher(inicial);
+            }
+            if (!permitirTrocarModelo)
+            {
+                _lista.IsEnabled = false;
+                _categoria.IsEnabled = false;
+                _busca.IsEnabled = false;
+            }
+        }
+        else if (_lista.Items.Count > 0) _lista.SelectedIndex = 0;
+    }
+
+    private sealed record ItemLista(ItemCatalogo Item)
+    {
+        public override string ToString() => $"{Item.Nome.Replace("Vetra ", "")}   [{Item.Id}]";
+    }
+
+    private static DataGrid Grade()
+    {
+        var g = new DataGrid
+        {
+            AutoGenerateColumns = true, CanUserAddRows = false, CanUserDeleteRows = false, HeadersVisibility = DataGridHeadersVisibility.Column,
+            SelectionMode = DataGridSelectionMode.Single, AlternatingRowBackground = new SolidColorBrush(Color.FromRgb(245, 247, 250)),
+        };
+        g.AutoGeneratingColumn += (_, e) =>
+        {
+            if (e.PropertyName is "Parâmetro" or "Unidade" or "Descrição" or "Grupo") e.Column.IsReadOnly = true;
+            if (e.PropertyName == "Descrição") e.Column.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
+        };
+        return g;
+    }
+
+    private static Button Botao(string texto, RoutedEventHandler acao, double largura = 0, bool destaque = false)
+    {
+        var b = new Button { Content = texto, Margin = new Thickness(4, 0, 0, 0), Padding = new Thickness(12, 4, 12, 4) };
+        if (largura > 0) { b.Width = largura; b.Padding = new Thickness(0); }
+        if (destaque) { b.FontWeight = FontWeights.SemiBold; b.IsDefault = true; }
+        b.Click += acao;
+        return b;
+    }
+
+    private static UIElement Rotulado(string rotulo, UIElement e, Dock dock)
+    {
+        var p = new StackPanel();
+        p.Children.Add(new TextBlock { Text = rotulo, Foreground = Brushes.DimGray });
+        p.Children.Add(e);
+        DockPanel.SetDock(p, dock);
+        return p;
+    }
+
+    private void Filtrar()
+    {
+        var termo = Vetra.Revit.Motor.Texto.SemAcentos(_busca.Text ?? "").ToLowerInvariant().Trim();
+        CategoriaVetra? cat = _categoria.SelectedIndex > 0 ? (CategoriaVetra)(_categoria.SelectedIndex - 1) : null;
+        var atual = (_lista.SelectedItem as ItemLista)?.Item.Id;
+        _lista.Items.Clear();
+        foreach (var i in CatalogoVetra.Itens)
+        {
+            if (cat.HasValue && i.Categoria != cat.Value) continue;
+            var texto = Vetra.Revit.Motor.Texto.SemAcentos($"{i.Nome} {i.Grupo} {i.Id} {i.Descricao}").ToLowerInvariant();
+            if (termo.Length > 0 && !texto.Contains(termo)) continue;
+            _lista.Items.Add(new ItemLista(i));
+        }
+        var sel = _lista.Items.Cast<ItemLista>().FirstOrDefault(x => x.Item.Id == atual);
+        if (sel != null) _lista.SelectedItem = sel;
+        _ = _filtroInicial;
+    }
+
+    private void Selecionar()
+    {
+        if (_lista.SelectedItem is not ItemLista item) return;
+        _receita = CatalogoVetra.Criar(item.Item.Id);
+        _titulo.Text = _receita.Nome;
+        _descricao.Text = $"{CatalogoVetra.NomeCategoria(_receita.Categoria)} › {_receita.Grupo}\n{_receita.Descricao}\n" +
+                          $"{_receita.Formas.Count} formas · {_receita.Planos.Count} planos de referência · {_receita.Parametros.Count} parâmetros";
+        _nome.Text = _receita.Nome;
+        MontarTabelas(_receita);
+        _status.Text = "";
+    }
+
+    // ------------------------------------------------------------------ tabelas
+
+    private static string Unidade(TipoParametro t) => t switch
+    {
+        TipoParametro.Comprimento => "mm",
+        TipoParametro.Angulo => "°",
+        TipoParametro.Inteiro => "nº",
+        TipoParametro.SimNao => "sim/não",
+        TipoParametro.Material => "material",
+        TipoParametro.Texto => "texto",
+        _ => "",
+    };
+
+    private static string Grupo(GrupoParametro g) => g switch
+    {
+        GrupoParametro.Dimensoes => "Dimensões",
+        GrupoParametro.Construcao => "Construção",
+        GrupoParametro.Materiais => "Materiais",
+        GrupoParametro.Visibilidade => "Visibilidade",
+        GrupoParametro.Dados => "Dados",
+        GrupoParametro.Identidade => "Identidade",
+        _ => "Interno",
+    };
+
+    private static string Formatar(Parametro p, double v) => p.Tipo switch
+    {
+        TipoParametro.SimNao => v != 0 ? "Sim" : "Não",
+        _ => v.ToString("0.###", CultureInfo.CurrentCulture),
+    };
+
+    private static string ValorTexto(Parametro p) => p.Tipo is TipoParametro.Material or TipoParametro.Texto ? p.PadraoTexto ?? "" : Formatar(p, p.Padrao);
+
+    private void MontarTabelas(Receita r)
+    {
+        _tabParams = new DataTable();
+        foreach (var c in new[] { "Parâmetro", "Valor", "Unidade", "Grupo", "Descrição" }) _tabParams.Columns.Add(c);
+        foreach (var p in r.Parametros.Where(p => p.PodeEditar && p.Grupo != GrupoParametro.Interno))
+            _tabParams.Rows.Add(p.Nome, ValorTexto(p), Unidade(p.Tipo), Grupo(p.Grupo), p.Descricao ?? "");
+        _gradeParams.ItemsSource = _tabParams.DefaultView;
+
+        var colunas = r.Parametros.Where(p => p.ColunaDeTipo && p.PodeEditar).Select(p => p.Nome)
+            .Concat(r.Tipos.SelectMany(t => t.Valores.Keys)).Distinct().ToList();
+        _tabTipos = new DataTable();
+        _tabTipos.Columns.Add("Nome");
+        foreach (var c in colunas) _tabTipos.Columns.Add(c);
+        foreach (var t in r.Tipos)
+        {
+            var a = AvaliacaoReceita.Avaliar(r, t);
+            var linha = _tabTipos.NewRow();
+            linha["Nome"] = t.Nome;
+            foreach (var c in colunas)
+            {
+                var p = r.Parametro(c)!;
+                linha[c] = Formatar(p, a.Numero(c));
+            }
+            _tabTipos.Rows.Add(linha);
+        }
+        _gradeTipos.ItemsSource = _tabTipos.DefaultView;
+    }
+
+    private void Preencher(EspecificacaoFamilia e)
+    {
+        if (_receita == null || _tabParams == null) return;
+        var r = e.Aplicar();
+        _receita = r;
+        _nome.Text = r.Nome;
+        MontarTabelas(r);
+    }
+
+    private static bool TentarNumero(Parametro p, string s, out double v)
+    {
+        s = (s ?? "").Trim();
+        if (p.Tipo == TipoParametro.SimNao)
+        {
+            var n = Vetra.Revit.Motor.Texto.SemAcentos(s).ToLowerInvariant();
+            if (n is "sim" or "s" or "yes" or "true" or "1" or "verdadeiro") { v = 1; return true; }
+            if (n is "nao" or "n" or "no" or "false" or "0" or "falso" or "") { v = 0; return true; }
+            v = 0;
+            return false;
+        }
+        return double.TryParse(s, NumberStyles.Float, CultureInfo.CurrentCulture, out v)
+               || double.TryParse(s.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out v);
+    }
+
+    /// <summary>Monta a especificação a partir do que está nas tabelas.</summary>
+    private EspecificacaoFamilia? Especificacao(List<string> erros)
+    {
+        if (_receita == null || _tabParams == null || _tabTipos == null) return null;
+        _gradeParams.CommitEdit(DataGridEditingUnit.Row, true);
+        _gradeTipos.CommitEdit(DataGridEditingUnit.Row, true);
+        var original = CatalogoVetra.Criar(_receita.Id);
+        var e = new EspecificacaoFamilia { ReceitaId = _receita.Id, NomeFamilia = _nome.Text.Trim() };
+        foreach (DataRow linha in _tabParams.Rows)
+        {
+            var nome = (string)linha["Parâmetro"];
+            var p = original.Parametro(nome);
+            if (p == null) continue;
+            var s = linha["Valor"]?.ToString() ?? "";
+            if (p.Tipo is TipoParametro.Material or TipoParametro.Texto)
+            {
+                if (s != (p.PadraoTexto ?? "")) e.Textos[nome] = s;
+            }
+            else if (TentarNumero(p, s, out var v))
+            {
+                if (Math.Abs(v - p.Padrao) > 1e-9) e.Valores[nome] = v;
+            }
+            else erros.Add($"Valor inválido para {nome}: '{s}'.");
+        }
+        e.Tipos = new List<TipoFamilia>();
+        foreach (DataRow linha in _tabTipos.Rows)
+        {
+            var t = new TipoFamilia { Nome = linha["Nome"]?.ToString()?.Trim() ?? "" };
+            if (t.Nome.Length == 0) { erros.Add("Há tipo sem nome."); continue; }
+            foreach (DataColumn c in _tabTipos.Columns)
+            {
+                if (c.ColumnName == "Nome") continue;
+                var p = original.Parametro(c.ColumnName);
+                var s = linha[c]?.ToString() ?? "";
+                if (p == null || s.Trim().Length == 0) continue;
+                if (TentarNumero(p, s, out var v)) t.Valores[c.ColumnName] = v;
+                else erros.Add($"Tipo {t.Nome}: valor inválido em {c.ColumnName}.");
+            }
+            e.Tipos.Add(t);
+        }
+        if (e.Tipos.Count == 0) erros.Add("A família precisa de pelo menos um tipo.");
+        if (string.IsNullOrWhiteSpace(e.NomeFamilia)) erros.Add("Informe o nome da família.");
+        return e;
+    }
+
+    private bool Validar(bool avisarOk)
+    {
+        var erros = new List<string>();
+        var e = Especificacao(erros);
+        if (e != null && erros.Count == 0)
+        {
+            try { erros.AddRange(e.AplicarEValidar().Erros); }
+            catch (Exception ex) { erros.Add(ex.Message); }
+        }
+        if (erros.Count > 0)
+        {
+            _status.Foreground = Brushes.Firebrick;
+            _status.Text = string.Join("\n", erros.Take(12)) + (erros.Count > 12 ? $"\n... e mais {erros.Count - 12}." : "");
+            return false;
+        }
+        _status.Foreground = Brushes.SeaGreen;
+        _status.Text = avisarOk ? "Especificação válida: todas as fórmulas, cotas e perfis conferem em todos os tipos." : "";
+        return true;
+    }
+
+    private void Gerar()
+    {
+        if (!Validar(false)) return;
+        var erros = new List<string>();
+        Resultado = Especificacao(erros);
+        if (string.IsNullOrWhiteSpace(PastaSaida))
+        {
+            _status.Text = "Informe a pasta de saída.";
+            return;
+        }
+        DialogResult = true;
+    }
+
+    // ------------------------------------------------------------------ tipos
+
+    private void AdicionarTipo()
+    {
+        if (_tabTipos == null) return;
+        var linha = _tabTipos.NewRow();
+        if (_tabTipos.Rows.Count > 0) linha.ItemArray = (object?[])_tabTipos.Rows[_tabTipos.Rows.Count - 1].ItemArray.Clone();
+        linha["Nome"] = $"Tipo {_tabTipos.Rows.Count + 1}";
+        _tabTipos.Rows.Add(linha);
+    }
+
+    private void RemoverTipo()
+    {
+        if (_gradeTipos.SelectedItem is DataRowView v && _tabTipos is { Rows.Count: > 1 }) v.Row.Delete();
+    }
+
+    private void AdicionarColuna()
+    {
+        if (_receita == null || _tabTipos == null) return;
+        var opcoes = _receita.Parametros.Where(p => p.PodeEditar && p.Tipo is not (TipoParametro.Material or TipoParametro.Texto)
+                                                   && !_tabTipos.Columns.Contains(p.Nome)).Select(p => p.Nome).ToList();
+        var escolha = new JanelaEscolha("Adicionar coluna à tabela de tipos", opcoes) { Owner = this };
+        if (escolha.ShowDialog() != true || escolha.Escolhido == null) return;
+        var nome = escolha.Escolhido;
+        _tabTipos.Columns.Add(nome);
+        var p = _receita.Parametro(nome)!;
+        foreach (DataRow l in _tabTipos.Rows) l[nome] = Formatar(p, p.Padrao);
+        _gradeTipos.ItemsSource = null;
+        _gradeTipos.ItemsSource = _tabTipos.DefaultView;
+    }
+
+    private void ImportarCsv()
+    {
+        if (_receita == null) return;
+        var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "CSV (*.csv;*.txt)|*.csv;*.txt", Title = "Importar tipos" };
+        if (dlg.ShowDialog(this) != true) return;
+        try
+        {
+            var tipos = CsvTipos.Importar(File.ReadAllText(dlg.FileName), _receita);
+            var r = CatalogoVetra.Criar(_receita.Id);
+            r.Tipos.Clear();
+            r.Tipos.AddRange(tipos);
+            foreach (var t in tipos)
+            foreach (var k in t.Valores.Keys)
+                if (r.Parametro(k) is { } p && !p.ColunaDeTipo) r.Parametros[r.Parametros.IndexOf(p)] = Clonar(p, coluna: true);
+            MontarTabelas(r);
+            _status.Foreground = Brushes.SeaGreen;
+            _status.Text = $"{tipos.Count} tipos importados.";
+        }
+        catch (Exception ex)
+        {
+            _status.Foreground = Brushes.Firebrick;
+            _status.Text = ex.Message;
+        }
+    }
+
+    private static Parametro Clonar(Parametro p, bool coluna) => new()
+    {
+        Nome = p.Nome, Tipo = p.Tipo, Instancia = p.Instancia, Formula = p.Formula, Padrao = p.Padrao, PadraoTexto = p.PadraoTexto, Grupo = p.Grupo,
+        Descricao = p.Descricao, Embutido = p.Embutido, ColunaDeTipo = coluna, Minimo = p.Minimo, Maximo = p.Maximo,
+    };
+
+    private void ExportarCsv()
+    {
+        if (_tabTipos == null) return;
+        var dlg = new Microsoft.Win32.SaveFileDialog { Filter = "CSV (*.csv)|*.csv", FileName = (_nome.Text.Length > 0 ? _nome.Text : "tipos") + ".csv" };
+        if (dlg.ShowDialog(this) != true) return;
+        var linhas = new List<string> { string.Join(";", _tabTipos.Columns.Cast<DataColumn>().Select(c => c.ColumnName)) };
+        foreach (DataRow l in _tabTipos.Rows) linhas.Add(string.Join(";", l.ItemArray.Select(x => x?.ToString())));
+        File.WriteAllLines(dlg.FileName, linhas);
+        _status.Foreground = Brushes.SeaGreen;
+        _status.Text = "Tabela exportada.";
+    }
+
+    private void EscolherPasta()
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Pasta de saída das famílias", InitialDirectory = Directory.Exists(PastaSaida) ? PastaSaida : null };
+        if (dlg.ShowDialog(this) == true) _pasta.Text = dlg.FolderName;
+    }
+}
+
+/// <summary>Lista simples para escolher um item.</summary>
+public sealed class JanelaEscolha : Window
+{
+    private readonly ListBox _lista = new();
+    public string? Escolhido { get; private set; }
+
+    public JanelaEscolha(string titulo, IEnumerable<string> opcoes)
+    {
+        Title = titulo;
+        Width = 360;
+        Height = 480;
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        foreach (var o in opcoes) _lista.Items.Add(o);
+        var ok = new Button { Content = "OK", IsDefault = true, Padding = new Thickness(16, 4, 16, 4), Margin = new Thickness(0, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Right };
+        ok.Click += (_, _) => { Escolhido = _lista.SelectedItem as string; DialogResult = Escolhido != null; };
+        _lista.MouseDoubleClick += (_, _) => { Escolhido = _lista.SelectedItem as string; DialogResult = Escolhido != null; };
+        var p = new DockPanel { Margin = new Thickness(12) };
+        DockPanel.SetDock(ok, Dock.Bottom);
+        p.Children.Add(ok);
+        p.Children.Add(_lista);
+        Content = p;
+    }
+}

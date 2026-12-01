@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+*.rfa
+*.0*.rfa
+TestResults/
