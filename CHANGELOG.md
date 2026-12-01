@@ -1,5 +1,30 @@
 # Histórico de versões
 
+## 1.3.0
+
+### Criador de esquadrias (novo)
+- Editor visual: divisão livre em colunas e linhas, abertura e preenchimento por célula, materiais por célula, divisórias arrastáveis, medidas fixas ou proporcionais, topo em arco pleno (com leque) ou abatido, desfazer/refazer, prévia da família real e validação contínua.
+- Portas, janelas e painéis de parede cortina; folhas de giro, maxim-ar, basculante, pivotantes, oscilo-batente, de correr (em trilhos), portas de giro, vaivém, pivotantes e de correr; preenchimentos de vidro com pinázios, cego, almofadado, ripado vertical e horizontal, veneziana, treliça e grade, com fundo de vidro ou painel.
+- Biblioteca de modelos do usuário (`.vetra.json`), importação e exportação; **Editar família** reabre o criador.
+- 34 modelos prontos (portas, janelas, divisórias e esquadrias de cortina).
+
+### Parede cortina
+- **Esquadria na cortina**: troca painéis selecionados por portas, janelas ou painéis Vetra (reconhecidos nas tabelas de portas e janelas), com os materiais de vidro e montante da cortina.
+- **Restaurar painel**: volta ao painel original.
+- Famílias de cortina com materiais por instância e registro do painel substituído.
+
+### Guarda-corpos (nova categoria, 17 famílias)
+- Vidro (perfil U, spigots, fixação lateral, montantes de inox, escada, curvo), barras verticais (reto e escada), tubos horizontais, cabos de aço, tela, chapa perfurada, ripado de madeira, balaústres torneados, ferro forjado, mureta com gradil e corrimão duplo de parede.
+- Comprimento de instância (montantes, painéis e barras se redistribuem), verificação de altura mínima (NBR 14718) e de vão livre entre elementos.
+- Quadro de guarda-corpos no comando **Tabelas**.
+
+### Portões (+13)
+- Brise de lâminas inclinadas, vidro com quadro de alumínio, barras com lanças, arqueado, madeira com mão-francesa, porteira tubular, chapa perfurada, misto, ripas horizontais, alambrado, correr suspenso, telescópico e pivô central.
+
+### Correções
+- O guarda-corpo de balaústres vinha com 1,00 m de altura; agora 1,10 m (mínimo da NBR 14718).
+- Tipos de famílias sem largura (guarda-corpos) recebiam nome " x 1100"; agora "Altura 1100".
+
 ## 1.2.0
 
 ### Catálogo (191 → 257 famílias), para todo tipo de imóvel

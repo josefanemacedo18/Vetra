@@ -9,7 +9,7 @@ public static class Traducao
     public static string Nome(string nome, IdiomaParametros idioma, string prefixo = "") =>
         prefixo + (idioma == IdiomaParametros.Ingles && Ingles.TryGetValue(nome, out var en) ? en : nome);
 
-    public static readonly IReadOnlyDictionary<string, string> Ingles = new Dictionary<string, string>(StringComparer.Ordinal)
+    public static readonly IReadOnlyDictionary<string, string> Ingles = Completar(new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["Aba_Espessura"] = "Flange_Thickness", ["Aba_Largura"] = "Flange_Width", ["Acessorio_Tamanho"] = "Accessory_Size", ["Acionamento"] = "Operation",
         ["Ala_Espessura"] = "Wing_Thickness", ["Ala_Folga"] = "Wing_Clearance", ["Almofada_Espessura"] = "Raised_Panel_Thickness", ["Almofada_Margem"] = "Raised_Panel_Margin",
@@ -259,5 +259,86 @@ public static class Traducao
         ["Visao_Altura"] = "Vision_Strip_Height",
         ["Visao_Base"] = "Vision_Strip_Base",
         ["Visor"] = "Viewing_Window",
-    };
+        // versão 1.3
+        ["Pinazio_Prof"] = "Muntin_Depth", ["Ripa_Profundidade"] = "Slat_Depth", ["Ripa_Relevo"] = "Slat_Relief", ["Raio_Topo"] = "Head_Arch_Radius",
+        ["Topo_Meia_Corda"] = "Head_Arch_Half_Chord", ["Material_Ripas"] = "Material_Slats",
+        ["Afastamento_Borda"] = "Edge_Offset",
+        ["Afastamento_Parede"] = "Wall_Offset",
+        ["Altura_Minima_Norma"] = "Code_Minimum_Height",
+        ["Atende_Altura_Minima"] = "Meets_Minimum_Height",
+        ["Atende_Espacamento"] = "Meets_Spacing",
+        ["Balaustre_Passo"] = "Baluster_Spacing",
+        ["Balaustre_Raio"] = "Baluster_Radius",
+        ["Balaustres"] = "Balusters",
+        ["Barra_Passo"] = "Bar_Spacing",
+        ["Barra_Secao"] = "Bar_Section",
+        ["Barras_Folha"] = "Bars_Per_Leaf",
+        ["Barras_Lanca"] = "Spear_Bars",
+        ["Botao_Diametro"] = "Button_Diameter",
+        ["Cabo_Diametro"] = "Cable_Diameter",
+        ["Cabo_Passo"] = "Cable_Spacing",
+        ["Cabos"] = "Cables",
+        ["Corrimao"] = "Top_Rail",
+        ["Corrimao_Inferior"] = "Lower_Handrail_Height",
+        ["Corrimao_Largura"] = "Rail_Width",
+        ["Espacamento_Livre"] = "Clear_Spacing",
+        ["Espacamento_Maximo"] = "Maximum_Spacing",
+        ["Fixacao_Abaixo"] = "Fixing_Depth_Below",
+        ["Junta_Vidro"] = "Glass_Joint",
+        ["Lamina_Inclinacao"] = "Blade_Rise",
+        ["Laminas_Portao"] = "Gate_Blades",
+        ["Lanca_Altura"] = "Spear_Height",
+        ["Lanca_Largura"] = "Spear_Width",
+        ["Material_Chapa"] = "Material_Sheet",
+        ["Material_Corrimao"] = "Material_Handrail",
+        ["Material_Mureta"] = "Material_Low_Wall",
+        ["Material_Preenchimento"] = "Material_Infill",
+        ["Mureta_Altura"] = "Low_Wall_Height",
+        ["Mureta_Largura"] = "Low_Wall_Width",
+        ["Norma"] = "Standard",
+        ["Norma_Acessibilidade"] = "Accessibility_Standard",
+        ["Paineis_Vidro"] = "Glass_Panels",
+        ["Painel_Base"] = "Panel_Base",
+        ["Painel_Maximo"] = "Maximum_Panel_Length",
+        ["Perfil_U_Altura"] = "U_Channel_Height",
+        ["Perfil_U_Largura"] = "U_Channel_Width",
+        ["Poste_Secao"] = "Post_Section",
+        ["Postes_Intermediarios"] = "Intermediate_Posts",
+        ["Prolongamento"] = "Extension",
+        ["Quadro_Secao"] = "Frame_Section",
+        ["Raio"] = "Radius",
+        ["Ripa_Altura"] = "Slat_Height",
+        ["Ripa_Espessura"] = "Slat_Thickness",
+        ["Ripa_Passo"] = "Slat_Spacing",
+        ["Ripas_Horizontais"] = "Horizontal_Slats",
+        ["Rodape_Altura"] = "Plinth_Height",
+        ["Rodape_Largura"] = "Plinth_Width",
+        ["Spigot_Altura"] = "Spigot_Height",
+        ["Spigot_Secao"] = "Spigot_Section",
+        ["Suporte_Secao"] = "Bracket_Section",
+        ["Tabuas"] = "Boards",
+        ["Travessa_Altura"] = "Rail_Height",
+        ["Travessa_Espessura"] = "Rail_Thickness",
+        ["Travessa_Largura"] = "Rail_Section_Width",
+        ["Tubo_Passo"] = "Tube_Spacing",
+        ["Tubo_Secao"] = "Tube_Section",
+        ["Tubos"] = "Tubes",
+        ["Vao_Postes"] = "Post_Spacing",
+        ["Vidro_Base"] = "Glass_Base",
+        ["Vidro_Elevacao"] = "Glass_Elevation",
+        ["Vidro_Embutido"] = "Glass_Embedment",
+        ["Vidro_Folga"] = "Glass_Gap",
+    });
+
+    /// <summary>Nomes gerados pelo criador de esquadrias (medidas fixas e materiais por célula).</summary>
+    private static Dictionary<string, string> Completar(Dictionary<string, string> d)
+    {
+        for (var i = 1; i <= 200; i++)
+        {
+            d[$"Medida_{i}"] = $"Size_{i}";
+            d[$"Material_Celula_{i}"] = $"Material_Cell_{i}";
+        }
+        return d;
+    }
+
 }

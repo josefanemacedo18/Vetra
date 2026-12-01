@@ -166,6 +166,35 @@ Categorias no Revit:
 - Porta de ferro forjado com vidro (arabescos)
 - Porta art déco (frisos escalonados)
 
+### 1.20 Portas de grade (modelos prontos do criador)
+- Porta com Bandeira em Leque
+- Porta com Lateral Ripada e Bandeira
+- Entrada Envidraçada com Laterais e Bandeira
+- Porta Pivotante Ripada com Lateral Canelada
+- Porta Almofadada 2 Folhas com Bandeira Veneziana
+- Porta-Janela de Correr com Bandeira
+- Porta de Correr 4 Folhas com Fixos
+- Porta Vaivém de Vidro
+- Porta Francesa com Pinázios e Bandeira
+- Porta com Laterais de Treliça
+- Porta Ripada Horizontal
+- Porta de Ferro com Grade e Vidro
+
+### 1.21 Portões de design
+- Portão de correr brise (lâminas inclinadas)
+- Portão de vidro com quadro de alumínio
+- Portão de barras com lanças
+- Portão arqueado (topo em arco)
+- Portão de madeira com mão-francesa
+- Porteira tubular (rural)
+- Portão de chapa perfurada
+- Portão misto (chapa embaixo, barras em cima)
+- Portão de ripas horizontais
+- Portão de alambrado (tela)
+- Portão de correr suspenso (trilho superior)
+- Portão telescópico (2 folhas no mesmo sentido)
+- Portão pivotante de eixo central
+
 ---
 
 ## 2. Janelas
@@ -301,6 +330,22 @@ Categorias no Revit:
 - Janela colonial de giro com pinázios e escuros internos
 - Janela com treliça de madeira (rótula / muxarabi)
 
+### 2.20 Janelas de grade (modelos prontos do criador)
+- Janela Tripartida com Maxim-Ar
+- Janela em Fita com Maxim-Ar
+- Janela de Madeira com Ripado
+- Janela com Bandeira em Leque
+- Janela Colonial em Arco Abatido
+- Janela de Correr com Bandeira Dividida
+- Janela de Correr com Veneziana Lateral
+- Janela Oscilo-Batente com Fixo
+- Janela Pivotante entre Fixos
+- Janela de Banheiro Basculante sobre Fixo
+- Janela Mosaico de Vidros
+- Janela com Treliça e Giro
+- Janela Gradeada com Maxim-Ar
+- Vitrine com Bandeira Basculante
+
 ---
 
 ## 3. Claraboias
@@ -414,6 +459,17 @@ Categorias no Revit:
 - Painel pele de vidro com tampas (capas) externas
 - Painel fotovoltaico integrado (BIPV)
 - Painel muxarabi (treliça de madeira)
+- Painéis, janelas e portas de grade para parede cortina (modelos prontos do criador)
+- Painéis, janelas e portas de grade para parede cortina (modelos prontos do criador)
+- Painel Ripado com Vidro Canelado
+- Painel Mosaico de Vidros
+- Painel Ripado Vertical
+- Painel de Treliça
+- Painéis, janelas e portas de grade para parede cortina (modelos prontos do criador)
+- Janela Projetante sobre Fixo para Cortina
+- Porta com Bandeira para Cortina
+- Janela de Madeira com Ripado para Cortina
+- Porta de Correr com Bandeira para Cortina
 
 ---
 
@@ -459,57 +515,88 @@ Categorias no Revit:
 
 ---
 
-## 6. Atributos transversais (valem para todas as famílias)
+## 6. Guarda-corpos e corrimãos
 
-### 6.1 Dimensões
+Famílias baseadas em face (assentam no piso, laje ou degrau), com comprimento de instância: esticando a família, montantes, painéis e barras se redistribuem.
+
+### 6.1 Guarda-corpos de vidro
+- Vidro com perfil U e corrimão
+- Vidro com spigots (sem montantes)
+- Vidro com fixação lateral (botões na borda da laje)
+- Vidro entre montantes de inox com pinças
+- Vidro para escada (inclinado)
+- Vidro curvo
+
+### 6.2 Guarda-corpos de barras, cabos e telas
+- Barras verticais
+- Barras verticais para escada (inclinado)
+- Tubos horizontais
+- Cabos de aço inox
+- Tela de aço inox ou expandida
+- Chapa perfurada ou cega
+
+### 6.3 Guarda-corpos de madeira, alvenaria e estilos
+- Ripado de madeira
+- Balaústres torneados
+- Ferro forjado com arabescos
+- Mureta com gradil
+
+### 6.4 Corrimãos
+- Corrimão duplo de parede (acessibilidade)
+
+---
+
+## 7. Atributos transversais (valem para todas as famílias)
+
+### 7.1 Dimensões
 - Largura, altura, peitoril (janelas) e espessura de parede
 - Rough opening (vão de alvenaria)
 - Espessura de moldura, batente e caixilho
 - Espessura de vidro
 
-### 6.2 Estrutura
+### 7.2 Estrutura
 - Número de folhas
 - Número de divisões
 - Ângulo de abertura
 - Inclinação (claraboias)
 - Offset e posição na parede ou no telhado
 
-### 6.3 Vidro
+### 7.3 Vidro
 - Simples, duplo (IGU), triplo, laminado, temperado
 - Low-E, controle solar, colorido, fosco ou jateado
 - Aramado e resistente ao fogo
 
-### 6.4 Desempenho
+### 7.4 Desempenho
 - Corta-fogo: 30, 60 e 90 minutos
 - Acústico (Rw)
 - Térmico (U)
 - Segurança (antiintrusão, antivandalismo)
 - Estanqueidade
 
-### 6.5 Ferragens e acessórios
+### 7.5 Ferragens e acessórios
 - Dobradiças, fechaduras, puxadores, barras antipânico
 - Motores e sensores
 - Persianas e brises
 
 ---
 
-### 6.6 Dados BIM
+### 7.6 Dados BIM
 - Classificação OmniClass (tabela 23), UNIFORMAT II e campo para ABNT NBR 15965
 - Fabricante, modelo, código e URL do produto
 - Parâmetros compartilhados com GUID estável (tabelas e etiquetas)
 
-### 6.7 Tipo de imóvel
+### 7.7 Tipo de imóvel
 - Cada família indica os tipos de imóvel em que é usual: residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional e público, segurança (bancos e prisional), histórico e estilos
 - O gerador filtra o catálogo por tipo de imóvel, e o parâmetro `Usos_Indicados` leva a indicação para as tabelas
 
-### 6.8 Personalização (vale para todas as famílias)
+### 7.8 Personalização (vale para todas as famílias)
 - Largura, altura, peitoril, espessuras e folgas são parâmetros; tipos novos podem ser criados na tabela de tipos ou importados por CSV
 - Cada parte tem seu parâmetro de material (folha, batente, vidro, ferragem, grade, pilar, proteção...)
 - Tipo de folha, preenchimento de portão, bandeira, visor, grade, tela, proteção contra impacto, bate-maca, pilares e acessórios são ligados ou desligados por parâmetro
 
 ---
 
-## 7. Decisões
+## 8. Decisões
 
 - **Painel de fachada cortina (curtain wall):** incluído. O Vetra gera os componentes (painéis de vidro, cego, com divisões e veneziana; janelas e portas de painel). O sistema de parede cortina em si continua sendo o nativo do Revit.
 - **Guarda-corpo e grade de proteção:** incluídos como acessórios de janelas e portas (parâmetros de visibilidade), não como famílias independentes.
@@ -545,3 +632,8 @@ Categorias no Revit:
 - Shoji e fusuma: [Wikipedia — Shoji](https://en.wikipedia.org/wiki/Shoji), [Wikipedia — Fusuma](https://EN.wikipedia.com/wiki/Fusuma), [Japan Visitor — fusuma](https://www.japanvisitor.com/plan-your-trip/to-know/understanding-japan/fusuma-the-sliding-panels)
 - Fachadas (pele de vidro, structural glazing, unitizada, BIPV): [UTFPR — fachadas de vidro](https://riut.utfpr.edu.br/jspui/bitstream/1/19180/1/CT_GEOB_XXII_2016_03.pdf), [Poli-USP — fotovoltaico em fachadas](https://poli-integra.poli.usp.br/wp-content/uploads/2022/11/2019_Alvaro-Lucatelli-Russi-de-Moraes.pdf), [TU Wien — produtos BIPV](https://repositum.tuwien.at/bitstream/20.500.12708/211166/2/Frontini-2024-BIPV%20products-vor.pdf)
 - Janelas basculantes e industriais: [Sienge — janela basculante](https://sienge.com.br/blog/janela-basculante-o-que-e/), [Sienge — tipos de esquadrias](https://www.sienge.com.br/blog/tipos-de-esquadrias/)
+
+## Fontes da pesquisa (versão 1.3)
+
+- Guarda-corpos (altura mínima de 1,10 m e vãos entre elementos): [ABNT NBR 14718 (2001, cópia pública)](https://www.macae.rj.gov.br/midia/uploads/NBR%2014718_Guarda-Corpos_Edificacoes.pdf), [CBIC — revisão de 2019](https://cbic.org.br/inovacao/2019/09/06/publicada-revisao-da-norma-de-guarda-corpos-para-edificacao-3/), [Sienge — guarda-corpos e NBR 14718](https://sienge.com.br/blog/guarda-corpos-devem-atender-a-nbr-14718/), [Sindiconet](https://www.sindiconet.com.br/informese/guardacorpo-legal-noticias-manutencao)
+- Portões de design e industriais: [AECweb — portão de abrir 2 folhas](https://www.aecweb.com.br/produto/portao-de-abrir-2-folhas/36678), [AECweb — Mafergrade](https://www.aecweb.com.br/produto/portoes-mafergrade/109870), [AECweb — portão pivotante](https://www.aecweb.com.br/produto/portao-pivotante/31292), [Hydro — catálogo de portões](https://www.hydro.com/globalassets/catalogo_universal-portao-r7.pdf)

@@ -132,6 +132,7 @@ public sealed class JanelaGerador : Window
         linhaPasta.Children.Add(_carregar);
         rodape.Children.Add(linhaPasta);
         var botoes = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0) };
+        botoes.Children.Add(Botao("Personalizar no criador...", (_, _) => AbrirCriador()));
         botoes.Children.Add(Botao("Validar", (_, _) => Validar(true)));
         botoes.Children.Add(Botao("Gerar família", (_, _) => Gerar(), destaque: true));
         botoes.Children.Add(Botao("Cancelar", (_, _) => { DialogResult = false; }));
@@ -487,6 +488,37 @@ public sealed class JanelaGerador : Window
         _status.Foreground = Brushes.SeaGreen;
         _status.Text = avisarOk ? "Especificação válida: todas as fórmulas, cotas e perfis conferem em todos os tipos." : "";
         return true;
+    }
+
+    /// <summary>Abre o criador de esquadrias com o modelo selecionado (modelos de grade) ou com uma esquadria do mesmo tipo e tamanho.</summary>
+    private void AbrirCriador()
+    {
+        var item = (_lista.SelectedItem as ItemLista)?.Item;
+        var g = item == null ? null : Vetra.Core.Esquadrias.ModelosGrade.Grade(item.Id);
+        if (g == null && _receita != null)
+        {
+            var a = AvaliacaoReceita.Avaliar(_receita);
+            double N(string p) => _receita.Parametro(p) != null ? a.Numero(p) : 0;
+            var porta = _receita.Categoria == CategoriaVetra.Porta;
+            var cortina = _receita.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina;
+            g = new Vetra.Core.Esquadrias.GradeEsquadria
+            {
+                Nome = _receita.Nome + " personalizada",
+                Tipo = porta ? Vetra.Core.Esquadrias.TipoEsquadria.Porta : _receita.Categoria == CategoriaVetra.Cortina ? Vetra.Core.Esquadrias.TipoEsquadria.Painel : Vetra.Core.Esquadrias.TipoEsquadria.Janela,
+                Hospedagem = cortina || _receita.Categoria == CategoriaVetra.Cortina ? Vetra.Core.Esquadrias.HospedagemEsquadria.Cortina : Vetra.Core.Esquadrias.HospedagemEsquadria.Parede,
+                Largura = N("Largura") > 0 ? N("Largura") : 1200,
+                Altura = N("Altura") > 0 ? N("Altura") : (porta ? 2100 : 1200),
+                Raiz = porta ? Vetra.Core.Esquadrias.G.C(Vetra.Core.Esquadrias.AberturaCelula.PortaGiroEsquerda, Vetra.Core.Esquadrias.PreenchimentoCelula.Cego)
+                    : Vetra.Core.Esquadrias.G.C(),
+            };
+            if (porta && g.Altura < 1800) g.Altura = 2100;
+        }
+        var criador = new JanelaCriador(_cfg, g) { Owner = this };
+        if (criador.ShowDialog() != true || criador.Resultado == null) return;
+        Resultado = criador.Resultado;
+        _pasta.Text = criador.PastaSaida;
+        _carregar.IsChecked = criador.Carregar;
+        DialogResult = true;
     }
 
     private void Gerar()

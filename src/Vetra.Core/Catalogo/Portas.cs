@@ -769,7 +769,10 @@ public static class Portas
         return b;
     }
 
-    internal enum TipoPortao { Correr, Giro1, Giro2, Correr2 }
+    internal enum TipoPortao { Correr, Giro1, Giro2, Correr2, CorrerSuspenso, Telescopico, PivoCentral }
+
+    /// <summary>Desenho próprio do preenchimento de um quadro de portão (nome, retângulo interno, faces y0/y1, ocultar em planta).</summary>
+    internal delegate void DesenhoPortao(ReceitaBuilder b, string nome, RetXZ ri, string y0, string y1, bool ocultarPlanta);
 
     /// <summary>Parâmetros de preenchimento de portões (barras, chapa, lambril, gradil, ripado).</summary>
     internal static void ParametrosPreenchimento(ReceitaBuilder b)
@@ -862,9 +865,9 @@ public static class Portas
     }
 
     /// <summary>Parâmetros comuns de portões (quadro, preenchimento, muro).</summary>
-    internal static void ParametrosPortao(ReceitaBuilder b, bool muro)
+    internal static void ParametrosPortao(ReceitaBuilder b, bool muro, bool preenchimento = true)
     {
-        ParametrosPreenchimento(b);
+        if (preenchimento) ParametrosPreenchimento(b);
         b.Comprimento("Quadro_Perfil", 60, grupo: GrupoParametro.Construcao)
          .Comprimento("Quadro_Profundidade", 50, grupo: GrupoParametro.Construcao)
          .Comprimento("Parede_Espessura", 200, grupo: GrupoParametro.Construcao)
@@ -874,12 +877,23 @@ public static class Portas
         ParametrosMuro(b, muro);
     }
 
-    internal static ReceitaBuilder Portao(string id, string nome, string descricao, TipoPortao tipo, bool muro = false, Action<ReceitaBuilder>? ajustes = null)
+    internal static ReceitaBuilder Portao(string id, string nome, string descricao, TipoPortao tipo, bool muro = false, Action<ReceitaBuilder>? ajustes = null,
+        DesenhoPortao? desenho = null)
     {
-        var b = Base(id, nome, "Portões", descricao, ModeloFamilia.Porta, tipo == TipoPortao.Giro1 ? 1200 : 3000, 2100);
-        ParametrosPortao(b, muro);
-        if (tipo != TipoPortao.Giro1) ParametrosPostigo(b);
+        var b = Base(id, nome, "Portões", descricao, ModeloFamilia.Porta, tipo is TipoPortao.Giro1 or TipoPortao.PivoCentral ? 1200 : 3000, 2100);
+        ParametrosPortao(b, muro, desenho == null);
+        var postigo = desenho == null && tipo is not (TipoPortao.Giro1 or TipoPortao.PivoCentral);
+        if (postigo) ParametrosPostigo(b);
         ajustes?.Invoke(b);
+        void Preencher(string n, RetXZ ri, string y0, string y1, bool oculta)
+        {
+            if (desenho != null) desenho(b, n, ri, y0, y1, oculta);
+            else Preenchimento(b, n, ri, y0, y1, null, oculta);
+        }
+        void Postigo_(RetXZ ri, string y0, string y1)
+        {
+            if (postigo) Postigo(b, ri, y0, y1);
+        }
         var xe = b.X("-Largura / 2");
         var xd = b.X("Largura / 2");
         var z0 = b.Z("Folga_Piso");
@@ -900,8 +914,8 @@ public static class Portas
                 {
                     var r = new RetXZ(b.X(xe, "-Sobreposicao"), b.X(xd, "Sobreposicao"), z0, z1);
                     var ri = b.AnelXZ("Quadro do portão", r, "Quadro_Perfil", yq0, yq1, folha);
-                    Preenchimento(b, "Folha", ri, yq0, yq1, null);
-                    Postigo(b, ri, yq0, yq1);
+                    Preencher("Folha", ri, yq0, yq1, false);
+                    Postigo_(ri, yq0, yq1);
                     b.Caixa("Trilho de piso", Eixo.X, (r.X0, b.X(xd, "Largura + 2 * Sobreposicao")), (yq0, yq1), (Z0, b.Z("Trilho_Altura")), fer);
                     b.SimboloAbertura("Sentido do portão", r, TipoFolha.Correr, Dobradica.Direita, null);
                 }
@@ -911,14 +925,69 @@ public static class Portas
                     var r2 = new RetXZ(b.X("Folga / 2"), b.X(xd, "Sobreposicao"), z0, z1);
                     var ri1 = b.AnelXZ("Quadro folha 1", r1, "Quadro_Perfil", yq0, yq1, folha);
                     var ri2 = b.AnelXZ("Quadro folha 2", r2, "Quadro_Perfil", yq0, yq1, folha);
-                    Preenchimento(b, "Folha 1", ri1, yq0, yq1, null);
-                    Preenchimento(b, "Folha 2", ri2, yq0, yq1, null);
-                    Postigo(b, ri1, yq0, yq1);
+                    Preencher("Folha 1", ri1, yq0, yq1, false);
+                    Preencher("Folha 2", ri2, yq0, yq1, false);
+                    Postigo_(ri1, yq0, yq1);
                     b.Caixa("Trilho de piso", Eixo.X, (b.X(xe, "-(Largura / 2 + 2 * Sobreposicao)"), b.X(xd, "Largura / 2 + 2 * Sobreposicao")), (yq0, yq1),
                         (Z0, b.Z("Trilho_Altura")), fer);
                     b.SimboloAbertura("Sentido da folha 1", r1, TipoFolha.Correr, Dobradica.Esquerda, null);
                     b.SimboloAbertura("Sentido da folha 2", r2, TipoFolha.Correr, Dobradica.Direita, null);
                 }
+                break;
+            }
+            case TipoPortao.CorrerSuspenso:
+            case TipoPortao.Telescopico:
+            {
+                b.Comprimento("Sobreposicao", 100, grupo: GrupoParametro.Construcao).Comprimento("Trilho_Altura", 30, grupo: GrupoParametro.Construcao)
+                 .Comprimento("Viga_Altura", 160, grupo: GrupoParametro.Construcao, descricao: "Altura da viga/trilho superior.");
+                var yw = b.Y("-Parede_Espessura / 2");
+                var yq1 = b.Y(yw, "-Folga");
+                var yq0 = b.Y(yq1, "-Quadro_Profundidade");
+                var fer = Est(SubcategoriaVetra.Ferragem, "Material_Ferragem");
+                if (tipo == TipoPortao.CorrerSuspenso)
+                {
+                    var r = new RetXZ(b.X(xe, "-Sobreposicao"), b.X(xd, "Sobreposicao"), z0, z1);
+                    var ri = b.AnelXZ("Quadro do portão", r, "Quadro_Perfil", yq0, yq1, folha);
+                    Preencher("Folha", ri, yq0, yq1, false);
+                    Postigo_(ri, yq0, yq1);
+                    b.Caixa("Trilho superior", Eixo.X, (r.X0, b.X(xd, "Largura + 2 * Sobreposicao")), (b.Y(yq0, "-Quadro_Perfil / 2"), yw), (z1, b.Z(z1, "Viga_Altura")), fer);
+                    b.Caixa("Guia de piso", Eixo.Y, (b.X(xe, "-Sobreposicao"), b.X(xe, "Quadro_Perfil")), (b.Y(yq0, "-Quadro_Perfil / 2"), yq0), (Z0, z0), fer);
+                    b.SimboloAbertura("Sentido do portão", r, TipoFolha.Correr, Dobradica.Direita, null);
+                    b.Meta("Correr", 1, "suspenso", "trilho superior", "sem trilho no piso");
+                }
+                else
+                {
+                    var yt1 = b.Y(yq0, "-Folga");
+                    var yt0 = b.Y(yt1, "-Quadro_Profundidade");
+                    var ra = new RetXZ(b.X(xe, "-Sobreposicao"), b.X("Sobreposicao"), z0, z1);
+                    var rb = new RetXZ(b.X("-Sobreposicao"), b.X(xd, "Sobreposicao"), z0, z1);
+                    var ria = b.AnelXZ("Quadro folha traseira", ra, "Quadro_Perfil", yt0, yt1, folha);
+                    var rib = b.AnelXZ("Quadro folha dianteira", rb, "Quadro_Perfil", yq0, yq1, folha);
+                    Preencher("Folha traseira", ria, yt0, yt1, false);
+                    Preencher("Folha dianteira", rib, yq0, yq1, false);
+                    Postigo_(rib, yq0, yq1);
+                    b.Caixa("Trilho duplo de piso", Eixo.X, (ra.X0, b.X(xd, "Largura + 2 * Sobreposicao")), (yt0, yq1), (Z0, b.Z("Trilho_Altura")), fer);
+                    b.SimboloAbertura("Sentido da folha traseira", ra, TipoFolha.Correr, Dobradica.Direita, null);
+                    b.SimboloAbertura("Sentido da folha dianteira", rb, TipoFolha.Correr, Dobradica.Direita, null);
+                    b.Meta("Correr", 2, "telescópico", "duas folhas no mesmo sentido", "pouco espaço lateral");
+                }
+                break;
+            }
+            case TipoPortao.PivoCentral:
+            {
+                b.Comprimento("Pivo_Distancia", 0, "Largura / 2", GrupoParametro.Construcao, descricao: "Eixo do pivô (central).");
+                var yq0 = b.Y("-Quadro_Profundidade / 2");
+                var yq1 = b.Y("Quadro_Profundidade / 2");
+                var r = new RetXZ(b.X(xe, "Folga"), b.X(xd, "-Folga"), z0, z1);
+                var ri = b.AnelXZ("Quadro da folha", r, "Quadro_Perfil", yq0, yq1, Est(SubcategoriaVetra.Folha, "Material_Folha", null, true));
+                Preencher("Folha", ri, yq0, yq1, true);
+                var est = Est(SubcategoriaVetra.Ferragem, "Material_Ferragem", null, true, true);
+                var px = (b.X("-Dobradica_Largura / 2"), b.X("Dobradica_Largura / 2"));
+                b.Caixa("Pivô inferior", Eixo.Y, px, (yq0, yq1), (Z0, z0), est);
+                b.SimboloGiroPlanta("Giro lado A", X0, r.X1, b.Y("0"), true, null);
+                b.SimboloGiroPlanta("Giro lado B", X0, r.X0, b.Y("0"), false, null);
+                b.SimboloAbertura("Abertura pivotante", r, TipoFolha.PivoVertical, Dobradica.Esquerda, null);
+                b.Meta("Pivotante", 1, "pivô central", "eixo central", "moderno");
                 break;
             }
             default:
@@ -937,8 +1006,8 @@ public static class Portas
                     var nomeF = n == 1 ? "Folha" : $"Folha {k + 1}";
                     var r = new RetXZ(a, c, z0, z1);
                     var ri = b.AnelXZ($"Quadro {nomeF}", r, "Quadro_Perfil", yq0, yq1, Est(SubcategoriaVetra.Folha, "Material_Folha", null, true));
-                    Preenchimento(b, nomeF, ri, yq0, yq1, null, true);
-                    if (n == 2 && k == 0) Postigo(b, ri, yq0, yq1);
+                    Preencher(nomeF, ri, yq0, yq1, true);
+                    if (n == 2 && k == 0) Postigo_(ri, yq0, yq1);
                     Ferragens(b, nomeF, r, yq0, yq1, dob, true, null, true);
                     var (xh, xt) = dob == Dobradica.Esquerda ? (a, c) : (c, a);
                     b.SimboloGiroPlanta($"Giro {nomeF}", xh, xt, yq0, true, null);
@@ -948,7 +1017,7 @@ public static class Portas
             }
         }
         Muro(b, xe, xd, z1);
-        if (tipo == TipoPortao.Giro1) b.TipoMedidas().TipoMedidas(("Largura", 1000));
+        if (tipo is TipoPortao.Giro1 or TipoPortao.PivoCentral) b.TipoMedidas().TipoMedidas(("Largura", 1000));
         else b.TipoMedidas().TipoMedidas(("Largura", 4000)).TipoMedidas(("Altura", 1800));
         return b;
     }

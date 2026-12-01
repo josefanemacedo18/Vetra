@@ -15,17 +15,37 @@ Cada família gerada é um `.rfa` nativo, criado a partir do template oficial da
 
 ## Catálogo
 
-**257 famílias** na versão 1.2, para todo tipo de imóvel (residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional, segurança e estilos históricos), cobrindo 100% dos itens de [`docs/catalogo.md`](docs/catalogo.md). Veja a **[galeria com a miniatura de cada família](docs/galeria.md)** e o índice detalhado em [`docs/receitas.md`](docs/receitas.md).
+**321 famílias** na versão 1.3, para todo tipo de imóvel (residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional, segurança e estilos históricos), cobrindo 100% dos itens de [`docs/catalogo.md`](docs/catalogo.md). Veja a **[galeria com a miniatura de cada família](docs/galeria.md)** e o índice detalhado em [`docs/receitas.md`](docs/receitas.md).
 
 | Grupo | Famílias | Exemplos |
 |---|---|---|
-| Portas | 102 | giro 1–4 folhas, vaivém, pivotante, correr (no vão, aparente, embutida, empilhável, elevar e correr), camarão 2, 4 e 6 folhas, sanfonada, holandesa, com painel lateral, celeiro, balcão, vidro temperado, garagem, giratória 2/3/4 alas e detectora de metais, automática, elevador, corta-fogo (de giro e de correr), acústica, blindada, cofre, técnica, alçapão; **portões** (correr 1 e 2 folhas, autoportante, giro, pivotante automático, articulado, basculante, enrolar, industrial com postigo, cancela) e **fachadas de muro** (pilares, chapéu, cobertura, caixa de correio, interfone, conjunto garagem + social); entrada pivotante, com grade, storefront, serviço; enrolar transvision, tiras de PVC, porta rápida, guilhotina industrial, doca; hospitalar de leito, hermética, radiológica, frigorífica, sala limpa, sala de aula, **acessível NBR 9050**; cela, vidro blindado, hotel, comunicação entre quartos, vaivém inox; colonial, shoji, fusuma, ferro forjado, art déco |
-| Janelas | 76 | fixa, panorâmica, vitrine, corta-fogo, correr 2/3/4/6, guilhotina, giro, maxim-ar (1, 2, 3 e sobreposta), basculante, fixa com basculante, vitrô, pivotante, oscilo-batente, venezianas, dobrável, canto, piso a teto, bay window 30°/45°/90°, bow window, arco pleno, arco abatido, redonda, rosácea, oval, trapezoidal, triangular, ogiva, lanceta, sobrancelha, meia-lua, sextavada, palladiana, clerestório, emergência, integrada com persiana, envidraçamento de sacada, segurança; fita contínua, basculante industrial, veneziana industrial, guichê blindado com passa-documentos, sala de aula, limitador de abertura, persiana entre vidros, acústica, cela, colonial de guilhotina e de giro, treliça (rótula) |
+| Portas | 127 | giro 1–4 folhas, vaivém, pivotante, correr (no vão, aparente, embutida, empilhável, elevar e correr), camarão 2, 4 e 6 folhas, sanfonada, holandesa, com painel lateral, celeiro, balcão, vidro temperado, garagem, giratória 2/3/4 alas e detectora de metais, automática, elevador, corta-fogo (de giro e de correr), acústica, blindada, cofre, técnica, alçapão; **portões** (correr 1 e 2 folhas, autoportante, giro, pivotante automático, articulado, basculante, enrolar, industrial com postigo, cancela) e **fachadas de muro** (pilares, chapéu, cobertura, caixa de correio, interfone, conjunto garagem + social); entrada pivotante, com grade, storefront, serviço; enrolar transvision, tiras de PVC, porta rápida, guilhotina industrial, doca; hospitalar de leito, hermética, radiológica, frigorífica, sala limpa, sala de aula, **acessível NBR 9050**; cela, vidro blindado, hotel, comunicação entre quartos, vaivém inox; colonial, shoji, fusuma, ferro forjado, art déco; **portões de design** (brise, vidro, lanças, arqueado, madeira, porteira, chapa perfurada, misto, ripas horizontais, alambrado, suspenso, telescópico, pivô central) e 12 portas montadas no criador |
+| Janelas | 90 | fixa, panorâmica, vitrine, corta-fogo, correr 2/3/4/6, guilhotina, giro, maxim-ar (1, 2, 3 e sobreposta), basculante, fixa com basculante, vitrô, pivotante, oscilo-batente, venezianas, dobrável, canto, piso a teto, bay window 30°/45°/90°, bow window, arco pleno, arco abatido, redonda, rosácea, oval, trapezoidal, triangular, ogiva, lanceta, sobrancelha, meia-lua, sextavada, palladiana, clerestório, emergência, integrada com persiana, envidraçamento de sacada, segurança; fita contínua, basculante industrial, veneziana industrial, guichê blindado com passa-documentos, sala de aula, limitador de abertura, persiana entre vidros, acústica, cela, colonial de guilhotina e de giro, treliça (rótula); 14 janelas montadas no criador (tripartida, fita, leque, mosaico, treliça, gradeada...) |
 | Claraboias | 36 | fixa, estrutural, basculantes (3 eixos), pivotante, projetante, deslizante, janela de telhado, modular, linear, lanternas, coberturas de átrio (2 e 4 águas), monitor de galpão, domos (circular, elíptico, poligonal, base quadrada), piramidais, shed, tubular, de piso, escotilha, exaustor de fumaça (SHEV), com persiana/brise, fachada inclinada, abóbada zenital contínua |
-| Parede cortina | 22 | painéis de vidro, cego, spandrel, shadow box, com divisões, veneziana, com brise, structural glazing, pele de vidro com tampas, fotovoltaico (BIPV) e muxarabi; janelas maxim-ar, correr, giro, fixa, basculante e oscilo-batente; portas 1 e 2 folhas, de correr, pivotante e automática |
+| Parede cortina | 30 | painéis de vidro, cego, spandrel, shadow box, com divisões, veneziana, com brise, structural glazing, pele de vidro com tampas, fotovoltaico (BIPV) e muxarabi; janelas maxim-ar, correr, giro, fixa, basculante e oscilo-batente; portas 1 e 2 folhas, de correr, pivotante e automática; divisórias ripadas e de vidro canelado, mosaico, treliça, janela projetante, porta com bandeira e de correr para cortina |
 | Vãos | 21 | passagens retangular, em arco pleno, arco abatido e ogival; vãos de janela retangular, em arco e óculo; nichos retangular e em arco; passa-prato; grelha de ventilação; passagens de duto e de tubulação; vãos retangular e circular em laje/forro/telhado; ar-condicionado; portinhola de inspeção; caixa de correspondência; nicho de medidores; portinhola pet; cobogó; **shaft multipavimento** (comando) |
+| Guarda-corpos | 17 | vidro com perfil U, spigots, fixação lateral, montantes de inox, escada e curvo; barras verticais (reto e escada), tubos horizontais, cabos de aço, tela, chapa perfurada, ripado de madeira, balaústres torneados, ferro forjado, mureta com gradil e corrimão duplo de parede |
 
 Variações como lado, sentido de abertura, bandeira, tipo de folha (lisa, visor, veneziada, vidro, almofadada, palheta, lambril, ripada, meio vidro), divisões de vidro, grade, tela, peitoril, guarnição, soleira, verga e contraverga, guarda-corpo, barra antipânico, mola aérea, motor e sensor são **parâmetros da família**, não arquivos separados. Na v1.2 entram também preenchimento de portão (barras, chapa cega, lambril, gradil, ripado), postigo, pilares de muro, chapa de proteção contra impacto e bate-maca.
+
+### Criador de esquadrias
+
+Além do catálogo, o **Criador de esquadrias** (Vetra › Criar › Criar esquadria) permite inventar qualquer porta, janela ou painel de cortina:
+
+- comece de uma janela, porta ou painel novo, de um dos 34 modelos prontos ou de um modelo da sua biblioteca;
+- clique numa célula e divida em colunas ou linhas quantas vezes quiser (grades, mosaicos, bandeiras, laterais);
+- escolha a **abertura** de cada célula (fixo, giro, maxim-ar, basculante, pivotante, oscilo-batente, correr, porta de giro, vaivém, pivotante, de correr ou passagem);
+- escolha o **preenchimento** (vidro com pinázios, painel cego, almofadado, ripado vertical ou horizontal, veneziana, treliça, grade), um fundo de vidro ou painel atrás das ripas e o **material** de cada célula (vidro canelado, fosco, madeira...);
+- arraste as divisórias com o mouse, fixe medidas em milímetros ou deixe proporcional;
+- topo reto, em arco pleno (com bandeira em leque) ou em arco abatido;
+- prévia da família real, validação contínua e desfazer/refazer;
+- salve na biblioteca (`%AppData%\Vetra\Modelos`, pode ser uma pasta compartilhada) e gere a família paramétrica.
+
+A família gerada é paramétrica como as do catálogo: cada divisória é um plano cotado, medidas fixas viram parâmetros (`Medida_N`) e as células proporcionais dividem o restante por fórmula.
+
+### Esquadrias na parede cortina
+
+**Vetra › Criar › Esquadria na cortina**: selecione painéis de uma parede cortina (clique ou janela de seleção), escolha a porta, janela ou painel e aplique. O painel vira um elemento de **Porta** ou **Janela** do Revit (aparece nas tabelas de portas e janelas), assume a largura e a altura da célula da grade e recebe os materiais de vidro e montante da própria cortina. **Restaurar painel** volta ao painel original.
 
 ### Personalização
 
@@ -67,7 +87,7 @@ dotnet test tests/Vetra.Core.Tests
 ## Uso
 
 1. **Vetra › Gerar › Porta / Janela / Claraboia / Parede cortina** ou **Vetra › Vãos** abre o gerador filtrado. **Biblioteca** abre todos os modelos.
-2. Filtre por movimento, número de folhas, material, **tipo de imóvel**, uso, recurso e faixa de largura (ou busque por palavra, como "hospital", "cela", "muro" ou "NBR 9050"). A pré-visualização mostra elevação e planta em corte e acompanha os valores e o tipo selecionado.
+2. Para um modelo próprio, use **Personalizar no criador** ou **Criar esquadria**. Filtre por movimento, número de folhas, material, **tipo de imóvel**, uso, recurso e faixa de largura (ou busque por palavra, como "hospital", "cela", "muro" ou "NBR 9050"). A pré-visualização mostra elevação e planta em corte e acompanha os valores e o tipo selecionado.
 3. Ajuste os parâmetros e a tabela de tipos (ou importe um CSV).
 4. **Validar** confere fórmulas, cotas e perfis em todos os tipos, antes de abrir o Revit.
 5. **Gerar família** cria o `.rfa`, testa a flexão de todos os tipos, salva e, se marcado, carrega no projeto.
@@ -75,7 +95,10 @@ dotnet test tests/Vetra.Core.Tests
 
 Outros comandos:
 
-- **Gerar catálogo**: gera as 257 famílias de uma vez.
+- **Gerar catálogo**: gera as 321 famílias de uma vez.
+- **Criar esquadria**: criador de esquadrias personalizadas (ver acima).
+- **Esquadria na cortina** e **Restaurar painel**: trocam painéis de parede cortina por portas e janelas Vetra e vice-versa.
+- **Guarda-corpo**: gerador filtrado em guarda-corpos e corrimãos.
 - **De arquivo JSON**: gera a partir de especificações (exemplos em [`docs/exemplos`](docs/exemplos)).
 - **Validar família**: testa os tipos de uma família carregada.
 - **Relatório de tipos**: gera um CSV com todos os tipos Vetra do projeto.
@@ -104,9 +127,9 @@ Antes de chegar ao Revit, o validador do núcleo avalia todas as fórmulas em to
 
 | Item | Situação |
 |---|---|
-| Núcleo (fórmulas, 257 receitas, validação, JSON/CSV, miniaturas, traduções, tipos de imóvel) | 552 testes automatizados passando |
+| Núcleo (fórmulas, 321 receitas, validação, JSON/CSV, miniaturas, traduções, tipos de imóvel, criador de esquadrias) | 696 testes automatizados passando, incluindo 300 esquadrias geradas ao acaso no criador |
 | Cobertura do `docs/catalogo.md` (seções 1 a 5) | 100%, verificada por teste |
-| Miniaturas das 257 famílias | geradas e conferidas visualmente (ver galeria) |
+| Miniaturas das 321 famílias | geradas e conferidas visualmente (ver galeria) |
 | Add-in contra a API do Revit 2027 | compila sem erros e sem avisos (`net10.0-windows`) |
 | Execução dentro do Revit | **ainda não testada** (o ambiente de desenvolvimento não tem Revit) |
 
@@ -125,8 +148,10 @@ Pontos a conferir no primeiro teste no Revit 2027:
 5. **Recortes com vazio** (formas especiais, porta embutida, claraboias): o motor liga o vazio ao hospedeiro. Se não conseguir, mantém a abertura retangular do template e avisa.
 6. **Desempenho**: as famílias maiores (portões de 2 folhas e conjunto de muro, com até ~370 planos por causa dos cinco preenchimentos; porta camarão de 4 e 6 folhas; correr empilhável de 6 folhas) podem levar alguns minutos para gerar.
 7. **Famílias baseadas em parede** (nichos e passagem de tubulação) e **vãos em laje**: confira se o recorte acompanha a face e a espessura da parede (o parâmetro de instância `Parede_Espessura` posiciona o nicho).
-8. **Cancela e alçapão**: são baseados em face e tentam a categoria Portas. Se o Revit não aceitar, ficam como Modelo genérico (registrado no relatório).
-9. **Parâmetros compartilhados**: o Vetra usa o arquivo `%AppData%\Vetra\Vetra_ParametrosCompartilhados.txt` durante a geração e restaura o arquivo original do Revit em seguida.
+8. **Esquadria na cortina**: a troca usa a mesma operação do seletor de tipos do Revit (trocar o tipo do painel por um tipo de porta ou janela de parede cortina). Confira no primeiro uso que a esquadria assumiu o tamanho da célula e aparece na tabela.
+9. **Guarda-corpos**: são modelos genéricos baseados em face (as famílias carregáveis da categoria Guarda-corpos do Revit são balaústres de um tipo de guarda-corpo e não podem ser colocadas sozinhas). O comando **Tabelas** cria um quadro só de guarda-corpos.
+10. **Cancela e alçapão**: são baseados em face e tentam a categoria Portas. Se o Revit não aceitar, ficam como Modelo genérico (registrado no relatório).
+11. **Parâmetros compartilhados**: o Vetra usa o arquivo `%AppData%\Vetra\Vetra_ParametrosCompartilhados.txt` durante a geração e restaura o arquivo original do Revit em seguida.
 
 Ao testar, envie o relatório exibido ao final da geração (também salvo como `.txt` na pasta de saída). Ele lista exatamente o que precisa de ajuste.
 

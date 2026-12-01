@@ -167,12 +167,13 @@ public sealed class JanelaShaft : Window
 [Transaction(TransactionMode.Manual)]
 public sealed class CmdTabelas : IExternalCommand
 {
-    private static readonly (BuiltInCategory Cat, string Nome)[] Categorias =
+    private static readonly (BuiltInCategory Cat, string Nome, string? Uso)[] Categorias =
     {
-        (BuiltInCategory.OST_Doors, "Vetra - Quadro de portas"),
-        (BuiltInCategory.OST_Windows, "Vetra - Quadro de janelas e claraboias"),
-        (BuiltInCategory.OST_GenericModel, "Vetra - Quadro de vãos e alçapões"),
-        (BuiltInCategory.OST_CurtainWallPanels, "Vetra - Quadro de painéis de parede cortina"),
+        (BuiltInCategory.OST_Doors, "Vetra - Quadro de portas", null),
+        (BuiltInCategory.OST_Windows, "Vetra - Quadro de janelas e claraboias", null),
+        (BuiltInCategory.OST_GenericModel, "Vetra - Quadro de vãos e alçapões", null),
+        (BuiltInCategory.OST_CurtainWallPanels, "Vetra - Quadro de painéis de parede cortina", null),
+        (BuiltInCategory.OST_GenericModel, "Vetra - Quadro de guarda-corpos", "Guarda-corpo"),
     };
 
     /// <summary>Campos Vetra (nome do núcleo, tipo de dado) incluídos nas tabelas, na ordem.</summary>
@@ -196,7 +197,7 @@ public sealed class CmdTabelas : IExternalCommand
         var criadas = new List<string>();
         var ok = ColetorFalhas.Executar(doc, "tabelas", false, () =>
         {
-            foreach (var (cat, nome) in Categorias)
+            foreach (var (cat, nome, usoFiltro) in Categorias)
             {
                 var existente = new FilteredElementCollector(doc).OfClass(typeof(ViewSchedule)).Cast<ViewSchedule>().FirstOrDefault(v => v.Name == nome);
                 if (existente != null) continue;
@@ -217,6 +218,12 @@ public sealed class CmdTabelas : IExternalCommand
                 {
                     var spe = SharedParameterElement.Lookup(doc, ParametrosCompartilhados.Guid(cfg.NomeParametro(n), esp));
                     if (spe != null) Adicionar(spe.Id);
+                }
+                if (usoFiltro != null)
+                {
+                    var speUso = SharedParameterElement.Lookup(doc, ParametrosCompartilhados.Guid(cfg.NomeParametro("Uso"), SpecTypeId.String.Text));
+                    var campoUso = speUso == null ? null : Enumerable.Range(0, def.GetFieldCount()).Select(def.GetField).FirstOrDefault(f => f.ParameterId == speUso.Id);
+                    if (campoUso != null) def.AddFilter(new ScheduleFilter(campoUso.FieldId, ScheduleFilterType.Equal, usoFiltro));
                 }
                 def.AddField(ScheduleFieldType.Count);
                 def.IsItemized = false;

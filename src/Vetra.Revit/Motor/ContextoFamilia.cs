@@ -99,6 +99,9 @@ internal sealed class ContextoFamilia
             (CategoriaVetra.Porta, _) => BuiltInCategory.OST_Doors,
             (CategoriaVetra.Janela, _) => BuiltInCategory.OST_Windows,
             (CategoriaVetra.Claraboia, _) => BuiltInCategory.OST_Windows,
+            // famílias carregáveis da categoria Guarda-corpos do Revit são balaústres de um tipo de guarda-corpo e não podem ser
+            // colocadas sozinhas; o guarda-corpo Vetra é um modelo genérico baseado em face (aparece no quadro de guarda-corpos)
+            (CategoriaVetra.GuardaCorpo, _) => BuiltInCategory.OST_GenericModel,
             _ => BuiltInCategory.OST_CurtainWallPanels,
         };
         var fam = _doc.OwnerFamily;

@@ -198,6 +198,18 @@ public sealed class CmdEditar : IExternalCommand
             var familia = el is FamilyInstance fi ? fi.Symbol.Family : ((FamilySymbol)el).Family;
             spec.NomeFamilia = familia.Name;
             var cfg = ConfiguracaoVetra.Carregar();
+            if (spec.Grade != null)
+            {
+                // esquadria personalizada: reabre o criador
+                spec.Grade.Nome = familia.Name;
+                var criador = new JanelaCriador(cfg, spec.Grade) { Title = $"Vetra — editar {familia.Name}" };
+                Execucao.Dono(criador, data.Application);
+                if (criador.ShowDialog() != true || criador.Resultado == null) return Result.Cancelled;
+                criador.Resultado.NomeFamilia = familia.Name;
+                if (criador.Resultado.Grade != null) criador.Resultado.Grade.Nome = familia.Name;
+                Execucao.Gerar(data.Application, new[] { criador.Resultado }, criador.PastaSaida, carregar: true);
+                return Result.Succeeded;
+            }
             var janela = new JanelaGerador(cfg, null, spec, permitirTrocarModelo: false) { Title = $"Vetra — editar {familia.Name}" };
             Execucao.Dono(janela, data.Application);
             if (janela.ShowDialog() != true || janela.Resultado == null) return Result.Cancelled;

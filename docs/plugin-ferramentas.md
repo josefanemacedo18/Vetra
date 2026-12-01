@@ -33,10 +33,18 @@ Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
 ### Painel "Gerar"
 | Botão | Função |
 |---|---|
-| **Porta** | Gerador filtrado em portas e portões (102 modelos) |
-| **Janela** | Gerador filtrado em janelas (76 modelos) |
+| **Porta** | Gerador filtrado em portas e portões (127 modelos) |
+| **Janela** | Gerador filtrado em janelas (90 modelos) |
 | **Claraboia** | Gerador filtrado em claraboias (36 modelos) |
-| **Parede cortina** | Painéis, janelas e portas de parede cortina (22 modelos) |
+| **Parede cortina** | Painéis, janelas e portas de parede cortina (30 modelos) |
+| **Guarda-corpo** | Guarda-corpos e corrimãos (17 modelos) |
+
+### Painel "Criar"
+| Botão | Função |
+|---|---|
+| **Criar esquadria** | Criador de esquadrias personalizadas (porta, janela ou painel de cortina) por divisão de células |
+| **Esquadria na cortina** | Troca painéis selecionados de parede cortina por portas, janelas ou painéis Vetra, com os materiais da cortina |
+| **Restaurar painel** | Volta esquadrias aplicadas na cortina ao painel original |
 
 ### Painel "Vãos"
 | Botão | Função |
@@ -48,7 +56,7 @@ Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
 | Botão | Função |
 |---|---|
 | **Biblioteca** | Todos os modelos, com busca e filtros |
-| **Gerar catálogo** | Gera as 257 famílias com os tipos padrão (opcionalmente carrega no projeto) |
+| **Gerar catálogo** | Gera as 321 famílias com os tipos padrão (opcionalmente carrega no projeto) |
 | **De arquivo JSON** | Gera a partir de uma ou várias especificações JSON |
 
 ### Painel "Ferramentas"
@@ -145,7 +153,26 @@ Cada plano, forma e símbolo é criado em uma transação própria. Se o travame
 
 ---
 
-## 6. BIM, tabelas, idioma e unidades
+## 6. Criador de esquadrias
+
+| Ferramenta | Função |
+|---|---|
+| Nova janela / porta / painel | Começa uma esquadria em branco do tipo escolhido |
+| Começar de | 34 modelos prontos (GRD-*) e os modelos da biblioteca do usuário (★) |
+| Dividir em colunas / linhas | Divide a célula selecionada; se o grupo já é dividido na mesma direção, as novas células entram como irmãs |
+| Mesclar grupo / Remover célula | Junta um grupo numa célula só ou remove a célula (as vizinhas ocupam o espaço) |
+| Igualar medidas / Fixar medida / Tornar proporcional | Controla como o espaço é dividido |
+| Correr | Transforma um grupo de colunas em folhas de correr em trilhos alternados |
+| Arrastar divisórias | Ajusta as medidas com o mouse (passo de 10 mm) |
+| Abertura e preenchimento | Paletas com todos os movimentos e preenchimentos; aplicam-se a todas as células selecionadas (Ctrl+clique) |
+| Fundo, divisões, elementos, material | Vidro ou painel atrás de ripas e grades; pinázios; quantidade de ripas/lâminas/barras; material próprio da célula |
+| Topo | Reto, arco pleno (com leque de 1, 2, 3 ou 5 raios) ou arco abatido |
+| Prévia e validação | Mostra a família real gerada e os erros com a célula indicada |
+| Biblioteca | Salva, abre, importa, exporta e exclui modelos `.vetra.json` |
+
+Regras de validação do criador: folhas de porta só em esquadrias do tipo Porta e encostadas no piso; folhas de correr só em grupos de correr; folhas que abrem com tamanho mínimo; medidas fixas que cabem no vão; painel de cortina só com células fixas e topo reto na cortina.
+
+## 7. BIM, tabelas, idioma e unidades
 
 - **Classificação**: `Classificacao_OmniClass` (portas 23-17 11 00, janelas 23-17 13 00, claraboias 23-17 17 00), `Codigo_Uniformat` (C1020 portas internas, B2030 externas, B2020 janelas e parede cortina, B3020 claraboias; também gravado no código de montagem nativo) e `Classificacao_NBR15965` para o código adotado pelo escritório.
 - **Identidade nativa**: descrição, fabricante, modelo, URL e resistência ao fogo são preenchidos nos parâmetros do Revit.
@@ -155,7 +182,7 @@ Cada plano, forma e símbolo é criado em uma transação própria. Se o travame
 - **Tipo de imóvel**: cada família tem o parâmetro `Usos_Indicados` (incluído nas tabelas) e aparece no filtro "Tipo de imóvel" do gerador.
 - **Acessibilidade**: todas as portas têm chapa de proteção contra impacto (40 cm, NBR 9050) e faixa bate-maca opcionais; a porta acessível calcula `Vao_Livre` e marca `Atende_NBR9050`.
 
-## 7. Regras de validação (núcleo)
+## 8. Regras de validação (núcleo)
 
 - Fórmulas só com funções nativas do Revit e sem números decimais (o separador decimal varia com o idioma).
 - Unidades coerentes: comprimento com comprimento, condições sim/não, `sqrt` de área etc.
@@ -167,7 +194,7 @@ Cada plano, forma e símbolo é criado em uma transação própria. Se o travame
 
 ---
 
-## 8. Decisões tomadas
+## 9. Decisões tomadas
 
 - **.NET**: o Revit 2027 usa `net10.0-windows`.
 - **Parede cortina**: incluída como componentes (painéis, janelas, portas). O sistema de parede cortina continua sendo o nativo do Revit.

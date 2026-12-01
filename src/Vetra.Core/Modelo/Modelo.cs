@@ -1,7 +1,7 @@
 namespace Vetra.Core.Modelo;
 
 /// <summary>Categoria de catálogo do Vetra.</summary>
-public enum CategoriaVetra { Porta, Janela, Claraboia, Cortina, Vao }
+public enum CategoriaVetra { Porta, Janela, Claraboia, Cortina, Vao, GuardaCorpo }
 
 /// <summary>Modelo (template .rft) usado para criar a família no Revit.</summary>
 public enum ModeloFamilia

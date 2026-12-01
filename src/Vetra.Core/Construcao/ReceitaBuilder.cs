@@ -83,11 +83,14 @@ public sealed class ReceitaBuilder
         GrupoParametro grupo = GrupoParametro.Visibilidade, bool instancia = false) =>
         Add(new Parametro { Nome = nome, Tipo = TipoParametro.SimNao, Padrao = padrao ? 1 : 0, Formula = formula, Grupo = grupo, Descricao = descricao, Instancia = instancia });
 
-    public ReceitaBuilder Material(string nome, string materialPadrao, string? descricao = null) =>
-        Add(new Parametro { Nome = nome, Tipo = TipoParametro.Material, PadraoTexto = materialPadrao, Grupo = GrupoParametro.Materiais, Descricao = descricao });
+    public ReceitaBuilder Material(string nome, string materialPadrao, string? descricao = null, bool instancia = false) =>
+        Add(new Parametro
+        {
+            Nome = nome, Tipo = TipoParametro.Material, PadraoTexto = materialPadrao, Grupo = GrupoParametro.Materiais, Descricao = descricao, Instancia = instancia,
+        });
 
-    public ReceitaBuilder Texto(string nome, string padrao, string? descricao = null, GrupoParametro grupo = GrupoParametro.Dados) =>
-        Add(new Parametro { Nome = nome, Tipo = TipoParametro.Texto, PadraoTexto = padrao, Grupo = grupo, Descricao = descricao });
+    public ReceitaBuilder Texto(string nome, string padrao, string? descricao = null, GrupoParametro grupo = GrupoParametro.Dados, bool instancia = false) =>
+        Add(new Parametro { Nome = nome, Tipo = TipoParametro.Texto, PadraoTexto = padrao, Grupo = grupo, Descricao = descricao, Instancia = instancia });
 
     public ReceitaBuilder Numero(string nome, double padrao, string? descricao = null, GrupoParametro grupo = GrupoParametro.Dados) =>
         Add(new Parametro { Nome = nome, Tipo = TipoParametro.Numero, Padrao = padrao, Grupo = grupo, Descricao = descricao });
@@ -234,7 +237,7 @@ public sealed class ReceitaBuilder
         var segundo = Receita.Parametro("Comprimento") != null && (Receita.Categoria == CategoriaVetra.Claraboia || Receita.Parametro("Altura") == null)
             ? "Comprimento" : "Altura";
         string Dim(string p) => Receita.Parametro(p) != null ? a.Numero(p).ToString("0000", System.Globalization.CultureInfo.InvariantCulture) : "";
-        var nome = $"{Dim("Largura")} x {Dim(segundo)}";
+        var nome = Receita.Parametro("Largura") != null ? $"{Dim("Largura")} x {Dim(segundo)}" : $"Altura {Dim(segundo)}";
         var extras = valores.Where(v => v.Param != "Largura" && v.Param != segundo).Select(v => $"{v.Param.Replace('_', ' ')} {Expressoes.Expressao.Numero(v.Valor)}");
         var sufixo = string.Join(", ", extras);
         if (sufixo.Length > 0) nome += " - " + sufixo;

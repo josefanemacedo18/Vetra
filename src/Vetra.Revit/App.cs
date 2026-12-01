@@ -34,6 +34,17 @@ public sealed class App : IExternalApplication
         Adicionar(gerar, asm, "Cortina", "Parede\ncortina", typeof(Comandos.CmdCortina), Icones.Tipo.Cortina,
             "Gera painéis, janelas e portas para parede cortina.");
 
+        Adicionar(gerar, asm, "GuardaCorpo", "Guarda-\ncorpo", typeof(Comandos.CmdGuardaCorpo), Icones.Tipo.GuardaCorpo,
+            "Guarda-corpos e corrimãos paramétricos: vidro (perfil U, spigots, fixação lateral, montantes, escada, curvo), barras, cabos, tela, chapa, ripado, balaústres, ferro forjado, mureta e corrimão duplo.");
+
+        var criar = app.CreateRibbonPanel(Aba, "Criar");
+        Adicionar(criar, asm, "Criador", "Criar\nesquadria", typeof(Comandos.CmdCriador), Icones.Tipo.Criador,
+            "Criador de esquadrias: desenhe sua própria porta, janela ou painel dividindo células e escolhendo abertura, preenchimento e material de cada uma.");
+        Adicionar(criar, asm, "EsquadriaCortina", "Esquadria\nna cortina", typeof(Comandos.CmdEsquadriaCortina), Icones.Tipo.CortinaEsquadria,
+            "Selecione painéis de uma parede cortina e troque-os por portas, janelas ou painéis Vetra, com os materiais da cortina.");
+        Adicionar(criar, asm, "RestaurarPainel", "Restaurar\npainel", typeof(Comandos.CmdRestaurarPainel), Icones.Tipo.Restaurar,
+            "Volta esquadrias aplicadas na parede cortina para o painel original.");
+
         var vaos = app.CreateRibbonPanel(Aba, "Vãos");
         Adicionar(vaos, asm, "Vaos", "Vãos", typeof(Comandos.CmdVaos), Icones.Tipo.Vao,
             "Vãos sem folha: passagens (retangular, arco pleno, arco abatido, ogival), vãos de janela, óculo, nichos, passa-prato, grelha de ventilação, passagens de duto e tubulação, vãos em laje.");
@@ -87,7 +98,7 @@ public sealed class App : IExternalApplication
 /// <summary>Ícones vetoriais desenhados em tempo de execução (sem arquivos de imagem).</summary>
 public static class Icones
 {
-    public enum Tipo { Porta, Janela, Claraboia, Cortina, Biblioteca, Catalogo, Arquivo, Editar, Validar, Relatorio, Configurar, Sobre, Vao, Shaft, Tabelas }
+    public enum Tipo { Porta, Janela, Claraboia, Cortina, Biblioteca, Catalogo, Arquivo, Editar, Validar, Relatorio, Configurar, Sobre, Vao, Shaft, Tabelas, GuardaCorpo, Criador, CortinaEsquadria, Restaurar }
 
     public static BitmapSource Criar(Tipo tipo, int tamanho)
     {
@@ -174,6 +185,29 @@ public static class Icones
                     dc.DrawRectangle(null, caneta, R(4, 5, 24, 22));
                     for (var i = 1; i < 4; i++) dc.DrawLine(fina, P(4, 5 + i * 5.5), P(28, 5 + i * 5.5));
                     dc.DrawLine(fina, P(13, 5), P(13, 27));
+                    break;
+                case Tipo.GuardaCorpo:
+                    dc.DrawLine(new Pen(azul, 3 * s), P(3, 8), P(29, 8));
+                    dc.DrawRectangle(vidro, fina, R(5, 10, 22, 16));
+                    foreach (var x in new[] { 4.0, 28.0 }) dc.DrawLine(caneta, P(x, 8), P(x, 29));
+                    dc.DrawLine(caneta, P(1, 29), P(31, 29));
+                    break;
+                case Tipo.Criador:
+                    dc.DrawRectangle(vidro, caneta, R(3, 3, 22, 26));
+                    dc.DrawLine(caneta, P(13, 3), P(13, 29));
+                    dc.DrawLine(caneta, P(13, 14), P(25, 14));
+                    dc.DrawLine(new Pen(Brushes.DarkOrange, 3 * s), P(18, 26), P(30, 10));
+                    break;
+                case Tipo.CortinaEsquadria:
+                    dc.DrawRectangle(vidro, caneta, R(3, 3, 26, 26));
+                    foreach (var x in new[] { 11.7, 20.3 }) dc.DrawLine(caneta, P(x, 3), P(x, 29));
+                    dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(214, 178, 132)), caneta, R(11.7, 11, 8.6, 18));
+                    break;
+                case Tipo.Restaurar:
+                    dc.DrawRectangle(vidro, caneta, R(5, 5, 22, 22));
+                    dc.DrawLine(new Pen(Brushes.SeaGreen, 3 * s), P(10, 16), P(22, 16));
+                    dc.DrawLine(new Pen(Brushes.SeaGreen, 3 * s), P(10, 16), P(15, 11));
+                    dc.DrawLine(new Pen(Brushes.SeaGreen, 3 * s), P(10, 16), P(15, 21));
                     break;
                 case Tipo.Configurar:
                     dc.DrawEllipse(null, new Pen(azul, 3 * s), P(16, 16), 8 * s, 8 * s);

@@ -46,7 +46,7 @@ public class CatalogoTests
             Assert.Contains(CatalogoVetra.Itens, i => i.Categoria == c);
     }
 
-    /// <summary>Cada item das seções 1 a 5 de docs/catalogo.md precisa estar atendido por alguma receita.</summary>
+    /// <summary>Cada item das seções 1 a 6 de docs/catalogo.md precisa estar atendido por alguma receita.</summary>
     [Fact]
     public void TodosOsItensDoCatalogoDocumentadoSaoCobertos()
     {
@@ -58,7 +58,7 @@ public class CatalogoTests
         {
             var m = Regex.Match(linha, @"^## (\d+)\.");
             if (m.Success) secao = int.Parse(m.Groups[1].Value);
-            if (secao is < 1 or > 5) continue;
+            if (secao is < 1 or > 6) continue;
             string? item = null;
             var h3 = Regex.Match(linha, @"^### (.+)$");
             if (h3.Success) item = h3.Groups[1].Value.Trim();

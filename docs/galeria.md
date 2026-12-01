@@ -3,7 +3,7 @@
 > Gerada por `dotnet run --project tools/GerarDoc`. Elevação vista do lado interno e planta em corte (portas a 1,20 m, janelas a meia altura).
 > Claraboias e vãos em laje: vista lateral e planta de topo. Linhas tracejadas vermelhas: recortes (vazios) e símbolos de abertura.
 
-## Portas (102)
+## Portas (127)
 
 | | |
 |---|---|
@@ -58,8 +58,21 @@
 | <img src="miniaturas/POR-VAI-INX.svg" width="420" alt="Vetra Porta Vaivém Inox com Visor"><br>**Porta Vaivém Inox com Visor** `POR-VAI-INX` | <img src="miniaturas/POR-COL-ALM.svg" width="420" alt="Vetra Porta Colonial Almofadada 2 Folhas"><br>**Porta Colonial Almofadada 2 Folhas** `POR-COL-ALM` |
 | <img src="miniaturas/POR-SHO.svg" width="420" alt="Vetra Porta Shoji"><br>**Porta Shoji** `POR-SHO` | <img src="miniaturas/POR-FUS.svg" width="420" alt="Vetra Porta Fusuma"><br>**Porta Fusuma** `POR-FUS` |
 | <img src="miniaturas/POR-FER.svg" width="420" alt="Vetra Porta de Ferro Forjado com Vidro"><br>**Porta de Ferro Forjado com Vidro** `POR-FER` | <img src="miniaturas/POR-ART.svg" width="420" alt="Vetra Porta Art Déco"><br>**Porta Art Déco** `POR-ART` |
+| <img src="miniaturas/POR-PTD-BRI.svg" width="420" alt="Vetra Portão de Correr Brise"><br>**Portão de Correr Brise** `POR-PTD-BRI` | <img src="miniaturas/POR-PTD-VID.svg" width="420" alt="Vetra Portão de Vidro com Quadro de Alumínio"><br>**Portão de Vidro com Quadro de Alumínio** `POR-PTD-VID` |
+| <img src="miniaturas/POR-PTD-LAN.svg" width="420" alt="Vetra Portão de Barras com Lanças"><br>**Portão de Barras com Lanças** `POR-PTD-LAN` | <img src="miniaturas/POR-PTD-ARC.svg" width="420" alt="Vetra Portão Arqueado 2 Folhas"><br>**Portão Arqueado 2 Folhas** `POR-PTD-ARC` |
+| <img src="miniaturas/POR-PTD-MAD.svg" width="420" alt="Vetra Portão de Madeira com Mão-Francesa"><br>**Portão de Madeira com Mão-Francesa** `POR-PTD-MAD` | <img src="miniaturas/POR-PTD-FAZ.svg" width="420" alt="Vetra Porteira Tubular"><br>**Porteira Tubular** `POR-PTD-FAZ` |
+| <img src="miniaturas/POR-PTD-PER.svg" width="420" alt="Vetra Portão de Chapa Perfurada"><br>**Portão de Chapa Perfurada** `POR-PTD-PER` | <img src="miniaturas/POR-PTD-MIX.svg" width="420" alt="Vetra Portão Misto Chapa e Barras"><br>**Portão Misto Chapa e Barras** `POR-PTD-MIX` |
+| <img src="miniaturas/POR-PTD-RIH.svg" width="420" alt="Vetra Portão de Ripas Horizontais"><br>**Portão de Ripas Horizontais** `POR-PTD-RIH` | <img src="miniaturas/POR-PTD-ALA.svg" width="420" alt="Vetra Portão de Alambrado"><br>**Portão de Alambrado** `POR-PTD-ALA` |
+| <img src="miniaturas/POR-PTD-SUS.svg" width="420" alt="Vetra Portão de Correr Suspenso"><br>**Portão de Correr Suspenso** `POR-PTD-SUS` | <img src="miniaturas/POR-PTD-TEL.svg" width="420" alt="Vetra Portão Telescópico 2 Folhas"><br>**Portão Telescópico 2 Folhas** `POR-PTD-TEL` |
+| <img src="miniaturas/POR-PTD-PCE.svg" width="420" alt="Vetra Portão Pivotante de Eixo Central"><br>**Portão Pivotante de Eixo Central** `POR-PTD-PCE` | <img src="miniaturas/GRD-POR-01.svg" width="420" alt="Vetra Porta com Bandeira em Leque"><br>**Porta com Bandeira em Leque** `GRD-POR-01` |
+| <img src="miniaturas/GRD-POR-02.svg" width="420" alt="Vetra Porta com Lateral Ripada e Bandeira"><br>**Porta com Lateral Ripada e Bandeira** `GRD-POR-02` | <img src="miniaturas/GRD-POR-03.svg" width="420" alt="Vetra Entrada Envidraçada com Laterais e Bandeira"><br>**Entrada Envidraçada com Laterais e Bandeira** `GRD-POR-03` |
+| <img src="miniaturas/GRD-POR-04.svg" width="420" alt="Vetra Porta Pivotante Ripada com Lateral Canelada"><br>**Porta Pivotante Ripada com Lateral Canelada** `GRD-POR-04` | <img src="miniaturas/GRD-POR-05.svg" width="420" alt="Vetra Porta Almofadada 2 Folhas com Bandeira Veneziana"><br>**Porta Almofadada 2 Folhas com Bandeira Veneziana** `GRD-POR-05` |
+| <img src="miniaturas/GRD-POR-06.svg" width="420" alt="Vetra Porta-Janela de Correr com Bandeira"><br>**Porta-Janela de Correr com Bandeira** `GRD-POR-06` | <img src="miniaturas/GRD-POR-07.svg" width="420" alt="Vetra Porta de Correr 4 Folhas com Fixos"><br>**Porta de Correr 4 Folhas com Fixos** `GRD-POR-07` |
+| <img src="miniaturas/GRD-POR-08.svg" width="420" alt="Vetra Porta Vaivém de Vidro"><br>**Porta Vaivém de Vidro** `GRD-POR-08` | <img src="miniaturas/GRD-POR-09.svg" width="420" alt="Vetra Porta Francesa com Pinázios e Bandeira"><br>**Porta Francesa com Pinázios e Bandeira** `GRD-POR-09` |
+| <img src="miniaturas/GRD-POR-10.svg" width="420" alt="Vetra Porta com Laterais de Treliça"><br>**Porta com Laterais de Treliça** `GRD-POR-10` | <img src="miniaturas/GRD-POR-11.svg" width="420" alt="Vetra Porta Ripada Horizontal"><br>**Porta Ripada Horizontal** `GRD-POR-11` |
+| <img src="miniaturas/GRD-POR-12.svg" width="420" alt="Vetra Porta de Ferro com Grade e Vidro"><br>**Porta de Ferro com Grade e Vidro** `GRD-POR-12` |  |
 
-## Janelas (76)
+## Janelas (90)
 
 | | |
 |---|---|
@@ -101,6 +114,13 @@
 | <img src="miniaturas/JAN-PEV.svg" width="420" alt="Vetra Janela com Persiana entre Vidros"><br>**Janela com Persiana entre Vidros** `JAN-PEV` | <img src="miniaturas/JAN-ACU.svg" width="420" alt="Vetra Janela Acústica"><br>**Janela Acústica** `JAN-ACU` |
 | <img src="miniaturas/JAN-PRI.svg" width="420" alt="Vetra Janela de Cela Gradeada"><br>**Janela de Cela Gradeada** `JAN-PRI` | <img src="miniaturas/JAN-COL-GUI.svg" width="420" alt="Vetra Janela Colonial de Guilhotina"><br>**Janela Colonial de Guilhotina** `JAN-COL-GUI` |
 | <img src="miniaturas/JAN-COL-GIR.svg" width="420" alt="Vetra Janela Colonial de Giro com Escuros"><br>**Janela Colonial de Giro com Escuros** `JAN-COL-GIR` | <img src="miniaturas/JAN-TRE.svg" width="420" alt="Vetra Janela com Treliça (Rótula)"><br>**Janela com Treliça (Rótula)** `JAN-TRE` |
+| <img src="miniaturas/GRD-JAN-01.svg" width="420" alt="Vetra Janela Tripartida com Maxim-Ar"><br>**Janela Tripartida com Maxim-Ar** `GRD-JAN-01` | <img src="miniaturas/GRD-JAN-02.svg" width="420" alt="Vetra Janela em Fita com Maxim-Ar"><br>**Janela em Fita com Maxim-Ar** `GRD-JAN-02` |
+| <img src="miniaturas/GRD-JAN-03.svg" width="420" alt="Vetra Janela de Madeira com Ripado"><br>**Janela de Madeira com Ripado** `GRD-JAN-03` | <img src="miniaturas/GRD-JAN-04.svg" width="420" alt="Vetra Janela com Bandeira em Leque"><br>**Janela com Bandeira em Leque** `GRD-JAN-04` |
+| <img src="miniaturas/GRD-JAN-05.svg" width="420" alt="Vetra Janela Colonial em Arco Abatido"><br>**Janela Colonial em Arco Abatido** `GRD-JAN-05` | <img src="miniaturas/GRD-JAN-06.svg" width="420" alt="Vetra Janela de Correr com Bandeira Dividida"><br>**Janela de Correr com Bandeira Dividida** `GRD-JAN-06` |
+| <img src="miniaturas/GRD-JAN-07.svg" width="420" alt="Vetra Janela de Correr com Veneziana Lateral"><br>**Janela de Correr com Veneziana Lateral** `GRD-JAN-07` | <img src="miniaturas/GRD-JAN-08.svg" width="420" alt="Vetra Janela Oscilo-Batente com Fixo"><br>**Janela Oscilo-Batente com Fixo** `GRD-JAN-08` |
+| <img src="miniaturas/GRD-JAN-09.svg" width="420" alt="Vetra Janela Pivotante entre Fixos"><br>**Janela Pivotante entre Fixos** `GRD-JAN-09` | <img src="miniaturas/GRD-JAN-10.svg" width="420" alt="Vetra Janela de Banheiro Basculante sobre Fixo"><br>**Janela de Banheiro Basculante sobre Fixo** `GRD-JAN-10` |
+| <img src="miniaturas/GRD-JAN-11.svg" width="420" alt="Vetra Janela Mosaico de Vidros"><br>**Janela Mosaico de Vidros** `GRD-JAN-11` | <img src="miniaturas/GRD-JAN-12.svg" width="420" alt="Vetra Janela com Treliça e Giro"><br>**Janela com Treliça e Giro** `GRD-JAN-12` |
+| <img src="miniaturas/GRD-JAN-13.svg" width="420" alt="Vetra Janela Gradeada com Maxim-Ar"><br>**Janela Gradeada com Maxim-Ar** `GRD-JAN-13` | <img src="miniaturas/GRD-JAN-14.svg" width="420" alt="Vetra Vitrine com Bandeira Basculante"><br>**Vitrine com Bandeira Basculante** `GRD-JAN-14` |
 
 ## Claraboias (36)
 
@@ -125,7 +145,7 @@
 | <img src="miniaturas/CLA-MON.svg" width="420" alt="Vetra Monitor de Galpão"><br>**Monitor de Galpão** `CLA-MON` | <img src="miniaturas/CLA-DOM-Q.svg" width="420" alt="Vetra Domo de Base Quadrada"><br>**Domo de Base Quadrada** `CLA-DOM-Q` |
 | <img src="miniaturas/CLA-JTE.svg" width="420" alt="Vetra Janela de Telhado Pivotante"><br>**Janela de Telhado Pivotante** `CLA-JTE` | <img src="miniaturas/CLA-ABO.svg" width="420" alt="Vetra Abóbada Zenital Contínua"><br>**Abóbada Zenital Contínua** `CLA-ABO` |
 
-## Parede cortina (22)
+## Parede cortina (30)
 
 | | |
 |---|---|
@@ -140,6 +160,10 @@
 | <img src="miniaturas/COR-POR-PIV.svg" width="420" alt="Vetra Porta Pivotante para Cortina"><br>**Porta Pivotante para Cortina** `COR-POR-PIV` | <img src="miniaturas/COR-POR-AUT.svg" width="420" alt="Vetra Porta Automática para Cortina"><br>**Porta Automática para Cortina** `COR-POR-AUT` |
 | <img src="miniaturas/COR-PNL-SSG.svg" width="420" alt="Vetra Painel Structural Glazing"><br>**Painel Structural Glazing** `COR-PNL-SSG` | <img src="miniaturas/COR-PNL-PV.svg" width="420" alt="Vetra Painel Pele de Vidro com Tampas"><br>**Painel Pele de Vidro com Tampas** `COR-PNL-PV` |
 | <img src="miniaturas/COR-PNL-BIPV.svg" width="420" alt="Vetra Painel Fotovoltaico BIPV"><br>**Painel Fotovoltaico BIPV** `COR-PNL-BIPV` | <img src="miniaturas/COR-PNL-MUX.svg" width="420" alt="Vetra Painel Muxarabi"><br>**Painel Muxarabi** `COR-PNL-MUX` |
+| <img src="miniaturas/GRD-DIV-01.svg" width="420" alt="Vetra Painel Ripado com Vidro Canelado"><br>**Painel Ripado com Vidro Canelado** `GRD-DIV-01` | <img src="miniaturas/GRD-DIV-02.svg" width="420" alt="Vetra Painel Mosaico de Vidros"><br>**Painel Mosaico de Vidros** `GRD-DIV-02` |
+| <img src="miniaturas/GRD-DIV-03.svg" width="420" alt="Vetra Painel Ripado Vertical"><br>**Painel Ripado Vertical** `GRD-DIV-03` | <img src="miniaturas/GRD-DIV-04.svg" width="420" alt="Vetra Painel de Treliça"><br>**Painel de Treliça** `GRD-DIV-04` |
+| <img src="miniaturas/GRD-COR-01.svg" width="420" alt="Vetra Janela Projetante sobre Fixo para Cortina"><br>**Janela Projetante sobre Fixo para Cortina** `GRD-COR-01` | <img src="miniaturas/GRD-COR-02.svg" width="420" alt="Vetra Porta com Bandeira para Cortina"><br>**Porta com Bandeira para Cortina** `GRD-COR-02` |
+| <img src="miniaturas/GRD-COR-03.svg" width="420" alt="Vetra Janela de Madeira com Ripado para Cortina"><br>**Janela de Madeira com Ripado para Cortina** `GRD-COR-03` | <img src="miniaturas/GRD-COR-04.svg" width="420" alt="Vetra Porta de Correr com Bandeira para Cortina"><br>**Porta de Correr com Bandeira para Cortina** `GRD-COR-04` |
 
 ## Vãos (21)
 
@@ -156,4 +180,18 @@
 | <img src="miniaturas/VAO-INS.svg" width="420" alt="Vetra Portinhola de Inspeção"><br>**Portinhola de Inspeção** `VAO-INS` | <img src="miniaturas/VAO-CXC.svg" width="420" alt="Vetra Caixa de Correspondência Embutida"><br>**Caixa de Correspondência Embutida** `VAO-CXC` |
 | <img src="miniaturas/VAO-MED.svg" width="420" alt="Vetra Nicho de Medidores"><br>**Nicho de Medidores** `VAO-MED` | <img src="miniaturas/VAO-PET.svg" width="420" alt="Vetra Portinhola Pet"><br>**Portinhola Pet** `VAO-PET` |
 | <img src="miniaturas/VAO-COB.svg" width="420" alt="Vetra Vão com Cobogó"><br>**Vão com Cobogó** `VAO-COB` |  |
+
+## Guarda-corpos (17)
+
+| | |
+|---|---|
+| <img src="miniaturas/GC-VID-U.svg" width="420" alt="Vetra Guarda-Corpo de Vidro com Perfil U"><br>**Guarda-Corpo de Vidro com Perfil U** `GC-VID-U` | <img src="miniaturas/GC-VID-SPI.svg" width="420" alt="Vetra Guarda-Corpo de Vidro com Spigots"><br>**Guarda-Corpo de Vidro com Spigots** `GC-VID-SPI` |
+| <img src="miniaturas/GC-VID-LAT.svg" width="420" alt="Vetra Guarda-Corpo de Vidro com Fixação Lateral"><br>**Guarda-Corpo de Vidro com Fixação Lateral** `GC-VID-LAT` | <img src="miniaturas/GC-VID-POS.svg" width="420" alt="Vetra Guarda-Corpo de Vidro com Montantes de Inox"><br>**Guarda-Corpo de Vidro com Montantes de Inox** `GC-VID-POS` |
+| <img src="miniaturas/GC-VID-INC.svg" width="420" alt="Vetra Guarda-Corpo de Vidro para Escada"><br>**Guarda-Corpo de Vidro para Escada** `GC-VID-INC` | <img src="miniaturas/GC-VID-CUR.svg" width="420" alt="Vetra Guarda-Corpo de Vidro Curvo"><br>**Guarda-Corpo de Vidro Curvo** `GC-VID-CUR` |
+| <img src="miniaturas/GC-BAR-V.svg" width="420" alt="Vetra Guarda-Corpo de Barras Verticais"><br>**Guarda-Corpo de Barras Verticais** `GC-BAR-V` | <img src="miniaturas/GC-BAR-INC.svg" width="420" alt="Vetra Guarda-Corpo de Barras para Escada"><br>**Guarda-Corpo de Barras para Escada** `GC-BAR-INC` |
+| <img src="miniaturas/GC-BAR-H.svg" width="420" alt="Vetra Guarda-Corpo de Tubos Horizontais"><br>**Guarda-Corpo de Tubos Horizontais** `GC-BAR-H` | <img src="miniaturas/GC-CAB.svg" width="420" alt="Vetra Guarda-Corpo de Cabos de Aço"><br>**Guarda-Corpo de Cabos de Aço** `GC-CAB` |
+| <img src="miniaturas/GC-TEL.svg" width="420" alt="Vetra Guarda-Corpo de Tela"><br>**Guarda-Corpo de Tela** `GC-TEL` | <img src="miniaturas/GC-CHA.svg" width="420" alt="Vetra Guarda-Corpo de Chapa Perfurada"><br>**Guarda-Corpo de Chapa Perfurada** `GC-CHA` |
+| <img src="miniaturas/GC-RIP.svg" width="420" alt="Vetra Guarda-Corpo Ripado de Madeira"><br>**Guarda-Corpo Ripado de Madeira** `GC-RIP` | <img src="miniaturas/GC-BAL.svg" width="420" alt="Vetra Guarda-Corpo de Balaústres"><br>**Guarda-Corpo de Balaústres** `GC-BAL` |
+| <img src="miniaturas/GC-FER.svg" width="420" alt="Vetra Guarda-Corpo de Ferro Forjado"><br>**Guarda-Corpo de Ferro Forjado** `GC-FER` | <img src="miniaturas/GC-MUR.svg" width="420" alt="Vetra Guarda-Corpo de Mureta com Gradil"><br>**Guarda-Corpo de Mureta com Gradil** `GC-MUR` |
+| <img src="miniaturas/GC-COR.svg" width="420" alt="Vetra Corrimão Duplo de Parede"><br>**Corrimão Duplo de Parede** `GC-COR` |  |
 

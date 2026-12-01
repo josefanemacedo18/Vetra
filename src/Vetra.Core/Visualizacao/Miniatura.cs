@@ -98,7 +98,7 @@ public static class Miniatura
         var face = r.Modelo == ModeloFamilia.BaseadaEmFace;
         // claraboias com perfis extrudados ao longo de X (shed) ficam mais legíveis vistas pelo lado
         var lateralY = face && r.Formas.OfType<Extrusao>().Any(e => e.Eixo == Eixo.X && e.Externo.Segmentos.Count == 3);
-        var elev = new Vista2D { Titulo = face ? "Vista lateral" : "Elevação", ProfundidadeDecrescente = true };
+        var elev = new Vista2D { Titulo = face && r.Categoria != CategoriaVetra.GuardaCorpo && r.Categoria != CategoriaVetra.Porta ? "Vista lateral" : "Elevação", ProfundidadeDecrescente = true };
         var planta = new Vista2D { Titulo = face ? "Planta" : "Planta (corte)" };
         var corte = AlturaDeCorte(r, a);
         foreach (var f in r.Formas)

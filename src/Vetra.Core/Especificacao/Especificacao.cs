@@ -23,12 +23,15 @@ public sealed class EspecificacaoFamilia
     public Dictionary<string, string> Textos { get; set; } = new(StringComparer.Ordinal);
     /// <summary>Tipos da família; nulo = tipos padrão da receita.</summary>
     public List<TipoFamilia>? Tipos { get; set; }
+    /// <summary>Esquadria personalizada (criador de esquadrias); quando presente, substitui a receita do catálogo.</summary>
+    public Esquadrias.GradeEsquadria? Grade { get; set; }
 
     private static readonly JsonSerializerOptions Opcoes = new()
     {
         WriteIndented = false,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        Converters = { new JsonStringEnumConverter() },
     };
 
     public string ParaJson(bool indentado = false) =>
@@ -40,10 +43,16 @@ public sealed class EspecificacaoFamilia
     /// <summary>Especificação equivalente aos padrões da receita.</summary>
     public static EspecificacaoFamilia Padrao(Receita r) => new() { ReceitaId = r.Id, NomeFamilia = r.Nome };
 
+    /// <summary>Especificação de uma esquadria personalizada.</summary>
+    public static EspecificacaoFamilia DeGrade(Esquadrias.GradeEsquadria g) =>
+        new() { ReceitaId = Esquadrias.ConstrutorGrade.IdPersonalizada, NomeFamilia = g.Nome, Grade = g.Copiar() };
+
     /// <summary>Cria a receita do catálogo e aplica esta especificação.</summary>
     public Receita Aplicar()
     {
-        var r = CatalogoVetra.Criar(ReceitaId);
+        var r = Grade != null
+            ? CatalogoVetra.Finalizar(Esquadrias.ConstrutorGrade.ParaReceita(Grade))
+            : CatalogoVetra.Criar(ReceitaId);
         if (!string.IsNullOrWhiteSpace(NomeFamilia)) r.Nome = NomeFamilia!.Trim();
         foreach (var (nome, valor) in Valores)
         {

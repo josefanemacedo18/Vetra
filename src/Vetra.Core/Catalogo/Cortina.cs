@@ -45,6 +45,7 @@ public static class Cortina
         var (r, _, _) = Planos(b, "Quadro_Prof");
         corpo(b, r);
         b.Tipo("Padrão");
+        PrepararParaCortina(b.Receita);
         return b.Cobre(cobre).Construir();
     }
 
@@ -53,7 +54,52 @@ public static class Cortina
     {
         b.Receita.Tipos.Clear();
         b.Tipo("Padrão");
+        PrepararParaCortina(b.Receita);
         return b.Construir();
+    }
+
+    /// <summary>
+    /// Famílias que substituem painéis de parede cortina: materiais por instância (cada painel herda o material da
+    /// cortina onde foi aplicado) e registro do tipo de painel original (Vetra › Restaurar painel).
+    /// </summary>
+    public static void PrepararParaCortina(Receita r)
+    {
+        for (var i = 0; i < r.Parametros.Count; i++)
+        {
+            var p = r.Parametros[i];
+            if (p.Tipo != TipoParametro.Material || p.Instancia) continue;
+            r.Parametros[i] = new Parametro
+            {
+                Nome = p.Nome, Tipo = p.Tipo, Instancia = true, Formula = p.Formula, Padrao = p.Padrao, PadraoTexto = p.PadraoTexto, Grupo = p.Grupo,
+                Descricao = p.Descricao, Embutido = p.Embutido, ColunaDeTipo = false, Minimo = p.Minimo, Maximo = p.Maximo,
+            };
+        }
+        if (r.Parametro(ParametroPainelOriginal) == null)
+            r.Parametros.Add(new Parametro
+            {
+                Nome = ParametroPainelOriginal, Tipo = TipoParametro.Texto, Instancia = true, PadraoTexto = "", Grupo = GrupoParametro.Dados,
+                Descricao = "Tipo do painel substituído (usado por Vetra › Restaurar painel).",
+            });
+    }
+
+    public const string ParametroPainelOriginal = "Vetra_Painel_Original";
+
+    /// <summary>
+    /// Valida a receita no tamanho de uma célula de parede cortina; retorna o primeiro problema ou nulo se o modelo couber
+    /// (medidas fixas maiores que a célula impediriam a família de regenerar).
+    /// </summary>
+    public static string? ProblemaNoTamanho(Receita r, double largura, double altura)
+    {
+        var c = r.Clonar();
+        c.Tipos.Clear();
+        // o validador compara os tipos entre si (planos que mudam de lado, perfis invertidos): valida junto com o tamanho padrão
+        c.Tipos.Add(new TipoFamilia { Nome = "Padrão do modelo" });
+        var t = new TipoFamilia { Nome = "Painel" };
+        if (c.Parametro("Largura") is { Formula: null }) t.Valores["Largura"] = largura;
+        if (c.Parametro("Altura") is { Formula: null }) t.Valores["Altura"] = altura;
+        c.Tipos.Add(t);
+        var erros = Validacao.ValidadorReceita.Validar(c);
+        return erros.Count == 0 ? null : "o modelo não cabe neste tamanho de painel (" + erros[0] + ")";
     }
 
     public static IEnumerable<Receita> Todas()

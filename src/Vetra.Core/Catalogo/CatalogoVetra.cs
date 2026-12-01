@@ -27,7 +27,7 @@ public sealed record ItemCatalogo(string Id, CategoriaVetra Categoria, Categoria
 /// <summary>Registro de todas as receitas do Vetra.</summary>
 public static class CatalogoVetra
 {
-    public const string Versao = "1.2.0";
+    public const string Versao = "1.3.0";
 
     private static readonly Lazy<Dictionary<string, Receita>> _prototipos = new(() => Todas().ToDictionary(r => r.Id, StringComparer.Ordinal));
     private static readonly Lazy<IReadOnlyList<ItemCatalogo>> _itens = new(() => _prototipos.Value.Values.Select(Resumir).ToList());
@@ -46,6 +46,9 @@ public static class CatalogoVetra
             .Concat(Claraboias.Todas()).Concat(Ampliacao.Claraboias_()).Concat(Imoveis.Claraboias_())
             .Concat(Cortina.Todas()).Concat(Ampliacao.Cortina_()).Concat(Imoveis.Cortina_())
             .Concat(Vaos.Todas()).Concat(Imoveis.Vaos_())
+            .Concat(Portoes.Todas())
+            .Concat(GuardaCorpos.Todas())
+            .Concat(Esquadrias.ModelosGrade.Todas())
             .Select(Finalizar);
 
     public static IReadOnlyList<ItemCatalogo> Itens => _itens.Value;
@@ -60,6 +63,7 @@ public static class CatalogoVetra
         CategoriaVetra.Janela => "Janelas",
         CategoriaVetra.Claraboia => "Claraboias",
         CategoriaVetra.Cortina => "Parede cortina",
+        CategoriaVetra.GuardaCorpo => "Guarda-corpos",
         _ => "Vãos",
     };
 
@@ -77,7 +81,7 @@ public static class CatalogoVetra
         ("JAN-ARC-G", "Giro"), ("COR-JAN-GIR", "Giro"), ("JAN-MAX", "Maxim-ar"), ("COR-JAN-MAX", "Maxim-ar"), ("JAN-BAS", "Basculante"), ("JAN-VTR", "Basculante"),
         ("JAN-PIV", "Pivotante"), ("JAN-OSC", "Oscilo-batente"), ("JAN-VEN", "Veneziana (lâminas)"), ("JAN-", "Fixa"), ("COR-JAN", "Fixa"), ("COR-PNL", "Fixa"),
         ("CLA-BAS", "Basculante"), ("CLA-ABR-PIV", "Pivotante"), ("CLA-ABR-PRO", "Projetante"), ("CLA-ABR-DES", "Deslizante"), ("CLA-", "Fixa"),
-        ("VAO-", "Vão (sem folha)"),
+        ("VAO-", "Vão (sem folha)"), ("GC-", "Fixa"), ("", "Fixa"),
     };
 
     private static readonly (string Parametro, string Recurso)[] RegrasRecurso =
@@ -124,6 +128,7 @@ public static class CatalogoVetra
         ("COR-", new[] { Corp, Com, Hot, Sau, Edu, Ins }),
         ("VAO-PPR", new[] { Res, Com, Hot }), ("VAO-DUT", new[] { Com, Corp, Ind, Sau }), ("VAO-TUB", new[] { Res, Com, Corp, Ind, Sau }),
         ("VAO-NIC", new[] { Res, Hot }), ("VAO-", new[] { Res, Com, Corp, Ind, Ins }),
+        ("", new[] { Res, Com, Corp }),
     };
 
     /// <summary>Completa metadados, parâmetro Tipo_Abertura e códigos de classificação.</summary>
@@ -165,10 +170,10 @@ public static class CatalogoVetra
     private static ItemCatalogo Resumir(Receita r)
     {
         string Txt(string p) => r.Parametro(p)?.PadraoTexto ?? "";
-        var material = new[] { "Material_Folha", "Material_Marco", "Material_Caixilho", "Material_Painel", "Material_Revestimento", "Material_Moldura", "Material_Vidro" }
+        var material = new[] { "Material_Folha", "Material_Marco", "Material_Caixilho", "Material_Painel", "Material_Revestimento", "Material_Moldura", "Material_Preenchimento", "Material_Vidro" }
             .Select(Txt).FirstOrDefault(t => t.Length > 0) ?? "";
         var uso = Txt("Uso");
-        if (uso.Length == 0) uso = r.Categoria switch { CategoriaVetra.Vao => "Vão", _ => "Externa" };
+        if (uso.Length == 0) uso = r.Categoria switch { CategoriaVetra.Vao => "Vão", CategoriaVetra.GuardaCorpo => "Guarda-corpo", _ => "Externa" };
         var recursos = RegrasRecurso.Where(x => r.Parametro(x.Parametro) != null).Select(x => x.Recurso).ToList();
         if (r.Parametro("Resistencia_Fogo") is { Padrao: > 0 }) recursos.Add("Corta-fogo");
         if (r.Parametro("Isolamento_Acustico_Rw") is { Padrao: > 0 }) recursos.Add("Acústica");
