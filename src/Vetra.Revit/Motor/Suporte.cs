@@ -64,6 +64,7 @@ internal sealed class ColetorFalhas : IFailuresPreprocessor
     public FailureProcessingResult PreprocessFailures(FailuresAccessor a)
     {
         var temErro = false;
+        var semSolucao = false;
         foreach (var f in a.GetFailureMessages())
         {
             var texto = f.GetDescriptionText();
@@ -77,9 +78,11 @@ internal sealed class ColetorFalhas : IFailuresPreprocessor
                 Erros.Add(texto);
                 temErro = true;
                 if (!_desfazerEmErro && f.HasResolutions()) a.ResolveFailure(f);
+                else semSolucao = true;
             }
         }
-        if (temErro && _desfazerEmErro) return FailureProcessingResult.ProceedWithRollBack;
+        // erro sem solução automática: desfaz em vez de deixar o Revit abrir um diálogo no meio da geração
+        if (temErro && (_desfazerEmErro || semSolucao)) return FailureProcessingResult.ProceedWithRollBack;
         return temErro ? FailureProcessingResult.ProceedWithCommit : FailureProcessingResult.Continue;
     }
 

@@ -57,7 +57,14 @@ public static class Janelas
              .Comprimento("Peitoril_Aba", 20, grupo: GrupoParametro.Construcao)
              .SimNao("Guarnicao", false, "Guarnição interna.")
              .Comprimento("Guarnicao_Largura", 50, grupo: GrupoParametro.Construcao)
-             .Comprimento("Guarnicao_Espessura", 10, grupo: GrupoParametro.Construcao);
+             .Comprimento("Guarnicao_Espessura", 10, grupo: GrupoParametro.Construcao)
+             .SimNao("Guarda_Corpo", false, "Guarda-corpo de vidro na face externa (janela de piso / balcão francês).")
+             .Comprimento("Guarda_Corpo_Altura", 1100, grupo: GrupoParametro.Construcao, descricao: "Altura do guarda-corpo a partir do peitoril.")
+             .Comprimento("Guarda_Corpo_Afastamento", 60, grupo: GrupoParametro.Construcao)
+             .Comprimento("Guarda_Corpo_Espessura", 12, grupo: GrupoParametro.Construcao)
+             .Comprimento("Corrimao_Secao", 40, grupo: GrupoParametro.Construcao)
+             .Material("Material_Guarda_Corpo", "Vidro")
+             .ParametrosVerga(false, false);
         }
         b.SimNao("Tela", false, "Tela mosquiteira.")
          .Comprimento("Tela_Espessura", 10, grupo: GrupoParametro.Construcao)
@@ -81,6 +88,7 @@ public static class Janelas
          .Texto("Classe_Seguranca", "")
          .Texto("Fabricante", "")
          .Texto("Modelo", "");
+        b.DadosBim(Comuns.OmniJanelas, Comuns.UniJanelasExternas);
         return b;
     }
 
@@ -221,7 +229,8 @@ public static class Janelas
                 var yInf = b.Y(ya, "Folga_Trilho + Folha_Prof + Folga_Trilho");
                 var ySup = b.Y(ya, "Folga_Trilho");
                 Folha(b, "Folha inferior", inf, yInf, TipoFolha.Guilhotina, Dobradica.Esquerda, ps[0].Simbolo ?? TipoFolha.Guilhotina, vis);
-                Folha(b, "Folha superior", sup, ySup, TipoFolha.Guilhotina, Dobradica.Esquerda, ps.Count > 1 ? ps[1].Simbolo ?? TipoFolha.Guilhotina : TipoFolha.Fixo, vis);
+                // o fecho fica só no encontro das folhas (travessa superior da folha inferior)
+                Folha(b, "Folha superior", sup, ySup, TipoFolha.Fixo, Dobradica.Esquerda, ps.Count > 1 ? ps[1].Simbolo ?? TipoFolha.Guilhotina : TipoFolha.Fixo, vis);
                 break;
             }
         }
@@ -253,6 +262,8 @@ public static class Janelas
             var zg1 = b.Z(q.ZTi, "Guarnicao_Largura");
             b.Extrusao("Guarnição interna", Eixo.Y, b.Y(q.YA, "-Guarnicao_Espessura"), q.YA, Contorno.Retangulo(xg0, xg1, zg0, zg1),
                 Est(SubcategoriaVetra.Guarnicao, "Material_Guarnicao", "Guarnicao"), Contorno.Retangulo(q.XEi, q.XDi, q.Z0i, q.ZTi));
+            b.Verga(q.XE, q.XD, b.Z("Altura"), q.YA, q.YB, Z0);
+            GuardaCorpo(b, q.XE, q.XD, q.YB);
         }
         b.CaixaXZ("Tela mosquiteira", new RetXZ(q.XEi, q.XDi, q.Z0i, q.ZTi), b.Y(q.YA, "-Tela_Espessura"), q.YA,
             Est(SubcategoriaVetra.Acessorio, "Material_Tela", "Tela"));
@@ -266,6 +277,18 @@ public static class Janelas
             b.Caixa($"Grade travessa {nome}", Eixo.X, (q.XEi, q.XDi), (yg0, yg1), (z, b.Z(z, "Grade_Barra_Largura")),
                 Est(SubcategoriaVetra.Acessorio, "Material_Grade", "Grade"));
         }
+    }
+
+    /// <summary>Guarda-corpo de vidro com corrimão na face externa.</summary>
+    internal static void GuardaCorpo(ReceitaBuilder b, string xe, string xd, string yFace)
+    {
+        var y0 = b.Y(yFace, "Guarda_Corpo_Afastamento");
+        var zg = b.Z("Guarda_Corpo_Altura");
+        b.Caixa("Guarda-corpo", Eixo.X, (xe, xd), (y0, b.Y(y0, "Guarda_Corpo_Espessura")), (Z0, zg),
+            Est(SubcategoriaVetra.Acessorio, "Material_Guarda_Corpo", "Guarda_Corpo"));
+        var yc0 = b.Y(y0, "Guarda_Corpo_Espessura / 2 - Corrimao_Secao / 2");
+        b.Caixa("Corrimão", Eixo.X, (xe, xd), (yc0, b.Y(yc0, "Corrimao_Secao")), (zg, b.Z(zg, "Corrimao_Secao")),
+            Est(SubcategoriaVetra.Acessorio, "Material_Grade", "Guarda_Corpo"));
     }
 
     // ================================================================== janela genérica de painéis
@@ -381,7 +404,7 @@ public static class Janelas
 
     internal enum Forma { ArcoPleno, ArcoPlenoFolhas, ArcoAbatido, Redonda, OvalHorizontal, OvalVertical, Trapezio, Triangulo, Ogiva, MeiaLua, Sextavada }
 
-    internal static ReceitaBuilder JanelaForma(string id, string nome, string descricao, Forma forma)
+    internal static ReceitaBuilder JanelaForma(string id, string nome, string descricao, Forma forma, Action<ReceitaBuilder>? ajustes = null)
     {
         var (l, h) = forma switch
         {
@@ -419,6 +442,7 @@ public static class Janelas
         }
         if (forma is Forma.ArcoPleno or Forma.ArcoPlenoFolhas or Forma.ArcoAbatido or Forma.Ogiva)
             b.SimNao("Travessa_Arco", forma != Forma.ArcoPlenoFolhas, "Travessa na linha de nascimento do arco.");
+        ajustes?.Invoke(b);
 
         var xe = b.X("-Largura / 2");
         var xd = b.X("Largura / 2");
@@ -583,6 +607,7 @@ public static class Janelas
         }
         b.Caixa("Peitoril externo", Eixo.X, (b.X(xe, "-Peitoril_Aba"), b.X(xd, "Peitoril_Aba")), (ya, b.Y(yb, "Peitoril_Projecao")),
             (b.Z("-Peitoril_Espessura"), Z0), Est(SubcategoriaVetra.Peitoril, "Material_Peitoril", "Peitoril_Externo"));
+        b.Verga(xe, xd, zt, ya, yb, Z0);
 
         switch (forma)
         {
@@ -717,7 +742,7 @@ public static class Janelas
             .Cobre("2.12 Janela de piso a teto", "Fixa").Construir();
         yield return JanelaPaineis("JAN-PT-GIR", "Vetra Janela Piso a Teto de Giro", "Janela de piso a teto", "Piso a teto com duas folhas de giro.", Modo.Montantes,
                 new[] { P(TipoFolha.Giro, Dobradica.Esquerda), P(TipoFolha.Giro, Dobradica.Direita) }, ajustes: PisoTeto)
-            .Cobre("De giro").Construir();
+            .Cobre("De giro", "Guarda-corpo de vidro (balcão francês)").Construir();
         yield return JanelaPaineis("JAN-PT-COR", "Vetra Janela Piso a Teto de Correr", "Janela de piso a teto", "Piso a teto com duas folhas de correr.", Modo.Correr,
                 new[] { P(TipoFolha.Correr, trilho: 1), P(TipoFolha.Correr, trilho: 0) }, ajustes: PisoTeto)
             .Cobre("De correr").Construir();

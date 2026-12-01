@@ -27,6 +27,15 @@ public sealed class ReceitaBuilder
         };
     }
 
+    /// <summary>Metadados para filtros: movimento, número de folhas e palavras-chave.</summary>
+    public ReceitaBuilder Meta(string movimento, int folhas = 0, params string[] etiquetas)
+    {
+        Receita.Movimento = movimento;
+        Receita.Folhas = folhas;
+        Receita.Etiquetas.AddRange(etiquetas);
+        return this;
+    }
+
     public ReceitaBuilder Cobre(params string[] itens)
     {
         Receita.Cobertura.AddRange(itens);
@@ -214,7 +223,8 @@ public sealed class ReceitaBuilder
         var t = new TipoFamilia { Nome = "?" };
         foreach (var (p, v) in valores) t.Valores[p] = v;
         var a = AvaliacaoReceita.Avaliar(Receita, t);
-        var segundo = Receita.Categoria == CategoriaVetra.Claraboia && Receita.Parametro("Comprimento") != null ? "Comprimento" : "Altura";
+        var segundo = Receita.Parametro("Comprimento") != null && (Receita.Categoria == CategoriaVetra.Claraboia || Receita.Parametro("Altura") == null)
+            ? "Comprimento" : "Altura";
         string Dim(string p) => Receita.Parametro(p) != null ? a.Numero(p).ToString("0000", System.Globalization.CultureInfo.InvariantCulture) : "";
         var nome = $"{Dim("Largura")} x {Dim(segundo)}";
         var extras = valores.Where(v => v.Param != "Largura" && v.Param != segundo).Select(v => $"{v.Param.Replace('_', ' ')} {Expressoes.Expressao.Numero(v.Valor)}");

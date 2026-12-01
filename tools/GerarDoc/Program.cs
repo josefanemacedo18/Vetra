@@ -3,6 +3,7 @@ using Vetra.Core.Catalogo;
 using Vetra.Core.Especificacao;
 using Vetra.Core.Modelo;
 using Vetra.Core.Validacao;
+using Vetra.Core.Visualizacao;
 
 // Gera docs/receitas.md (índice de todas as receitas do catálogo) e exemplos de especificação.
 var raiz = args.Length > 0 ? args[0] : Directory.GetCurrentDirectory();
@@ -28,9 +29,11 @@ foreach (var g in receitas.GroupBy(CatalogoVetra.CategoriaDoCatalogo))
         var erros = ValidadorReceita.Validar(r);
         sb.AppendLine($"### {r.Nome} (`{r.Id}`)");
         sb.AppendLine();
+        sb.AppendLine($"![{r.Nome}](miniaturas/{r.Id}.svg)");
+        sb.AppendLine();
         sb.AppendLine($"{r.Descricao}");
         sb.AppendLine();
-        sb.AppendLine($"- Grupo: {r.Grupo} · Template: {r.Modelo} · {r.Formas.Count} formas · {r.Planos.Count} planos · {r.Simbolos.Count} símbolos 2D");
+        sb.AppendLine($"- Grupo: {r.Grupo} · Movimento: {r.Movimento}{(r.Folhas > 0 ? $" · {r.Folhas} folha(s)" : "")} · Template: {r.Modelo} · {r.Formas.Count} formas · {r.Planos.Count} planos · {r.Simbolos.Count} símbolos 2D");
         sb.AppendLine($"- Tipos: {string.Join(", ", r.Tipos.Select(t => t.Nome))}");
         var editaveis = r.Parametros.Where(p => p.PodeEditar && p.Grupo is GrupoParametro.Dimensoes or GrupoParametro.Construcao or GrupoParametro.Visibilidade)
             .Select(p => p.Nome);
@@ -41,6 +44,33 @@ foreach (var g in receitas.GroupBy(CatalogoVetra.CategoriaDoCatalogo))
     }
 }
 File.WriteAllText(Path.Combine(raiz, "docs", "receitas.md"), sb.ToString());
+
+// miniaturas e galeria
+var dirMin = Path.Combine(raiz, "docs", "miniaturas");
+Directory.CreateDirectory(dirMin);
+foreach (var f in Directory.GetFiles(dirMin, "*.svg")) File.Delete(f);
+var gal = new StringBuilder();
+gal.AppendLine("# Galeria do catálogo Vetra");
+gal.AppendLine();
+gal.AppendLine("> Gerada por `dotnet run --project tools/GerarDoc`. Elevação vista do lado interno e planta em corte (portas a 1,20 m, janelas a meia altura).");
+gal.AppendLine("> Claraboias e vãos em laje: vista lateral e planta de topo. Linhas tracejadas vermelhas: recortes (vazios) e símbolos de abertura.");
+gal.AppendLine();
+foreach (var g in receitas.GroupBy(CatalogoVetra.CategoriaDoCatalogo))
+{
+    gal.AppendLine($"## {CatalogoVetra.NomeCategoria(g.Key)} ({g.Count()})");
+    gal.AppendLine();
+    gal.AppendLine("| | |");
+    gal.AppendLine("|---|---|");
+    var lista = g.ToList();
+    for (var i = 0; i < lista.Count; i += 2)
+    {
+        string Cel(Receita r) => $"<img src=\"miniaturas/{r.Id}.svg\" width=\"420\" alt=\"{r.Nome}\"><br>**{r.Nome.Replace("Vetra ", "")}** `{r.Id}`";
+        gal.AppendLine($"| {Cel(lista[i])} | {(i + 1 < lista.Count ? Cel(lista[i + 1]) : "")} |");
+    }
+    gal.AppendLine();
+}
+foreach (var r in receitas) File.WriteAllText(Path.Combine(dirMin, r.Id + ".svg"), Miniatura.Svg(r));
+File.WriteAllText(Path.Combine(raiz, "docs", "galeria.md"), gal.ToString());
 
 var exemplos = Path.Combine(raiz, "docs", "exemplos");
 Directory.CreateDirectory(exemplos);

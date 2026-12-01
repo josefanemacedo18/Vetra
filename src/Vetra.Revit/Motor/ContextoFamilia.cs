@@ -38,11 +38,16 @@ internal sealed class ContextoFamilia
 
     private sealed record Origem(Element Elem, Reference Ref, double Pos, int Sinal);
 
-    public ContextoFamilia(Document doc, Receita r, RegistroGeracao log)
+    private readonly ConfiguracaoVetra _cfg;
+    private readonly ParametrosCompartilhados? _compart;
+
+    public ContextoFamilia(Document doc, Receita r, RegistroGeracao log, ConfiguracaoVetra? cfg = null, ParametrosCompartilhados? compart = null)
     {
         _doc = doc;
         _r = r;
         _log = log;
+        _cfg = cfg ?? new ConfiguracaoVetra();
+        _compart = compart;
         _aval = AvaliacaoReceita.Avaliar(r, r.Tipos.FirstOrDefault());
     }
 
@@ -86,11 +91,14 @@ internal sealed class ContextoFamilia
 
     private void DefinirCategoria()
     {
-        var bic = _r.Categoria switch
+        var bic = (_r.Categoria, _r.Modelo) switch
         {
-            CategoriaVetra.Porta => BuiltInCategory.OST_Doors,
-            CategoriaVetra.Janela => BuiltInCategory.OST_Windows,
-            CategoriaVetra.Claraboia => BuiltInCategory.OST_Windows,
+            (CategoriaVetra.Vao, ModeloFamilia.Porta) => BuiltInCategory.OST_Doors,
+            (CategoriaVetra.Vao, ModeloFamilia.Janela) => BuiltInCategory.OST_Windows,
+            (CategoriaVetra.Vao, _) => BuiltInCategory.OST_GenericModel,
+            (CategoriaVetra.Porta, _) => BuiltInCategory.OST_Doors,
+            (CategoriaVetra.Janela, _) => BuiltInCategory.OST_Windows,
+            (CategoriaVetra.Claraboia, _) => BuiltInCategory.OST_Windows,
             _ => BuiltInCategory.OST_CurtainWallPanels,
         };
         var fam = _doc.OwnerFamily;
@@ -134,7 +142,7 @@ internal sealed class ContextoFamilia
         // Y: centro da parede hospedeira (portas/janelas) com +Y voltado para o exterior
         var y = 0.0;
         var sinalY = 1;
-        if (_r.Modelo is ModeloFamilia.Porta or ModeloFamilia.Janela)
+        if (_r.Modelo is ModeloFamilia.Porta or ModeloFamilia.Janela or ModeloFamilia.BaseadaEmParede)
         {
             var parede = new FilteredElementCollector(_doc).OfClass(typeof(Wall)).Cast<Wall>().FirstOrDefault();
             if (parede?.Location is LocationCurve lc)
@@ -273,12 +281,15 @@ internal sealed class ContextoFamilia
                     fp = BuscarEmbutido(p.Embutido);
                     if (fp == null) _log.Aviso($"Parâmetro nativo para '{p.Nome}' não encontrado; criado como parâmetro da família.");
                 }
-                fp ??= Fm.get_Parameter(p.Nome);
+                var nomeRevit = _cfg.NomeParametro(p.Nome);
+                fp ??= Fm.get_Parameter(nomeRevit);
                 if (fp == null)
                 {
                     try
                     {
-                        fp = Fm.AddParameter(p.Nome, Grupo(p.Grupo), Especie(p.Tipo), p.Instancia);
+                        fp = _compart != null && Compartilhar(p)
+                            ? Fm.AddParameter(_compart.Definicao(nomeRevit, Especie(p.Tipo), p.Descricao), Grupo(p.Grupo), p.Instancia)
+                            : Fm.AddParameter(nomeRevit, Grupo(p.Grupo), Especie(p.Tipo), p.Instancia);
                     }
                     catch (Exception ex)
                     {
@@ -313,7 +324,9 @@ internal sealed class ContextoFamilia
             // metadados
             foreach (var (nome, valor) in new[] { ("Vetra_Receita", _r.Id), ("Vetra_Versao", Vetra.Core.Catalogo.CatalogoVetra.Versao) })
             {
-                var fp = Fm.get_Parameter(nome) ?? Fm.AddParameter(nome, GroupTypeId.IdentityData, SpecTypeId.String.Text, false);
+                var fp = Fm.get_Parameter(nome) ?? (_compart != null
+                    ? Fm.AddParameter(_compart.Definicao(nome, SpecTypeId.String.Text, "Identificação Vetra."), GroupTypeId.IdentityData, false)
+                    : Fm.AddParameter(nome, GroupTypeId.IdentityData, SpecTypeId.String.Text, false));
                 _params[nome] = fp;
                 Fm.Set(fp, valor);
             }
@@ -414,9 +427,44 @@ internal sealed class ContextoFamilia
                 _log.Aviso($"Valor de '{p.Nome}' no tipo {tipo?.Nome}: {ex.Message}");
             }
         }
+        DefinirIdentidade(tipo);
     }
 
     private static double Valor(Parametro p, TipoFamilia? t) => t != null && t.Valores.TryGetValue(p.Nome, out var v) ? v : p.Padrao;
+
+    /// <summary>Dados, identificação, materiais e colunas de tipo viram parâmetros compartilhados (tabeláveis).</summary>
+    public static bool Compartilhar(Parametro p) =>
+        p.Embutido == Embutido.Nenhum && (p.Grupo is GrupoParametro.Dados or GrupoParametro.Identidade or GrupoParametro.Materiais || p.ColunaDeTipo);
+
+    /// <summary>Preenche os parâmetros de identidade nativos do Revit (descrição, fabricante, modelo, URL, código de montagem, resistência ao fogo).</summary>
+    private void DefinirIdentidade(TipoFamilia? tipo)
+    {
+        string Txt(string n) => _r.Parametro(n)?.PadraoTexto ?? "";
+        void Def(BuiltInParameter bip, string valor)
+        {
+            if (string.IsNullOrWhiteSpace(valor)) return;
+            try
+            {
+                var fp = Fm.get_Parameter(bip);
+                if (fp != null && !fp.IsReadOnly && !fp.IsDeterminedByFormula && fp.StorageType == StorageType.String) Fm.Set(fp, valor);
+            }
+            catch
+            {
+                // parâmetro inexistente na categoria ou valor recusado (ex.: código de montagem fora da tabela)
+            }
+        }
+        Def(BuiltInParameter.ALL_MODEL_DESCRIPTION, _r.Descricao);
+        Def(BuiltInParameter.ALL_MODEL_MANUFACTURER, Txt("Fabricante"));
+        Def(BuiltInParameter.ALL_MODEL_MODEL, Txt("Modelo"));
+        Def(BuiltInParameter.ALL_MODEL_URL, Txt("URL_Produto"));
+        Def(BuiltInParameter.ASSEMBLY_CODE, Txt("Codigo_Uniformat"));
+        if (_r.Parametro("Resistencia_Fogo") is { } rf && Valor(rf, tipo) > 0)
+        {
+            var texto = $"{Valor(rf, tipo):0} min";
+            Def(BuiltInParameter.DOOR_FIRE_RATING, texto);
+            Def(BuiltInParameter.FIRE_RATING, texto);
+        }
+    }
 
     private bool ReferenciaInstancia(string formula) => DependeDeInstancia(formula);
 

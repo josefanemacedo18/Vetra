@@ -39,7 +39,9 @@ public static class Portas
          .Comprimento("Bandeira_Altura", 400, grupo: GrupoParametro.Construcao)
          .SimNao("Bandeira_Basculante", false, "Bandeira com caixilho basculante (senão, vidro fixo).")
          // folhas
-         .Inteiro("Tipo_Folha", 1, 1, 5, "1 lisa, 2 com visor, 3 veneziada, 4 de vidro, 5 almofadada.", coluna: true)
+         .Inteiro("Tipo_Folha", 1, 1, 9, "1 lisa, 2 com visor, 3 veneziada, 4 de vidro, 5 almofadada, 6 palheta, 7 lambril, 8 ripada, 9 meio vidro.", coluna: true)
+         .Inteiro("Reguas_Folha", 8, 2, 12, "Quantidade de réguas das folhas lambril (horizontais) e ripada (verticais).")
+         .Comprimento("Friso_Largura", 4, grupo: GrupoParametro.Construcao, descricao: "Friso entre as réguas do lambril e da ripada.")
          .Comprimento("Montante_Folha", 100, grupo: GrupoParametro.Construcao, descricao: "Montantes/travessas da folha de vidro ou veneziada.")
          .Inteiro("Laminas_Folha", 12, 1, 15, "Quantidade de lâminas da folha veneziada.")
          .Comprimento("Lamina_Espessura", 15, grupo: GrupoParametro.Construcao)
@@ -77,8 +79,13 @@ public static class Portas
          .Texto("Uso", "Interna", "Interna, externa, técnica, emergência...")
          .Texto("Fabricante", "")
          .Texto("Modelo", "");
+        b.DadosBim(Comuns.OmniPortas, Comuns.UniPortasInternas).ParametrosVerga(false, false);
         return b;
     }
+
+    /// <summary>Restringe a variação de folhas às cinco básicas (portas com muitas folhas ficariam pesadas).</summary>
+    internal static void FolhasBasicas(ReceitaBuilder b) =>
+        b.Inteiro("Tipo_Folha", 1, 1, 5, "1 lisa, 2 com visor, 3 veneziada, 4 de vidro, 5 almofadada.", coluna: true);
 
     /// <summary>Planos principais do vão, batente e zona das folhas.</summary>
     internal sealed class Quadro
@@ -121,6 +128,7 @@ public static class Portas
         b.CaixaXZ("Soleira", new RetXZ(q.XEi, q.XDi, Z0, b.Z("Soleira_Espessura")), q.YA, q.YB,
             Est(SubcategoriaVetra.Peitoril, "Material_Batente", "Soleira"));
         Guarnicoes(b, q.XEi, q.XDi, q.ZTi, q.YA, q.YB);
+        b.Verga(q.XE, q.XD, q.ZT, q.YA, q.YB, null);
     }
 
     internal static void Bandeira(ReceitaBuilder b, Quadro q)
@@ -148,26 +156,59 @@ public static class Portas
 
     // ================================================================== folha
 
-    /// <summary>Folha com as cinco variações (lisa, visor, veneziada, vidro, almofadada) e ferragens.</summary>
+    /// <summary>
+    /// Folha com as variações lisa, visor, veneziada, vidro e almofadada e, quando <paramref name="extras"/>,
+    /// palheta, lambril, ripada e meio vidro; inclui ferragens.
+    /// </summary>
     internal static void Folha(ReceitaBuilder b, string nome, RetXZ r, string y0, string y1, Dobradica dob, bool ocultarPlanta,
-        string? vis = null, bool dobradicas = true)
+        string? vis = null, bool dobradicas = true, bool extras = true, bool visor = true)
     {
         string? V(string c) => E(vis, c);
         var mat = "Material_Folha";
-        b.CaixaXZ(nome, r, y0, y1, Est(SubcategoriaVetra.Folha, mat, V("or(Tipo_Folha = 1, Tipo_Folha = 5)"), ocultarPlanta));
+        b.CaixaXZ(nome, r, y0, y1, Est(SubcategoriaVetra.Folha, mat, V(visor ? "or(Tipo_Folha = 1, Tipo_Folha = 5)" : "or(Tipo_Folha = 1, Tipo_Folha = 2, Tipo_Folha = 5)"), ocultarPlanta));
 
         // visor
-        var w = b.Dist(r.X0, r.X1);
-        var xv0 = b.X(r.X0, Canonica($"({w}) / 2 - Visor_Largura / 2"));
-        var rv = new RetXZ(xv0, b.X(xv0, "Visor_Largura"), b.Z("Visor_Base"), b.Z(b.Z("Visor_Base"), "Visor_Altura"));
-        b.Extrusao(nome + " com visor", Eixo.Y, y0, y1, Contorno.Retangulo(r.X0, r.X1, r.Z0, r.Z1),
-            Est(SubcategoriaVetra.Folha, mat, V("Tipo_Folha = 2"), ocultarPlanta), Contorno.Retangulo(rv.X0, rv.X1, rv.Z0, rv.Z1));
-        b.Vidro(nome + " visor", rv, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 2"), ocultarPlanta);
+        if (visor)
+        {
+            var w = b.Dist(r.X0, r.X1);
+            var xv0 = b.X(r.X0, Canonica($"({w}) / 2 - Visor_Largura / 2"));
+            var rv = new RetXZ(xv0, b.X(xv0, "Visor_Largura"), b.Z("Visor_Base"), b.Z(b.Z("Visor_Base"), "Visor_Altura"));
+            b.Extrusao(nome + " com visor", Eixo.Y, y0, y1, Contorno.Retangulo(r.X0, r.X1, r.Z0, r.Z1),
+                Est(SubcategoriaVetra.Folha, mat, V("Tipo_Folha = 2"), ocultarPlanta), Contorno.Retangulo(rv.X0, rv.X1, rv.Z0, rv.Z1));
+            b.Vidro(nome + " visor", rv, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 2"), ocultarPlanta);
+        }
 
-        // quadro para vidro e veneziana
-        var ri = b.AnelXZ(nome + " quadro", r, "Montante_Folha", y0, y1, Est(SubcategoriaVetra.Folha, mat, V("or(Tipo_Folha = 3, Tipo_Folha = 4)"), ocultarPlanta));
+        // quadro para vidro, veneziana e palheta
+        var visQuadro = extras ? "or(Tipo_Folha = 3, Tipo_Folha = 4, Tipo_Folha = 6)" : "or(Tipo_Folha = 3, Tipo_Folha = 4)";
+        var ri = b.AnelXZ(nome + " quadro", r, "Montante_Folha", y0, y1, Est(SubcategoriaVetra.Folha, mat, V(visQuadro), ocultarPlanta));
         b.Vidro(nome + " vidro", ri, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 4"), ocultarPlanta);
-        b.Laminas(nome + " lâmina", ri, y0, y1, "Laminas_Folha", 15, "Lamina_Espessura", mat, V("Tipo_Folha = 3"), SubcategoriaVetra.Folha, ocultarPlanta);
+        b.Laminas(nome + " lâmina", ri, y0, y1, "Laminas_Folha", 15, "Lamina_Espessura", mat,
+            V(extras ? "or(Tipo_Folha = 3, Tipo_Folha = 6)" : "Tipo_Folha = 3"), SubcategoriaVetra.Folha, ocultarPlanta);
+
+        if (extras)
+        {
+            // lambril (réguas horizontais) e ripada (réguas verticais)
+            var dz = b.Dist(r.Z0, r.Z1);
+            var dx = b.Dist(r.X0, r.X1);
+            for (var i = 1; i <= 12; i++)
+            {
+                var visR = $"Reguas_Folha > {i - 1}";
+                var z0 = i == 1 ? r.Z0 : b.Z(r.Z0, Canonica($"({dz}) * {i - 1} / Reguas_Folha"));
+                var z1 = b.Z(r.Z0, Canonica($"({dz}) * {i} / Reguas_Folha - Friso_Largura"));
+                b.Caixa($"{nome} régua lambril {i}", Eixo.Y, (r.X0, r.X1), (y0, y1), (z0, z1),
+                    Est(SubcategoriaVetra.Folha, mat, V($"and(Tipo_Folha = 7, {visR})"), ocultarPlanta));
+                var x0 = i == 1 ? r.X0 : b.X(r.X0, Canonica($"({dx}) * {i - 1} / Reguas_Folha"));
+                var x1 = b.X(r.X0, Canonica($"({dx}) * {i} / Reguas_Folha - Friso_Largura"));
+                b.Caixa($"{nome} régua ripada {i}", Eixo.Y, (x0, x1), (y0, y1), (r.Z0, r.Z1),
+                    Est(SubcategoriaVetra.Folha, mat, V($"and(Tipo_Folha = 8, {visR})"), ocultarPlanta));
+            }
+            // meio vidro: vidro na metade superior, painel cheio embaixo
+            var zm2 = b.Meio(Eixo.Z, r.Z0, r.Z1);
+            var rmv = new RetXZ(b.X(r.X0, "Montante_Folha"), b.X(r.X1, "-Montante_Folha"), b.Z(zm2, "Montante_Folha / 2"), b.Z(r.Z1, "-Montante_Folha"));
+            b.Extrusao(nome + " meio vidro", Eixo.Y, y0, y1, Contorno.Retangulo(r.X0, r.X1, r.Z0, r.Z1),
+                Est(SubcategoriaVetra.Folha, mat, V("Tipo_Folha = 9"), ocultarPlanta), Contorno.Retangulo(rmv.X0, rmv.X1, rmv.Z0, rmv.Z1));
+            b.Vidro(nome + " meio vidro vidro", rmv, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 9"), ocultarPlanta);
+        }
 
         // almofadas nas duas faces
         var xa0 = b.X(r.X0, "Almofada_Margem");
@@ -240,6 +281,7 @@ public static class Portas
              .Padrao("Dobradicas", 0).Padrao("Largura", 1000);
         }
         if (giro == Giro.Vaivem) b.Padrao("Dobradicas", 0).Padrao("Fechadura", 0);
+        if (folhas > 2) FolhasBasicas(b);
         ajustes?.Invoke(b);
 
         var q = Planos(b);
@@ -272,7 +314,7 @@ public static class Portas
             if (folhas == 1) dob = Dobradica.Esquerda;
             var r = new RetXZ(a, c, q.ZL0, q.ZL1);
             var nomeFolha = limites.Count == 1 ? "Folha" : $"Folha {k + 1}";
-            Folha(b, nomeFolha, r, q.YF0, q.YF1, dob, ocultarPlanta: true, dobradicas: giro == Giro.Normal);
+            Folha(b, nomeFolha, r, q.YF0, q.YF1, dob, ocultarPlanta: true, dobradicas: giro == Giro.Normal, extras: folhas <= 2);
 
             var (xh, xt) = dob == Dobradica.Esquerda ? (a, c) : (c, a);
             switch (giro)
@@ -344,6 +386,7 @@ public static class Portas
          .Padrao("Folga_Piso", 15).Padrao("Dobradicas", 0).Padrao("Tipo_Folha", 4)
          .Padrao("Batente_Prof", Math.Max(140, 10 + trilhos * 50 + 20))
          .Formula("Folha_Recuo", "Folga_Trilho");
+        if (n > 2) FolhasBasicas(b);
         ajustes?.Invoke(b);
         var q = Planos(b);
         Batente(b, q);
@@ -362,7 +405,7 @@ public static class Portas
             var nomeFolha = n == 1 ? "Folha" : $"Folha {i + 1}";
             // a folha corre em direção ao lado mais próximo
             var dob = i < n / 2.0 ? Dobradica.Esquerda : Dobradica.Direita;
-            Folha(b, nomeFolha, r, y0, y1, dob, ocultarPlanta: false, dobradicas: false);
+            Folha(b, nomeFolha, r, y0, y1, dob, ocultarPlanta: false, dobradicas: false, extras: n <= 2);
             if (folhas[i].Tipo == TipoFolha.Correr)
                 b.SimboloAbertura($"Sentido {nomeFolha}", r, TipoFolha.Correr, dob == Dobradica.Esquerda ? Dobradica.Direita : Dobradica.Esquerda, null);
         }
@@ -374,9 +417,14 @@ public static class Portas
 
     /// <summary>Folhas de correr aparentes, sobrepostas à face da parede, com trilho superior (ou operador automático).</summary>
     internal static ReceitaBuilder PortaCorrerSobrepor(string id, string nome, string grupo, string descricao, int folhas, bool automatica = false,
-        Action<ReceitaBuilder>? ajustes = null)
+        Action<ReceitaBuilder>? ajustes = null, ModeloFamilia modelo = ModeloFamilia.Porta, bool celeiro = false)
     {
-        var b = Base(id, nome, grupo, descricao, ModeloFamilia.Porta, folhas == 1 ? 900 : 1600);
+        var b = Base(id, nome, grupo, descricao, modelo, folhas == 1 ? 900 : 1600);
+        if (celeiro)
+        {
+            b.SimNao("Rodizios", true, "Rodízios aparentes sobre o trilho.").Comprimento("Rodizio_Diametro", 80, grupo: GrupoParametro.Construcao)
+             .Padrao("Tipo_Folha", 8).Padrao("Fechadura", 0).PadraoTexto("Material_Ferragem", "Aço preto");
+        }
         b.Comprimento("Sobreposicao", 50, grupo: GrupoParametro.Construcao, descricao: "Quanto a folha ultrapassa o vão de cada lado.")
          .Comprimento("Folga_Parede", 15, grupo: GrupoParametro.Construcao)
          .Comprimento("Trilho_Altura", automatica ? 150 : 80, grupo: GrupoParametro.Construcao, descricao: automatica ? "Altura da caixa do operador." : null)
@@ -417,6 +465,18 @@ public static class Portas
             b.SimboloAbertura("Sentido da folha 1", r1, TipoFolha.Correr, Dobradica.Esquerda, null);
             b.SimboloAbertura("Sentido da folha 2", r2, TipoFolha.Correr, Dobradica.Direita, null);
             Trilho(b, b.X(q.XE, "-(Largura / 2 + 2 * Sobreposicao)"), b.X(q.XD, "Largura / 2 + 2 * Sobreposicao"), zf1, yf0, q.YA, automatica);
+        }
+        if (celeiro)
+        {
+            var retas = folhas == 1 ? new[] { (xa, xb) } : new[] { (xa, b.X("-Folga / 2")), (b.X("Folga / 2"), xb) };
+            var k = 0;
+            foreach (var (a, c) in retas)
+            foreach (var f in new[] { 1, 3 })
+            {
+                var xc = b.Fracao(Eixo.X, a, c, f, 4);
+                b.Caixa($"Rodízio {++k}", Eixo.Y, (b.X(xc, "-Rodizio_Diametro / 2"), b.X(xc, "Rodizio_Diametro / 2")), (yf0, yf1),
+                    (b.Z(zf1, "-Rodizio_Diametro / 2"), b.Z(zf1, "Rodizio_Diametro / 2")), Est(SubcategoriaVetra.Ferragem, "Material_Ferragem", "Rodizios", fino: true));
+            }
         }
         b.TipoMedidas();
         b.TipoMedidas(("Largura", folhas == 1 ? 1000 : 2000));

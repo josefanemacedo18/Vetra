@@ -2,946 +2,1505 @@
 
 > Arquivo gerado por `dotnet run --project tools/GerarDoc`. Não edite à mão.
 
-Versão do catálogo: **1.0.0** — **130 famílias paramétricas**.
+Versão do catálogo: **1.1.0** — **191 famílias paramétricas**.
 
 | Categoria | Famílias | Formas | Planos de referência | Tipos |
 |---|---|---|---|---|
-| Portas | 45 | 2219 | 4388 | 134 |
-| Janelas | 47 | 2014 | 4986 | 128 |
-| Claraboias | 28 | 389 | 1091 | 58 |
-| Parede cortina | 10 | 351 | 807 | 10 |
+| Portas | 59 | 4749 | 8394 | 174 |
+| Janelas | 64 | 2875 | 7068 | 172 |
+| Claraboias | 35 | 461 | 1311 | 73 |
+| Parede cortina | 18 | 843 | 1735 | 18 |
+| Vãos | 15 | 69 | 257 | 44 |
 
 ## Portas
 
 ### Vetra Porta de Giro 1 Folha (`POR-GIR-1`)
 
+![Vetra Porta de Giro 1 Folha](miniaturas/POR-GIR-1.svg)
+
 Porta de abrir com 1 folha (lisa, visor, veneziada, vidro ou almofadada), bandeira opcional. Lado e sentido pelos controles de espelhamento.
 
-- Grupo: Porta de giro · Template: Porta · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta de giro · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: 0800 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: 1.1 Porta de giro (battente); 1 folha, abre para dentro, direita e esquerda; 1 folha, abre para fora, direita e esquerda; 1 folha com bandeira fixa; 1 folha com bandeira basculante; 1 folha com visor de vidro; 1 folha veneziada; Visor, postigo e passa-documento; Bandeira (fixa e basculante); Batente, guarnição e soleira; Corta-fogo: 30, 60 e 90 minutos; Acústica; Antipânico (barra de pressão); Madeira maciça, MDF, laminado
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Giro 2 Folhas (`POR-GIR-2`)
 
+![Vetra Porta de Giro 2 Folhas](miniaturas/POR-GIR-2.svg)
+
 Porta de abrir dupla, folhas iguais ou assimétricas (folha ativa + folha de passagem).
 
-- Grupo: Porta de giro · Template: Porta · 70 formas · 118 planos · 7 símbolos 2D
+- Grupo: Porta de giro · Movimento: Giro · 2 folha(s) · Template: Porta · 123 formas · 191 planos · 7 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Assimetrica, Folha_Ativa_Largura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura
 - Atende a: 2 folhas iguais (abrir duplo); 2 folhas assimétricas (folha de passagem + folha de ação); 2 folhas com bandeira
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Giro 3 Folhas (`POR-GIR-3`)
 
+![Vetra Porta de Giro 3 Folhas](miniaturas/POR-GIR-3.svg)
+
 Porta de abrir com 3 folhas.
 
-- Grupo: Porta de giro · Template: Porta · 101 formas · 133 planos · 10 símbolos 2D
+- Grupo: Porta de giro · Movimento: Giro · 3 folha(s) · Template: Porta · 102 formas · 136 planos · 10 símbolos 2D
 - Tipos: 2400 x 2100, 2600 x 2100, 2400 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tipo_Folha
 - Atende a: 3 folhas e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Giro 4 Folhas (`POR-GIR-4`)
 
+![Vetra Porta de Giro 4 Folhas](miniaturas/POR-GIR-4.svg)
+
 Porta de abrir com 4 folhas.
 
-- Grupo: Porta de giro · Template: Porta · 132 formas · 147 planos · 13 símbolos 2D
+- Grupo: Porta de giro · Movimento: Giro · 4 folha(s) · Template: Porta · 133 formas · 150 planos · 13 símbolos 2D
 - Tipos: 3200 x 2100, 3400 x 2100, 3200 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tipo_Folha
 - Atende a: 3 folhas e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Vaivém 1 Folha (`POR-VAI-1`)
 
+![Vetra Porta Vaivém 1 Folha](miniaturas/POR-VAI-1.svg)
+
 Porta de vaivém (balanço) que abre nos dois sentidos.
 
-- Grupo: Porta de giro · Template: Porta · 37 formas · 94 planos · 6 símbolos 2D
+- Grupo: Porta de giro · Movimento: Vaivém · 1 folha(s) · Template: Porta · 64 formas · 144 planos · 6 símbolos 2D
 - Tipos: 0800 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: Porta de vaivém (balanço) simples e dupla
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Vaivém 2 Folhas (`POR-VAI-2`)
 
+![Vetra Porta Vaivém 2 Folhas](miniaturas/POR-VAI-2.svg)
+
 Porta de vaivém dupla.
 
-- Grupo: Porta de giro · Template: Porta · 66 formas · 110 planos · 11 símbolos 2D
+- Grupo: Porta de giro · Movimento: Vaivém · 2 folha(s) · Template: Porta · 119 formas · 183 planos · 11 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Assimetrica, Folha_Ativa_Largura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura
 - Atende a: Porta de vaivém (balanço) simples e dupla
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Pivotante (`POR-PIV`)
 
+![Vetra Porta Pivotante](miniaturas/POR-PIV.svg)
+
 Porta pivotante; Pivo_Distancia define pivô excêntrico ou central (metade da folha).
 
-- Grupo: Porta pivotante · Template: Porta · 38 formas · 96 planos · 7 símbolos 2D
+- Grupo: Porta pivotante · Movimento: Pivotante · 1 folha(s) · Template: Porta · 65 formas · 146 planos · 7 símbolos 2D
 - Tipos: 1000 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Pivo_Distancia
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Pivo_Distancia
 - Atende a: 1.2 Porta pivotante; Pivô central; Pivô excêntrico (eixo deslocado)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr 1 Folha + Fixo (`POR-COR-1`)
 
+![Vetra Porta de Correr 1 Folha + Fixo](miniaturas/POR-COR-1.svg)
+
 Uma folha de correr e um painel fixo dentro do vão.
 
-- Grupo: Porta de correr · Template: Porta · 65 formas · 122 planos · 3 símbolos 2D
+- Grupo: Porta de correr · Movimento: Correr · 1 folha(s) · Template: Porta · 118 formas · 195 planos · 3 símbolos 2D
 - Tipos: 1600 x 2100, 2000 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
 - Atende a: 1.3 Porta de correr; 1, 2, 3 e 4 folhas; Com ou sem caixilho
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr 2 Folhas (`POR-COR-2`)
 
+![Vetra Porta de Correr 2 Folhas](miniaturas/POR-COR-2.svg)
+
 Duas folhas de correr em trilhos paralelos.
 
-- Grupo: Porta de correr · Template: Porta · 65 formas · 125 planos · 5 símbolos 2D
+- Grupo: Porta de correr · Movimento: Correr · 2 folha(s) · Template: Porta · 118 formas · 198 planos · 5 símbolos 2D
 - Tipos: 1600 x 2100, 2000 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
 - Atende a: 1, 2, 3 e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr 3 Folhas (`POR-COR-3`)
 
+![Vetra Porta de Correr 3 Folhas](miniaturas/POR-COR-3.svg)
+
 Três folhas em três trilhos.
 
-- Grupo: Porta de correr · Template: Porta · 93 formas · 149 planos · 7 símbolos 2D
+- Grupo: Porta de correr · Movimento: Correr · 3 folha(s) · Template: Porta · 94 formas · 152 planos · 7 símbolos 2D
 - Tipos: 2400 x 2100, 3000 x 2100, 2400 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura, Tipo_Folha
 - Atende a: 1, 2, 3 e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr 4 Folhas (`POR-COR-4`)
 
+![Vetra Porta de Correr 4 Folhas](miniaturas/POR-COR-4.svg)
+
 Quatro folhas (duas fixas laterais e duas centrais de correr).
 
-- Grupo: Porta de correr · Template: Porta · 121 formas · 149 planos · 5 símbolos 2D
+- Grupo: Porta de correr · Movimento: Correr · 4 folha(s) · Template: Porta · 122 formas · 152 planos · 5 símbolos 2D
 - Tipos: 2400 x 2100, 3000 x 2100, 2400 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura, Tipo_Folha
 - Atende a: 1, 2, 3 e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr Aparente 1 Folha (`POR-COR-S1`)
 
+![Vetra Porta de Correr Aparente 1 Folha](miniaturas/POR-COR-S1.svg)
+
 Folha de correr sobreposta à parede em trilho externo.
 
-- Grupo: Porta de correr · Template: Porta · 33 formas · 95 planos · 2 símbolos 2D
+- Grupo: Porta de correr · Movimento: Correr · 1 folha(s) · Template: Porta · 60 formas · 145 planos · 2 símbolos 2D
 - Tipos: 0900 x 2100, 1000 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade
 - Atende a: Trilho externo (de sobrepor à parede)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr Aparente 2 Folhas (`POR-COR-S2`)
 
+![Vetra Porta de Correr Aparente 2 Folhas](miniaturas/POR-COR-S2.svg)
+
 Duas folhas de correr aparentes, abertura central.
 
-- Grupo: Porta de correr · Template: Porta · 61 formas · 112 planos · 4 símbolos 2D
+- Grupo: Porta de correr · Movimento: Correr · 2 folha(s) · Template: Porta · 114 formas · 185 planos · 4 símbolos 2D
 - Tipos: 1600 x 2100, 2000 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade
 - Atende a: Trilho externo (de sobrepor à parede)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr Embutida 1 Folha (`POR-COR-E1`)
 
+![Vetra Porta de Correr Embutida 1 Folha](miniaturas/POR-COR-E1.svg)
+
 Folha que corre para dentro da parede; inclui o vazio do bolsão.
 
-- Grupo: Porta de correr embutida · Template: Porta · 35 formas · 92 planos · 2 símbolos 2D
+- Grupo: Porta de correr embutida · Movimento: Correr · 1 folha(s) · Template: Porta · 61 formas · 139 planos · 2 símbolos 2D
 - Tipos: 0800 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho
 - Atende a: 1.3 Porta de correr; Embutida na parede (cavity sliding); 1.3 Porta de correr embutida; Simples
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Correr Embutida 2 Folhas (`POR-COR-E2`)
 
+![Vetra Porta de Correr Embutida 2 Folhas](miniaturas/POR-COR-E2.svg)
+
 Duas folhas embutidas, abertura central.
 
-- Grupo: Porta de correr embutida · Template: Porta · 65 formas · 110 planos · 4 símbolos 2D
+- Grupo: Porta de correr embutida · Movimento: Correr · 2 folha(s) · Template: Porta · 117 formas · 180 planos · 4 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho
 - Atende a: Dupla
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Sanfonada (`POR-SAN`)
 
+![Vetra Porta Sanfonada](miniaturas/POR-SAN.svg)
+
 Porta dobrável com 2 a 8 painéis; o número de painéis é paramétrico.
 
-- Grupo: Porta sanfonada (dobrável / bifold) · Template: Porta · 16 formas · 42 planos · 9 símbolos 2D
+- Grupo: Porta sanfonada (dobrável / bifold) · Movimento: Dobrável (camarão) · 1 folha(s) · Template: Porta · 17 formas · 45 planos · 9 símbolos 2D
 - Tipos: 1200 x 2100, 1600 x 2100 - Paineis 6, 0800 x 2100 - Paineis 2
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Paineis, Sanfona_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Paineis, Sanfona_Profundidade
 - Atende a: 1.4 Porta sanfonada (dobrável / bifold); 2, 4, 6 ou mais painéis; Abertura para um lado ou para os dois lados
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Balcão de Giro 1 Folha (`POR-BAL-G1`)
 
+![Vetra Porta Balcão de Giro 1 Folha](miniaturas/POR-BAL-G1.svg)
+
 Porta-janela de giro com vidro e bandeira.
 
-- Grupo: Porta-janela / balcão · Template: Porta · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta-janela / balcão · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: 0800 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: 1.5 Porta-janela, porta de sacada e de balcão; Giro: 1 ou 2 folhas; Com bandeira
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Balcão de Giro 2 Folhas (`POR-BAL-G2`)
 
+![Vetra Porta Balcão de Giro 2 Folhas](miniaturas/POR-BAL-G2.svg)
+
 Porta-janela de giro dupla com vidro e bandeira.
 
-- Grupo: Porta-janela / balcão · Template: Porta · 70 formas · 118 planos · 7 símbolos 2D
+- Grupo: Porta-janela / balcão · Movimento: Giro · 2 folha(s) · Template: Porta · 123 formas · 191 planos · 7 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Assimetrica, Folha_Ativa_Largura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura
 - Atende a: Giro: 1 ou 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Balcão de Correr 1 Folha (`POR-BAL-C1`)
 
+![Vetra Porta Balcão de Correr 1 Folha](miniaturas/POR-BAL-C1.svg)
+
 Porta de sacada com uma folha de correr e um fixo de vidro.
 
-- Grupo: Porta-janela / balcão · Template: Porta · 65 formas · 122 planos · 3 símbolos 2D
+- Grupo: Porta-janela / balcão · Movimento: Correr · 1 folha(s) · Template: Porta · 118 formas · 195 planos · 3 símbolos 2D
 - Tipos: 1600 x 2100, 2000 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
 - Atende a: Correr: 1 ou 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Balcão de Correr 2 Folhas (`POR-BAL-C2`)
 
+![Vetra Porta Balcão de Correr 2 Folhas](miniaturas/POR-BAL-C2.svg)
+
 Porta de sacada com duas folhas de correr de vidro.
 
-- Grupo: Porta-janela / balcão · Template: Porta · 65 formas · 125 planos · 5 símbolos 2D
+- Grupo: Porta-janela / balcão · Movimento: Correr · 2 folha(s) · Template: Porta · 118 formas · 198 planos · 5 símbolos 2D
 - Tipos: 1600 x 2100, 2000 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
 - Atende a: Correr: 1 ou 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Vidro Temperado 1 Folha (`POR-VID-1`)
 
+![Vetra Porta de Vidro Temperado 1 Folha](miniaturas/POR-VID-1.svg)
+
 Porta de vidro temperado sem caixilho, com ferragens de fixação.
 
-- Grupo: Porta de vidro · Template: Porta · 5 formas · 21 planos · 3 símbolos 2D
+- Grupo: Porta de vidro · Movimento: Giro · 1 folha(s) · Template: Porta · 5 formas · 21 planos · 3 símbolos 2D
 - Tipos: 0900 x 2100, 1000 x 2200
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Ferragem_Comprimento, Ferragem_Altura, Puxador_Base, Puxador_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Ferragem_Comprimento, Ferragem_Altura, Puxador_Base, Puxador_Altura
 - Atende a: 1.6 Porta de vidro; Sem caixilho (frameless), temperado, 1 ou 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Vidro Temperado 2 Folhas (`POR-VID-2`)
 
+![Vetra Porta de Vidro Temperado 2 Folhas](miniaturas/POR-VID-2.svg)
+
 Porta de vidro temperado dupla.
 
-- Grupo: Porta de vidro · Template: Porta · 10 formas · 26 planos · 6 símbolos 2D
+- Grupo: Porta de vidro · Movimento: Giro · 2 folha(s) · Template: Porta · 10 formas · 26 planos · 6 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2200
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Ferragem_Comprimento, Ferragem_Altura, Puxador_Base, Puxador_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Ferragem_Comprimento, Ferragem_Altura, Puxador_Base, Puxador_Altura
 - Atende a: Sem caixilho (frameless), temperado, 1 ou 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Vidro com Pivô de Piso (`POR-VID-PP`)
 
+![Vetra Porta de Vidro com Pivô de Piso](miniaturas/POR-VID-PP.svg)
+
 Porta de vidro temperado com mola de piso (pivô).
 
-- Grupo: Porta de vidro · Template: Porta · 6 formas · 26 planos · 6 símbolos 2D
+- Grupo: Porta de vidro · Movimento: Pivotante · 1 folha(s) · Template: Porta · 6 formas · 26 planos · 6 símbolos 2D
 - Tipos: 0900 x 2100, 1000 x 2200
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Ferragem_Comprimento, Ferragem_Altura, Puxador_Base, Puxador_Altura, Pivo_Distancia
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Ferragem_Comprimento, Ferragem_Altura, Puxador_Base, Puxador_Altura, Pivo_Distancia
 - Atende a: Com pivô de piso
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Vidro com Caixilho 1 Folha (`POR-VID-C1`)
 
+![Vetra Porta de Vidro com Caixilho 1 Folha](miniaturas/POR-VID-C1.svg)
+
 Folha de vidro em caixilho de alumínio.
 
-- Grupo: Porta de vidro · Template: Porta · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta de vidro · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: 0800 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: Com caixilho de alumínio
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Vidro com Caixilho 2 Folhas (`POR-VID-C2`)
 
+![Vetra Porta de Vidro com Caixilho 2 Folhas](miniaturas/POR-VID-C2.svg)
+
 Duas folhas de vidro em caixilho de alumínio.
 
-- Grupo: Porta de vidro · Template: Porta · 70 formas · 118 planos · 7 símbolos 2D
+- Grupo: Porta de vidro · Movimento: Giro · 2 folha(s) · Template: Porta · 123 formas · 191 planos · 7 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Assimetrica, Folha_Ativa_Largura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura
 - Atende a: Com caixilho de alumínio
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Enrolar (`POR-GAR-ENR`)
 
+![Vetra Porta de Enrolar](miniaturas/POR-GAR-ENR.svg)
+
 Porta de enrolar com guias, caixa do rolo e cortina de lâminas.
 
-- Grupo: Porta de garagem / enrolar · Template: Porta · 44 formas · 97 planos · 0 símbolos 2D
+- Grupo: Porta de garagem / enrolar · Movimento: Enrolar · 1 folha(s) · Template: Porta · 44 formas · 97 planos · 0 símbolos 2D
 - Tipos: 3000 x 2400, 2500 x 2200, 5000 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Caixa_Altura, Caixa_Profundidade, Laminas_Cortina, Friso_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Caixa_Altura, Caixa_Profundidade, Laminas_Cortina, Friso_Altura
 - Atende a: Enrolar (lâminas de aço); 1.7 Porta de enrolar, seccional e basculante (garagem)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Seccional (`POR-GAR-SEC`)
 
+![Vetra Porta Seccional](miniaturas/POR-GAR-SEC.svg)
+
 Porta seccional de painéis articulados com trilhos de teto.
 
-- Grupo: Porta de garagem / enrolar · Template: Porta · 12 formas · 21 planos · 0 símbolos 2D
+- Grupo: Porta de garagem / enrolar · Movimento: Seccional · 1 folha(s) · Template: Porta · 12 formas · 21 planos · 0 símbolos 2D
 - Tipos: 3000 x 2400, 2500 x 2200, 5000 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Secoes, Trilhos_Teto, Sobreposicao
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Secoes, Trilhos_Teto, Sobreposicao
 - Atende a: Seccional (painéis articulados)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Basculante (`POR-GAR-BAS`)
 
+![Vetra Porta Basculante](miniaturas/POR-GAR-BAS.svg)
+
 Porta basculante de painel único com contrapesos.
 
-- Grupo: Porta de garagem / enrolar · Template: Porta · 5 formas · 18 planos · 1 símbolos 2D
+- Grupo: Porta de garagem / enrolar · Movimento: Basculante · 1 folha(s) · Template: Porta · 5 formas · 18 planos · 1 símbolos 2D
 - Tipos: 3000 x 2400, 2500 x 2200, 5000 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Sobreposicao, Contrapeso_Largura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Sobreposicao, Contrapeso_Largura
 - Atende a: Basculante (abre para cima)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Giratória 2 Alas (`POR-GRT-2`)
 
+![Vetra Porta Giratória 2 Alas](miniaturas/POR-GRT-2.svg)
+
 Porta giratória com tambor de vidro curvo e 2 alas; diâmetro = Largura.
 
-- Grupo: Porta giratória · Template: Porta · 6 formas · 20 planos · 0 símbolos 2D
+- Grupo: Porta giratória · Movimento: Giratória · 2 folha(s) · Template: Porta · 6 formas · 20 planos · 0 símbolos 2D
 - Tipos: 2000 x 2200, 2400 x 2400, 1800 x 2200
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Tambor_Espessura, Forro_Altura, Eixo_Raio, Ala_Espessura, Ala_Folga
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tambor_Espessura, Forro_Altura, Eixo_Raio, Ala_Espessura, Ala_Folga
 - Atende a: 1.8 Porta giratória; 2, 3 ou 4 alas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Giratória 3 Alas (`POR-GRT-3`)
 
+![Vetra Porta Giratória 3 Alas](miniaturas/POR-GRT-3.svg)
+
 Porta giratória com tambor de vidro curvo e 3 alas; diâmetro = Largura.
 
-- Grupo: Porta giratória · Template: Porta · 7 formas · 36 planos · 0 símbolos 2D
+- Grupo: Porta giratória · Movimento: Giratória · 3 folha(s) · Template: Porta · 7 formas · 36 planos · 0 símbolos 2D
 - Tipos: 2000 x 2200, 2400 x 2400, 1800 x 2200
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Tambor_Espessura, Forro_Altura, Eixo_Raio, Ala_Espessura, Ala_Folga
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tambor_Espessura, Forro_Altura, Eixo_Raio, Ala_Espessura, Ala_Folga
 - Atende a: 1.8 Porta giratória; 2, 3 ou 4 alas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Giratória 4 Alas (`POR-GRT-4`)
 
+![Vetra Porta Giratória 4 Alas](miniaturas/POR-GRT-4.svg)
+
 Porta giratória com tambor de vidro curvo e 4 alas; diâmetro = Largura.
 
-- Grupo: Porta giratória · Template: Porta · 8 formas · 26 planos · 0 símbolos 2D
+- Grupo: Porta giratória · Movimento: Giratória · 4 folha(s) · Template: Porta · 8 formas · 26 planos · 0 símbolos 2D
 - Tipos: 2000 x 2200, 2400 x 2400, 1800 x 2200
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Tambor_Espessura, Forro_Altura, Eixo_Raio, Ala_Espessura, Ala_Folga
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tambor_Espessura, Forro_Altura, Eixo_Raio, Ala_Espessura, Ala_Folga
 - Atende a: 1.8 Porta giratória; 2, 3 ou 4 alas
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Automática de Correr 1 Folha (`POR-AUT-C1`)
 
+![Vetra Porta Automática de Correr 1 Folha](miniaturas/POR-AUT-C1.svg)
+
 Porta automática de correr com operador e sensor.
 
-- Grupo: Porta automática · Template: Porta · 34 formas · 99 planos · 2 símbolos 2D
+- Grupo: Porta automática · Movimento: Correr · 1 folha(s) · Template: Porta · 61 formas · 149 planos · 2 símbolos 2D
 - Tipos: 0900 x 2100, 1000 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade, Sensor, Sensor_Largura, Sensor_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade, Sensor, Sensor_Largura, Sensor_Altura
 - Atende a: 1.9 Porta automática e de elevador; Automática de correr (sensor)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Automática de Correr 2 Folhas (`POR-AUT-C2`)
 
+![Vetra Porta Automática de Correr 2 Folhas](miniaturas/POR-AUT-C2.svg)
+
 Porta automática de correr, abertura central.
 
-- Grupo: Porta automática · Template: Porta · 62 formas · 116 planos · 4 símbolos 2D
+- Grupo: Porta automática · Movimento: Correr · 2 folha(s) · Template: Porta · 115 formas · 189 planos · 4 símbolos 2D
 - Tipos: 1600 x 2100, 2000 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade, Sensor, Sensor_Largura, Sensor_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade, Sensor, Sensor_Largura, Sensor_Altura
 - Atende a: Automática de correr (sensor)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Automática de Giro 1 Folha (`POR-AUT-G1`)
 
+![Vetra Porta Automática de Giro 1 Folha](miniaturas/POR-AUT-G1.svg)
+
 Porta de giro com operador automático e sensor.
 
-- Grupo: Porta automática · Template: Porta · 41 formas · 108 planos · 4 símbolos 2D
+- Grupo: Porta automática · Movimento: Giro · 1 folha(s) · Template: Porta · 68 formas · 158 planos · 4 símbolos 2D
 - Tipos: 0800 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Operador, Sensor, Operador_Altura, Operador_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Operador, Sensor, Operador_Altura, Operador_Profundidade
 - Atende a: Automática de giro (sensor)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Automática de Giro 2 Folhas (`POR-AUT-G2`)
 
+![Vetra Porta Automática de Giro 2 Folhas](miniaturas/POR-AUT-G2.svg)
+
 Porta de giro dupla com operador automático e sensor.
 
-- Grupo: Porta automática · Template: Porta · 72 formas · 124 planos · 7 símbolos 2D
+- Grupo: Porta automática · Movimento: Giro · 2 folha(s) · Template: Porta · 125 formas · 197 planos · 7 símbolos 2D
 - Tipos: 1600 x 2100, 1800 x 2100, 1600 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Assimetrica, Folha_Ativa_Largura, Operador, Sensor, Operador_Altura, Operador_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura, Operador, Sensor, Operador_Altura, Operador_Profundidade
 - Atende a: Automática de giro (sensor)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Elevador Central (`POR-ELE-C`)
 
+![Vetra Porta de Elevador Central](miniaturas/POR-ELE-C.svg)
+
 Porta de elevador de abertura central (duas folhas).
 
-- Grupo: Porta de elevador · Template: Porta · 65 formas · 116 planos · 5 símbolos 2D
+- Grupo: Porta de elevador · Movimento: Correr · 1 folha(s) · Template: Porta · 118 formas · 189 planos · 5 símbolos 2D
 - Tipos: 0900 x 2100, 2000 x 2100, 0900 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
 - Atende a: Porta de elevador de correr central
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Elevador Lateral (`POR-ELE-L`)
 
+![Vetra Porta de Elevador Lateral](miniaturas/POR-ELE-L.svg)
+
 Porta de elevador de abertura lateral (telescópica, duas folhas).
 
-- Grupo: Porta de elevador · Template: Porta · 65 formas · 125 planos · 5 símbolos 2D
+- Grupo: Porta de elevador · Movimento: Correr · 1 folha(s) · Template: Porta · 118 formas · 198 planos · 5 símbolos 2D
 - Tipos: 0900 x 2100, 2000 x 2100, 0900 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
 - Atende a: Porta de elevador de correr lateral
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Blindada (`POR-SEG-BLI`)
 
+![Vetra Porta Blindada](miniaturas/POR-SEG-BLI.svg)
+
 Porta blindada com folha e batente de aço reforçados.
 
-- Grupo: Porta de segurança · Template: Porta · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta de segurança · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: 0900 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100 (2)
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: 1.10 Porta de segurança; Porta blindada
 - Validação: ok em todos os tipos
 
 ### Vetra Porta de Cofre (`POR-SEG-COF`)
 
+![Vetra Porta de Cofre](miniaturas/POR-SEG-COF.svg)
+
 Porta de cofre com folha maciça de aço e dobradiças reforçadas.
 
-- Grupo: Porta de segurança · Template: Porta · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta de segurança · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: 1000 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: Porta de cofre
 - Validação: ok em todos os tipos
 
 ### Vetra Portão de Correr (`POR-PTA-COR`)
 
+![Vetra Portão de Correr](miniaturas/POR-PTA-COR.svg)
+
 Portão de correr com quadro e barras, trilho de piso.
 
-- Grupo: Portões · Template: Porta · 42 formas · 101 planos · 2 símbolos 2D
+- Grupo: Portões · Movimento: Correr · 1 folha(s) · Template: Porta · 42 formas · 101 planos · 2 símbolos 2D
 - Tipos: 3000 x 2100, 4000 x 2100, 3000 x 1800
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Barras, Barra_Largura, Quadro_Perfil, Quadro_Profundidade, Parede_Espessura, Sobreposicao, Trilho_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Barras, Barra_Largura, Quadro_Perfil, Quadro_Profundidade, Parede_Espessura, Sobreposicao, Trilho_Altura
 - Atende a: Portão de correr; 1.11 Portões (categoria Doors ou Generic Models, conforme o caso); Ferro (portões)
 - Validação: ok em todos os tipos
 
 ### Vetra Portão de Giro 1 Folha (`POR-PTA-G1`)
 
+![Vetra Portão de Giro 1 Folha](miniaturas/POR-PTA-G1.svg)
+
 Portão de giro de uma folha.
 
-- Grupo: Portões · Template: Porta · 48 formas · 115 planos · 3 símbolos 2D
+- Grupo: Portões · Movimento: Giro · 1 folha(s) · Template: Porta · 48 formas · 115 planos · 3 símbolos 2D
 - Tipos: 1200 x 2100, 1000 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Barras, Barra_Largura, Quadro_Perfil, Quadro_Profundidade, Parede_Espessura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Barras, Barra_Largura, Quadro_Perfil, Quadro_Profundidade, Parede_Espessura
 - Atende a: Portão de giro (1 ou 2 folhas)
 - Validação: ok em todos os tipos
 
 ### Vetra Portão de Giro 2 Folhas (`POR-PTA-G2`)
 
+![Vetra Portão de Giro 2 Folhas](miniaturas/POR-PTA-G2.svg)
+
 Portão de giro de duas folhas.
 
-- Grupo: Portões · Template: Porta · 96 formas · 205 planos · 6 símbolos 2D
+- Grupo: Portões · Movimento: Giro · 2 folha(s) · Template: Porta · 96 formas · 205 planos · 6 símbolos 2D
 - Tipos: 3000 x 2100, 4000 x 2100, 3000 x 1800
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Barras, Barra_Largura, Quadro_Perfil, Quadro_Profundidade, Parede_Espessura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Barras, Barra_Largura, Quadro_Perfil, Quadro_Profundidade, Parede_Espessura
 - Atende a: Portão de giro (1 ou 2 folhas)
 - Validação: ok em todos os tipos
 
 ### Vetra Portão Basculante (`POR-PTA-BAS`)
 
+![Vetra Portão Basculante](miniaturas/POR-PTA-BAS.svg)
+
 Portão basculante com quadro e barras.
 
-- Grupo: Portões · Template: Porta · 45 formas · 102 planos · 1 símbolos 2D
+- Grupo: Portões · Movimento: Basculante · 1 folha(s) · Template: Porta · 45 formas · 102 planos · 1 símbolos 2D
 - Tipos: 3000 x 2400, 2500 x 2200, 5000 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Sobreposicao, Contrapeso_Largura, Barras, Barra_Largura, Quadro_Perfil
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Sobreposicao, Contrapeso_Largura, Barras, Barra_Largura, Quadro_Perfil
 - Atende a: Portão basculante
 - Validação: ok em todos os tipos
 
 ### Vetra Portão de Enrolar (`POR-PTA-ENR`)
 
+![Vetra Portão de Enrolar](miniaturas/POR-PTA-ENR.svg)
+
 Portão de enrolar de lâminas de aço.
 
-- Grupo: Portões · Template: Porta · 44 formas · 97 planos · 0 símbolos 2D
+- Grupo: Portões · Movimento: Enrolar · 1 folha(s) · Template: Porta · 44 formas · 97 planos · 0 símbolos 2D
 - Tipos: 3000 x 2400, 2500 x 2200, 5000 x 2400
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Caixa_Altura, Caixa_Profundidade, Laminas_Cortina, Friso_Altura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Parede_Espessura, Guia_Largura, Guia_Profundidade, Painel_Espessura, Folga_Parede, Fechada, Caixa_Altura, Caixa_Profundidade, Laminas_Cortina, Friso_Altura
 - Atende a: Enrolar (lâminas de aço); Portão de enrolar
 - Validação: ok em todos os tipos
 
 ### Vetra Porta Técnica (`POR-TEC`)
 
+![Vetra Porta Técnica](miniaturas/POR-TEC.svg)
+
 Porta de acesso técnico (shafts, quadros), metálica e veneziada por padrão.
 
-- Grupo: Porta técnica / de serviço · Template: Porta · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta técnica / de serviço · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: 0700 x 2100, 0600 x 2100, 0700 x 2100 (2), 0900 x 2100
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: Técnica e de serviço; Veneziada; Aço; Alumínio; PVC; Vidro; Fibra de vidro; 1.13 Materiais de portas; 1.12 Funções e acessórios aplicáveis às portas
+- Validação: ok em todos os tipos
+
+### Vetra Porta Camarão 2 Folhas (`POR-CAM-2`)
+
+![Vetra Porta Camarão 2 Folhas](miniaturas/POR-CAM-2.svg)
+
+Porta camarão: duas folhas articuladas que se dobram para um lado, sem ocupar o raio de giro.
+
+- Grupo: Porta camarão · Movimento: Dobrável (camarão) · 2 folha(s) · Template: Porta · 117 formas · 176 planos · 4 símbolos 2D
+- Tipos: 0800 x 2100, 0700 x 2100, 0900 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sanfona_Profundidade
+- Atende a: 1.14 Novos modelos de portas; Porta camarão (2 folhas dobráveis para um lado); Folha palheta (semi-ventilada); Folha lambril (réguas horizontais); Folha ripada (réguas verticais); Folha meio vidro
+- Validação: ok em todos os tipos
+
+### Vetra Porta Camarão 4 Folhas (`POR-CAM-4`)
+
+![Vetra Porta Camarão 4 Folhas](miniaturas/POR-CAM-4.svg)
+
+Porta camarão de quatro folhas: dois pares articulados com abertura central.
+
+- Grupo: Porta camarão · Movimento: Dobrável (camarão) · 4 folha(s) · Template: Porta · 225 formas · 248 planos · 7 símbolos 2D
+- Tipos: 1600 x 2100, 1400 x 2100, 1800 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sanfona_Profundidade
+- Atende a: Porta camarão (4 folhas, abertura central)
+- Validação: ok em todos os tipos
+
+### Vetra Porta Holandesa (`POR-HOL`)
+
+![Vetra Porta Holandesa](miniaturas/POR-HOL.svg)
+
+Folha dividida horizontalmente em duas metades que abrem de forma independente (meia-porta).
+
+- Grupo: Porta holandesa · Movimento: Giro (holandesa) · 1 folha(s) · Template: Porta · 121 formas · 225 planos · 5 símbolos 2D
+- Tipos: 0900 x 2100, 0800 x 2100, 1000 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Divisao_Altura
+- Atende a: Porta holandesa (meia-porta)
+- Validação: ok em todos os tipos
+
+### Vetra Porta com Painel Lateral (`POR-LAT-1`)
+
+![Vetra Porta com Painel Lateral](miniaturas/POR-LAT-1.svg)
+
+Porta de giro com painel lateral fixo (vidro ou cheio) no mesmo batente; bandeira opcional sobre o conjunto.
+
+- Grupo: Porta com painel lateral · Movimento: Giro · 1 folha(s) · Template: Porta · 69 formas · 155 planos · 4 símbolos 2D
+- Tipos: 1300 x 2100, 1500 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Lateral_Largura, Lateral_Vidro
+- Atende a: Porta com painel lateral fixo (1 lado)
+- Validação: ok em todos os tipos
+
+### Vetra Porta com Dois Painéis Laterais (`POR-LAT-2`)
+
+![Vetra Porta com Dois Painéis Laterais](miniaturas/POR-LAT-2.svg)
+
+Porta de giro com painel lateral fixo (vidro ou cheio) no mesmo batente; bandeira opcional sobre o conjunto.
+
+- Grupo: Porta com painel lateral · Movimento: Giro · 1 folha(s) · Template: Porta · 72 formas · 158 planos · 4 símbolos 2D
+- Tipos: 1800 x 2100, 2200 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Lateral_Largura, Lateral_Vidro
+- Atende a: Porta com painéis laterais fixos (2 lados)
+- Validação: ok em todos os tipos
+
+### Vetra Porta Corta-Fogo 1 Folha (`POR-PCF-1`)
+
+![Vetra Porta Corta-Fogo 1 Folha](miniaturas/POR-PCF-1.svg)
+
+Porta corta-fogo (PCF) de aço com barra antipânico e mola aérea.
+
+- Grupo: Porta corta-fogo · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
+- Tipos: 0800 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: Porta corta-fogo (PCF) 1 e 2 folhas
+- Validação: ok em todos os tipos
+
+### Vetra Porta Corta-Fogo 2 Folhas (`POR-PCF-2`)
+
+![Vetra Porta Corta-Fogo 2 Folhas](miniaturas/POR-PCF-2.svg)
+
+Porta corta-fogo (PCF) dupla de aço com barras antipânico e molas aéreas.
+
+- Grupo: Porta corta-fogo · Movimento: Giro · 2 folha(s) · Template: Porta · 123 formas · 191 planos · 7 símbolos 2D
+- Tipos: 1600 x 2100, 1800 x 2100, 1600 x 2400
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura
+- Atende a: Porta corta-fogo (PCF) 1 e 2 folhas
+- Validação: ok em todos os tipos
+
+### Vetra Porta Acústica (`POR-ACU`)
+
+![Vetra Porta Acústica](miniaturas/POR-ACU.svg)
+
+Porta acústica com folha espessa, soleira e vedação; índice Rw informado.
+
+- Grupo: Porta acústica · Movimento: Giro · 1 folha(s) · Template: Porta · 66 formas · 152 planos · 4 símbolos 2D
+- Tipos: 0900 x 2100, 0600 x 2100, 0700 x 2100, 0900 x 2100 (2)
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: Porta acústica
+- Validação: ok em todos os tipos
+
+### Vetra Porta Celeiro 1 Folha (`POR-CEL-1`)
+
+![Vetra Porta Celeiro 1 Folha](miniaturas/POR-CEL-1.svg)
+
+Porta de correr aparente estilo celeiro com trilho e rodízios à vista.
+
+- Grupo: Porta celeiro · Movimento: Correr · 1 folha(s) · Template: Porta · 62 formas · 153 planos · 2 símbolos 2D
+- Tipos: 0900 x 2100, 1000 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Rodizios, Rodizio_Diametro, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade
+- Atende a: Porta celeiro (barn door) 1 e 2 folhas
+- Validação: ok em todos os tipos
+
+### Vetra Porta Celeiro 2 Folhas (`POR-CEL-2`)
+
+![Vetra Porta Celeiro 2 Folhas](miniaturas/POR-CEL-2.svg)
+
+Duas folhas de correr estilo celeiro, abertura central.
+
+- Grupo: Porta celeiro · Movimento: Correr · 2 folha(s) · Template: Porta · 118 formas · 199 planos · 4 símbolos 2D
+- Tipos: 1600 x 2100, 2000 x 2100
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Rodizios, Rodizio_Diametro, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade
+- Atende a: Porta celeiro (barn door) 1 e 2 folhas
+- Validação: ok em todos os tipos
+
+### Vetra Porta Elevar e Correr 2 Folhas (`POR-ELC-2`)
+
+![Vetra Porta Elevar e Correr 2 Folhas](miniaturas/POR-ELC-2.svg)
+
+Sistema elevar e correr (lift and slide): uma folha de correr pesada e um fixo, soleira rebaixada.
+
+- Grupo: Porta elevar e correr · Movimento: Correr · 2 folha(s) · Template: Porta · 118 formas · 195 planos · 3 símbolos 2D
+- Tipos: 3000 x 2400, 2000 x 2400, 3000 x 2400 (2)
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Atende a: Porta elevar e correr (lift and slide)
+- Validação: ok em todos os tipos
+
+### Vetra Porta Elevar e Correr 4 Folhas (`POR-ELC-4`)
+
+![Vetra Porta Elevar e Correr 4 Folhas](miniaturas/POR-ELC-4.svg)
+
+Elevar e correr com duas folhas centrais de correr e dois fixos.
+
+- Grupo: Porta elevar e correr · Movimento: Correr · 4 folha(s) · Template: Porta · 122 formas · 152 planos · 5 símbolos 2D
+- Tipos: 4800 x 2400, 3000 x 2400, 4800 x 2400 (2)
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura, Tipo_Folha
+- Atende a: Porta elevar e correr (lift and slide)
+- Validação: ok em todos os tipos
+
+### Vetra Porta de Correr Empilhável 6 Folhas (`POR-EMP-6`)
+
+![Vetra Porta de Correr Empilhável 6 Folhas](miniaturas/POR-EMP-6.svg)
+
+Seis folhas em três trilhos que se empilham nas laterais (multi-slide), abertura central.
+
+- Grupo: Porta de correr · Movimento: Correr · 6 folha(s) · Template: Porta · 178 formas · 199 planos · 13 símbolos 2D
+- Tipos: 4200 x 2100, 3000 x 2100, 4200 x 2400
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura, Tipo_Folha
+- Atende a: Porta de correr empilhável (multi-slide)
+- Validação: ok em todos os tipos
+
+### Vetra Alçapão de Inspeção (`POR-ALC`)
+
+![Vetra Alçapão de Inspeção](miniaturas/POR-ALC.svg)
+
+Alçapão embutido para piso, forro ou parede (baseado em face): moldura, tampa nivelada e recorte do hospedeiro.
+
+- Grupo: Alçapão / acesso técnico · Movimento: Alçapão · 1 folha(s) · Template: BaseadaEmFace · 4 formas · 20 planos · 2 símbolos 2D
+- Tipos: 0600 x 0600, 0400 x 0400, 0800 x 0800
+- Parâmetros principais: Largura, Comprimento, Moldura_Face, Moldura_Prof, Tampa_Espessura, Folga, Corte_Prof, Puxador, Puxador_Tamanho
+- Atende a: Alçapão de piso e de forro (acesso técnico)
 - Validação: ok em todos os tipos
 
 ## Janelas
 
 ### Vetra Janela Fixa (`JAN-FIX`)
 
+![Vetra Janela Fixa](miniaturas/JAN-FIX.svg)
+
 Janela fixa com divisões de vidro paramétricas.
 
-- Grupo: Janela fixa · Template: Janela · 44 formas · 112 planos · 2 símbolos 2D
+- Grupo: Janela fixa · Movimento: Fixa · Template: Janela · 48 formas · 122 planos · 2 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.1 Janela fixa; Simples; Com divisões (grade horizontal, vertical ou quadriculada); Divisões de vidro; Alumínio (natural, anodizado, pintado); PVC; Madeira; Aço; Ferro; Fibra de vidro; 2.16 Materiais de janelas; 2.15 Funções e acessórios aplicáveis às janelas; Peitoril e soleira; Batente e guarnição; Tela mosquiteira; Grade de proteção
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Panorâmica (`JAN-PAN`)
 
+![Vetra Janela Panorâmica](miniaturas/JAN-PAN.svg)
+
 Janela fixa de grande vão.
 
-- Grupo: Janela fixa · Template: Janela · 44 formas · 112 planos · 2 símbolos 2D
+- Grupo: Janela fixa · Movimento: Fixa · Template: Janela · 48 formas · 122 planos · 2 símbolos 2D
 - Tipos: 3000 x 2000, 1300 x 2000, 3000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Panorâmica (vão grande)
 - Validação: ok em todos os tipos
 
 ### Vetra Vitrine Comercial (`JAN-VIT`)
 
+![Vetra Vitrine Comercial](miniaturas/JAN-VIT.svg)
+
 Vitrine comercial com três painéis fixos e montantes.
 
-- Grupo: Janela fixa · Template: Janela · 68 formas · 138 planos · 2 símbolos 2D
+- Grupo: Janela fixa · Movimento: Fixa · Template: Janela · 72 formas · 148 planos · 2 símbolos 2D
 - Tipos: 4000 x 2500, 2100 x 2500, 4000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Vitrine comercial
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Corta-Fogo (`JAN-CF`)
 
+![Vetra Janela Corta-Fogo](miniaturas/JAN-CF.svg)
+
 Janela fixa resistente ao fogo (vidro aramado/corta-fogo, marco de aço).
 
-- Grupo: Janela fixa · Template: Janela · 44 formas · 112 planos · 2 símbolos 2D
+- Grupo: Janela fixa · Movimento: Fixa · Template: Janela · 48 formas · 122 planos · 2 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Corta-fogo: 30, 60 e 90 minutos (vidro aramado ou resistente ao fogo); Aramado e resistente ao fogo
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Correr 2 Folhas (`JAN-COR-2`)
 
+![Vetra Janela de Correr 2 Folhas](miniaturas/JAN-COR-2.svg)
+
 Duas folhas de correr.
 
-- Grupo: Janela de correr horizontal · Template: Janela · 59 formas · 156 planos · 6 símbolos 2D
+- Grupo: Janela de correr horizontal · Movimento: Correr · 2 folha(s) · Template: Janela · 63 formas · 166 planos · 6 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.2 Janela de correr horizontal; 2, 3 e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Correr 3 Folhas (`JAN-COR-3`)
 
+![Vetra Janela de Correr 3 Folhas](miniaturas/JAN-COR-3.svg)
+
 Três folhas de correr em três trilhos.
 
-- Grupo: Janela de correr horizontal · Template: Janela · 72 formas · 181 planos · 8 símbolos 2D
+- Grupo: Janela de correr horizontal · Movimento: Correr · 3 folha(s) · Template: Janela · 76 formas · 191 planos · 8 símbolos 2D
 - Tipos: 1800 x 1200, 2100 x 1200, 1800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2, 3 e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Correr 4 Folhas (`JAN-COR-4`)
 
+![Vetra Janela de Correr 4 Folhas](miniaturas/JAN-COR-4.svg)
+
 Quatro folhas (duas centrais de correr).
 
-- Grupo: Janela de correr horizontal · Template: Janela · 85 formas · 195 planos · 10 símbolos 2D
+- Grupo: Janela de correr horizontal · Movimento: Correr · 4 folha(s) · Template: Janela · 89 formas · 205 planos · 10 símbolos 2D
 - Tipos: 2400 x 1200, 2700 x 1200, 2400 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2, 3 e 4 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Correr 2 Folhas com Fixo (`JAN-COR-2F`)
 
+![Vetra Janela de Correr 2 Folhas com Fixo](miniaturas/JAN-COR-2F.svg)
+
 Duas folhas de correr e um painel fixo.
 
-- Grupo: Janela de correr horizontal · Template: Janela · 72 formas · 178 planos · 6 símbolos 2D
+- Grupo: Janela de correr horizontal · Movimento: Correr · 2 folha(s) · Template: Janela · 76 formas · 188 planos · 6 símbolos 2D
 - Tipos: 1800 x 1200, 2100 x 1200, 1800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2 folhas com parte fixa
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Correr com Persiana (`JAN-COR-PER`)
 
+![Vetra Janela de Correr com Persiana](miniaturas/JAN-COR-PER.svg)
+
 Janela de correr com caixa de persiana de enrolar integrada.
 
-- Grupo: Janela de correr horizontal · Template: Janela · 61 formas · 159 planos · 6 símbolos 2D
+- Grupo: Janela de correr horizontal · Movimento: Correr · 1 folha(s) · Template: Janela · 65 formas · 169 planos · 6 símbolos 2D
 - Tipos: 1200 x 1400, 1500 x 1400, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Caixa_Persiana_Altura, Persiana_Fechada, Persiana_Espessura
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Caixa_Persiana_Altura, Persiana_Fechada, Persiana_Espessura
 - Atende a: Com caixa de persiana integrada; Persiana e brise
 - Validação: ok em todos os tipos
 
 ### Vetra Vitrô de Correr (`JAN-VTR-COR`)
 
+![Vetra Vitrô de Correr](miniaturas/JAN-VTR-COR.svg)
+
 Vitrô de correr com duas folhas pequenas.
 
-- Grupo: Janela basculante horizontal e vitrô · Template: Janela · 59 formas · 156 planos · 6 símbolos 2D
+- Grupo: Janela basculante horizontal e vitrô · Movimento: Correr · 1 folha(s) · Template: Janela · 63 formas · 166 planos · 6 símbolos 2D
 - Tipos: 0800 x 0500, 1500 x 0500, 0800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Vitrô de correr
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Guilhotina Simples (`JAN-GUI-1`)
 
+![Vetra Janela Guilhotina Simples](miniaturas/JAN-GUI-1.svg)
+
 Guilhotina com folha inferior móvel e superior fixa.
 
-- Grupo: Janela de correr vertical (guilhotina) · Template: Janela · 59 formas · 153 planos · 4 símbolos 2D
+- Grupo: Janela de correr vertical (guilhotina) · Movimento: Guilhotina · 1 folha(s) · Template: Janela · 62 formas · 160 planos · 4 símbolos 2D
 - Tipos: 0900 x 1500, 1200 x 1500, 0900 x 1800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.3 Janela de correr vertical (guilhotina); Simples
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Guilhotina Dupla (`JAN-GUI-2`)
 
+![Vetra Janela Guilhotina Dupla](miniaturas/JAN-GUI-2.svg)
+
 Guilhotina com as duas folhas móveis (double-hung).
 
-- Grupo: Janela de correr vertical (guilhotina) · Template: Janela · 59 formas · 156 planos · 6 símbolos 2D
+- Grupo: Janela de correr vertical (guilhotina) · Movimento: Guilhotina · 1 folha(s) · Template: Janela · 62 formas · 163 planos · 6 símbolos 2D
 - Tipos: 0900 x 1500, 1200 x 1500, 0900 x 1800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Dupla (double-hung)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Guilhotina com Contrapeso (`JAN-GUI-CP`)
 
+![Vetra Janela Guilhotina com Contrapeso](miniaturas/JAN-GUI-CP.svg)
+
 Guilhotina dupla com caixas de contrapeso nas laterais do marco.
 
-- Grupo: Janela de correr vertical (guilhotina) · Template: Janela · 59 formas · 156 planos · 6 símbolos 2D
+- Grupo: Janela de correr vertical (guilhotina) · Movimento: Guilhotina · 1 folha(s) · Template: Janela · 62 formas · 163 planos · 6 símbolos 2D
 - Tipos: 0900 x 1500, 1200 x 1500, 0900 x 1800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Com contrapeso
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Giro 1 Folha (`JAN-GIR-1`)
 
+![Vetra Janela de Giro 1 Folha](miniaturas/JAN-GIR-1.svg)
+
 Janela de abrir de uma folha.
 
-- Grupo: Janela de giro (casement) · Template: Janela · 46 formas · 111 planos · 3 símbolos 2D
+- Grupo: Janela de giro (casement) · Movimento: Giro · 1 folha(s) · Template: Janela · 50 formas · 121 planos · 3 símbolos 2D
 - Tipos: 0700 x 1200, 1300 x 1200, 0700 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.4 Janela de giro (casement); 1 folha, abre para dentro ou para fora, direita ou esquerda; Com bandeira; Bandeira fixa e basculante
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Giro 2 Folhas (`JAN-GIR-2`)
 
+![Vetra Janela de Giro 2 Folhas](miniaturas/JAN-GIR-2.svg)
+
 Janela de abrir de duas folhas.
 
-- Grupo: Janela de giro (casement) · Template: Janela · 60 formas · 140 planos · 4 símbolos 2D
+- Grupo: Janela de giro (casement) · Movimento: Giro · 2 folha(s) · Template: Janela · 64 formas · 150 planos · 4 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Maxim-Ar (`JAN-MAX-1`)
 
+![Vetra Janela Maxim-Ar](miniaturas/JAN-MAX-1.svg)
+
 Maxim-ar de uma folha.
 
-- Grupo: Janela maxim-ar (projetante superior) · Template: Janela · 46 formas · 108 planos · 3 símbolos 2D
+- Grupo: Janela maxim-ar (projetante superior) · Movimento: Maxim-ar · 1 folha(s) · Template: Janela · 50 formas · 118 planos · 3 símbolos 2D
 - Tipos: 0800 x 0600, 1300 x 0600, 0800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.5 Janela maxim-ar (projetante superior); Simples; Com bandeira
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Maxim-Ar 2 Folhas (`JAN-MAX-2`)
 
+![Vetra Janela Maxim-Ar 2 Folhas](miniaturas/JAN-MAX-2.svg)
+
 Maxim-ar de duas folhas lado a lado.
 
-- Grupo: Janela maxim-ar (projetante superior) · Template: Janela · 60 formas · 141 planos · 4 símbolos 2D
+- Grupo: Janela maxim-ar (projetante superior) · Movimento: Maxim-ar · 2 folha(s) · Template: Janela · 64 formas · 151 planos · 4 símbolos 2D
 - Tipos: 1200 x 0800, 1500 x 0800, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Basculante (`JAN-BAS`)
 
+![Vetra Janela Basculante](miniaturas/JAN-BAS.svg)
+
 Basculante com abertura pela base.
 
-- Grupo: Janela basculante inferior (hopper) · Template: Janela · 46 formas · 108 planos · 3 símbolos 2D
+- Grupo: Janela basculante inferior (hopper) · Movimento: Basculante · 1 folha(s) · Template: Janela · 50 formas · 118 planos · 3 símbolos 2D
 - Tipos: 0800 x 0600, 1300 x 0600, 0800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.6 Janela basculante inferior (hopper); Simples; Com divisões
 - Validação: ok em todos os tipos
 
 ### Vetra Vitrô Basculante (`JAN-VTR`)
 
+![Vetra Vitrô Basculante](miniaturas/JAN-VTR.svg)
+
 Vitrô de lâminas de vidro basculantes (ventilação alta).
 
-- Grupo: Janela basculante horizontal e vitrô · Template: Janela · 32 formas · 84 planos · 1 símbolos 2D
+- Grupo: Janela basculante horizontal e vitrô · Movimento: Basculante · 1 folha(s) · Template: Janela · 36 formas · 94 planos · 1 símbolos 2D
 - Tipos: 0800 x 0600, 0600 x 0400, 1000 x 0600 - Laminas Vidro 6
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Laminas_Vidro, Carregador_Largura, Lamina_Sobreposicao
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Laminas_Vidro, Carregador_Largura, Lamina_Sobreposicao
 - Atende a: Vitrô (basculante horizontal estreito, ventilação alta); 2.7 Janela basculante horizontal e vitrô
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Pivotante Horizontal (`JAN-PIV-H`)
 
+![Vetra Janela Pivotante Horizontal](miniaturas/JAN-PIV-H.svg)
+
 Folha com pivô horizontal (central ou excêntrico).
 
-- Grupo: Janela pivotante · Template: Janela · 46 formas · 109 planos · 4 símbolos 2D
+- Grupo: Janela pivotante · Movimento: Pivotante · 1 folha(s) · Template: Janela · 50 formas · 119 planos · 4 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.8 Janela pivotante; Pivô horizontal; Pivô central; Pivô excêntrico
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Pivotante Vertical (`JAN-PIV-V`)
 
+![Vetra Janela Pivotante Vertical](miniaturas/JAN-PIV-V.svg)
+
 Folha com pivô vertical (central ou excêntrico).
 
-- Grupo: Janela pivotante · Template: Janela · 46 formas · 111 planos · 4 símbolos 2D
+- Grupo: Janela pivotante · Movimento: Pivotante · 1 folha(s) · Template: Janela · 50 formas · 121 planos · 4 símbolos 2D
 - Tipos: 1000 x 1500, 1300 x 1500, 1000 x 1500 (2)
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Pivô vertical
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Oscilo-Batente 1 Folha (`JAN-OSC-1`)
 
+![Vetra Janela Oscilo-Batente 1 Folha](miniaturas/JAN-OSC-1.svg)
+
 Folha com abertura de giro e basculante.
 
-- Grupo: Janela oscilo-batente (tilt-and-turn) · Template: Janela · 46 formas · 111 planos · 4 símbolos 2D
+- Grupo: Janela oscilo-batente (tilt-and-turn) · Movimento: Oscilo-batente · 1 folha(s) · Template: Janela · 50 formas · 121 planos · 4 símbolos 2D
 - Tipos: 0800 x 1200, 1300 x 1200, 0800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.9 Janela oscilo-batente (tilt-and-turn); 1 folha; Reversível (tilt-and-turn, ver 2.9)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Oscilo-Batente 2 Folhas (`JAN-OSC-2`)
 
+![Vetra Janela Oscilo-Batente 2 Folhas](miniaturas/JAN-OSC-2.svg)
+
 Duas folhas oscilo-batentes.
 
-- Grupo: Janela oscilo-batente (tilt-and-turn) · Template: Janela · 60 formas · 141 planos · 5 símbolos 2D
+- Grupo: Janela oscilo-batente (tilt-and-turn) · Movimento: Oscilo-batente · 2 folha(s) · Template: Janela · 64 formas · 151 planos · 5 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2 folhas
 - Validação: ok em todos os tipos
 
 ### Vetra Veneziana de Lâminas Fixas (`JAN-VEN-FIX`)
 
+![Vetra Veneziana de Lâminas Fixas](miniaturas/JAN-VEN-FIX.svg)
+
 Painel de lâminas fixas (ventilação permanente).
 
-- Grupo: Veneziana e brise · Template: Janela · 64 formas · 156 planos · 2 símbolos 2D
+- Grupo: Veneziana e brise · Movimento: Veneziana (lâminas) · 1 folha(s) · Template: Janela · 68 formas · 166 planos · 2 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.10 Veneziana e brise; Lâminas fixas
 - Validação: ok em todos os tipos
 
 ### Vetra Veneziana de Lâminas Móveis (`JAN-VEN-MOV`)
 
+![Vetra Veneziana de Lâminas Móveis](miniaturas/JAN-VEN-MOV.svg)
+
 Lâminas orientáveis (brise); ângulo informado em parâmetro.
 
-- Grupo: Veneziana e brise · Template: Janela · 64 formas · 156 planos · 2 símbolos 2D
+- Grupo: Veneziana e brise · Movimento: Veneziana (lâminas) · 1 folha(s) · Template: Janela · 68 formas · 166 planos · 2 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Angulo_Laminas
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Angulo_Laminas
 - Atende a: Lâminas móveis (orientáveis)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Veneziana de Correr (`JAN-VEN-COR`)
 
+![Vetra Janela Veneziana de Correr](miniaturas/JAN-VEN-COR.svg)
+
 Duas folhas de vidro e duas folhas venezianas, todas de correr.
 
-- Grupo: Veneziana e brise · Template: Janela · 121 formas · 220 planos · 6 símbolos 2D
+- Grupo: Veneziana e brise · Movimento: Correr · 1 folha(s) · Template: Janela · 125 formas · 230 planos · 6 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Veneziana de correr
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Canto em L (`JAN-CAN-L2`)
 
+![Vetra Janela de Canto em L](miniaturas/JAN-CAN-L2.svg)
+
 Janela de canto com duas alas fixas em L.
 
-- Grupo: Janela de canto · Template: Janela · 14 formas · 42 planos · 0 símbolos 2D
+- Grupo: Janela de canto · Movimento: Fixa · Template: Janela · 14 formas · 42 planos · 0 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200 - Largura 2 1200
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_2
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_2
 - Atende a: 2.11 Janela de canto; 2 painéis em L
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Canto 3 Painéis (`JAN-CAN-3`)
 
+![Vetra Janela de Canto 3 Painéis](miniaturas/JAN-CAN-3.svg)
+
 Janela de canto com dois painéis na ala principal e um na ala perpendicular.
 
-- Grupo: Janela de canto · Template: Janela · 26 formas · 55 planos · 0 símbolos 2D
+- Grupo: Janela de canto · Movimento: Fixa · Template: Janela · 26 formas · 55 planos · 0 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200 - Largura 2 1200
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_2
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_2
 - Atende a: 3 painéis
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Canto com Coluna (`JAN-CAN-COL`)
 
+![Vetra Janela de Canto com Coluna](miniaturas/JAN-CAN-COL.svg)
+
 Janela de canto com pilar de canto.
 
-- Grupo: Janela de canto · Template: Janela · 15 formas · 44 planos · 0 símbolos 2D
+- Grupo: Janela de canto · Movimento: Fixa · Template: Janela · 15 formas · 44 planos · 0 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200 - Largura 2 1200
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_2, Coluna_Largura
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_2, Coluna_Largura
 - Atende a: Com coluna de canto
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Piso a Teto Fixa (`JAN-PT-FIX`)
 
+![Vetra Janela Piso a Teto Fixa](miniaturas/JAN-PT-FIX.svg)
+
 Pano de vidro fixo de piso a teto.
 
-- Grupo: Janela de piso a teto · Template: Janela · 44 formas · 112 planos · 2 símbolos 2D
+- Grupo: Janela de piso a teto · Movimento: Fixa · Template: Janela · 48 formas · 122 planos · 2 símbolos 2D
 - Tipos: 1800 x 2600, 1300 x 2600, 1800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.12 Janela de piso a teto; Fixa
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Piso a Teto de Giro (`JAN-PT-GIR`)
 
+![Vetra Janela Piso a Teto de Giro](miniaturas/JAN-PT-GIR.svg)
+
 Piso a teto com duas folhas de giro.
 
-- Grupo: Janela de piso a teto · Template: Janela · 60 formas · 140 planos · 4 símbolos 2D
+- Grupo: Janela de piso a teto · Movimento: Giro · 1 folha(s) · Template: Janela · 64 formas · 150 planos · 4 símbolos 2D
 - Tipos: 1800 x 2600, 1500 x 2600, 1800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
-- Atende a: De giro
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: De giro; Guarda-corpo de vidro (balcão francês)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Piso a Teto de Correr (`JAN-PT-COR`)
 
+![Vetra Janela Piso a Teto de Correr](miniaturas/JAN-PT-COR.svg)
+
 Piso a teto com duas folhas de correr.
 
-- Grupo: Janela de piso a teto · Template: Janela · 59 formas · 156 planos · 6 símbolos 2D
+- Grupo: Janela de piso a teto · Movimento: Correr · 1 folha(s) · Template: Janela · 63 formas · 166 planos · 6 símbolos 2D
 - Tipos: 1800 x 2600, 1500 x 2600, 1800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: De correr
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Arco Pleno (`JAN-ARC`)
 
+![Vetra Janela Arco Pleno](miniaturas/JAN-ARC.svg)
+
 Janela fixa com arco semicircular.
 
-- Grupo: Formas especiais · Template: Janela · 5 formas · 21 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 7 formas · 25 planos · 0 símbolos 2D
 - Tipos: 1000 x 1500, 1200 x 1800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
 - Atende a: 2.13 Formas especiais; Arco (semicircular)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Arco Pleno com Folhas (`JAN-ARC-G`)
 
+![Vetra Janela Arco Pleno com Folhas](miniaturas/JAN-ARC-G.svg)
+
 Arco semicircular fixo com duas folhas de giro abaixo.
 
-- Grupo: Formas especiais · Template: Janela · 32 formas · 76 planos · 2 símbolos 2D
+- Grupo: Formas especiais · Movimento: Giro · 1 folha(s) · Template: Janela · 34 formas · 80 planos · 2 símbolos 2D
 - Tipos: 1000 x 1500, 1200 x 1800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
 - Atende a: Arco (semicircular)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Arco Abatido (`JAN-ARA`)
 
+![Vetra Janela Arco Abatido](miniaturas/JAN-ARA.svg)
+
 Janela com arco abatido (segmento de círculo).
 
-- Grupo: Formas especiais · Template: Janela · 5 formas · 22 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 7 formas · 26 planos · 0 símbolos 2D
 - Tipos: 1200 x 1400, 1500 x 1400 - Flecha 350
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Flecha, Travessa_Arco
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Flecha, Travessa_Arco
 - Atende a: Arco abatido
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Redonda (`JAN-RED`)
 
+![Vetra Janela Redonda](miniaturas/JAN-RED.svg)
+
 Janela circular (óculo).
 
-- Grupo: Formas especiais · Template: Janela · 6 formas · 24 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 8 formas · 28 planos · 0 símbolos 2D
 - Tipos: 0800 x 0800, 0600 x 0600, 1000 x 1000
-- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Cruz
+- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Cruz
 - Atende a: Redonda (circular)
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Oval Horizontal (`JAN-OVA-H`)
 
+![Vetra Janela Oval Horizontal](miniaturas/JAN-OVA-H.svg)
+
 Janela oval (oblonga) horizontal.
 
-- Grupo: Formas especiais · Template: Janela · 4 formas · 22 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 6 formas · 26 planos · 0 símbolos 2D
 - Tipos: 1200 x 0700, 1500 x 0800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
 - Atende a: Oval
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Oval Vertical (`JAN-OVA-V`)
 
+![Vetra Janela Oval Vertical](miniaturas/JAN-OVA-V.svg)
+
 Janela oval (oblonga) vertical.
 
-- Grupo: Formas especiais · Template: Janela · 4 formas · 21 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 6 formas · 25 planos · 0 símbolos 2D
 - Tipos: 0700 x 1200, 0800 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
 - Atende a: Oval
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Trapezoidal (`JAN-TRP`)
 
+![Vetra Janela Trapezoidal](miniaturas/JAN-TRP.svg)
+
 Janela trapezoidal (topo inclinado).
 
-- Grupo: Formas especiais · Template: Janela · 4 formas · 22 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 6 formas · 26 planos · 0 símbolos 2D
 - Tipos: 1000 x 1500, 1500 x 1500 - Desnivel 600
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Desnivel
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Desnivel
 - Atende a: Trapezoidal
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Triangular (`JAN-TRI`)
 
+![Vetra Janela Triangular](miniaturas/JAN-TRI.svg)
+
 Janela triangular isósceles.
 
-- Grupo: Formas especiais · Template: Janela · 4 formas · 22 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 6 formas · 26 planos · 0 símbolos 2D
 - Tipos: 1200 x 0800, 1500 x 1000
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
 - Atende a: Triangular
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Ogiva (`JAN-OGI`)
 
+![Vetra Janela Ogiva](miniaturas/JAN-OGI.svg)
+
 Janela em arco ogival (gótico).
 
-- Grupo: Formas especiais · Template: Janela · 5 formas · 22 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 7 formas · 26 planos · 0 símbolos 2D
 - Tipos: 0900 x 1600, 1000 x 1800
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
 - Atende a: Ogiva
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Meia-Lua (`JAN-MLU`)
 
+![Vetra Janela Meia-Lua](miniaturas/JAN-MLU.svg)
+
 Janela semicircular (meia-lua).
 
-- Grupo: Formas especiais · Template: Janela · 4 formas · 21 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 6 formas · 25 planos · 0 símbolos 2D
 - Tipos: 1200 x 0600, 1600 x 0800
-- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
+- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
 - Atende a: Meia-lua
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Sextavada (`JAN-SEX`)
 
+![Vetra Janela Sextavada](miniaturas/JAN-SEX.svg)
+
 Janela hexagonal regular.
 
-- Grupo: Formas especiais · Template: Janela · 4 formas · 26 planos · 0 símbolos 2D
+- Grupo: Formas especiais · Movimento: Fixa · Template: Janela · 6 formas · 30 planos · 0 símbolos 2D
 - Tipos: 0900 x 0779, 0600 x 0520
-- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
+- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof
 - Atende a: Sextavada
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Antivandalismo (`JAN-SEG-AV`)
 
+![Vetra Janela Antivandalismo](miniaturas/JAN-SEG-AV.svg)
+
 Vidro laminado espesso e grade de proteção.
 
-- Grupo: Janelas de segurança · Template: Janela · 44 formas · 112 planos · 2 símbolos 2D
+- Grupo: Janelas de segurança · Movimento: Fixa · Template: Janela · 48 formas · 122 planos · 2 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: 2.14 Janelas de segurança; Antivandalismo
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Blindada (`JAN-SEG-BLI`)
 
+![Vetra Janela Blindada](miniaturas/JAN-SEG-BLI.svg)
+
 Marco e folha reforçados com vidro blindado.
 
-- Grupo: Janelas de segurança · Template: Janela · 46 formas · 111 planos · 3 símbolos 2D
+- Grupo: Janelas de segurança · Movimento: Giro · 1 folha(s) · Template: Janela · 50 formas · 121 planos · 3 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Blindada
 - Validação: ok em todos os tipos
 
 ### Vetra Janela com Grade (`JAN-SEG-GRA`)
 
+![Vetra Janela com Grade](miniaturas/JAN-SEG-GRA.svg)
+
 Janela de giro com grade de proteção externa.
 
-- Grupo: Janelas de segurança · Template: Janela · 60 formas · 140 planos · 4 símbolos 2D
+- Grupo: Janelas de segurança · Movimento: Giro · 1 folha(s) · Template: Janela · 64 formas · 150 planos · 4 símbolos 2D
 - Tipos: 1200 x 1200, 1500 x 1200, 1200 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Com grade de proteção
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Antiefração (`JAN-SEG-AE`)
 
+![Vetra Janela Antiefração](miniaturas/JAN-SEG-AE.svg)
+
 Janela com vidro laminado e sensor de quebra/abertura.
 
-- Grupo: Janelas de segurança · Template: Janela · 47 formas · 115 planos · 3 símbolos 2D
+- Grupo: Janelas de segurança · Movimento: Giro · 1 folha(s) · Template: Janela · 51 formas · 125 planos · 3 símbolos 2D
 - Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
-- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Sensor, Sensor_Largura
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Sensor, Sensor_Largura
 - Atende a: Antiefração (sensor de quebra)
+- Validação: ok em todos os tipos
+
+### Vetra Bay Window 30° (`JAN-BAY-30`)
+
+![Vetra Bay Window 30°](miniaturas/JAN-BAY-30.svg)
+
+Bay window: painel central e duas laterais a 30° projetadas para fora da parede.
+
+- Grupo: Bay window / bow window · Movimento: Fixa · 3 folha(s) · Template: Janela · 16 formas · 55 planos · 0 símbolos 2D
+- Tipos: 2400 x 1500, 3000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Parede_Espessura, Base_Espessura, Cobertura_Espessura, Projecao
+- Atende a: 2.17 Novos modelos de janelas; Bay window 30°
+- Validação: ok em todos os tipos
+
+### Vetra Bay Window 45° (`JAN-BAY-45`)
+
+![Vetra Bay Window 45°](miniaturas/JAN-BAY-45.svg)
+
+Bay window: painel central e duas laterais a 45° projetadas para fora da parede.
+
+- Grupo: Bay window / bow window · Movimento: Fixa · 3 folha(s) · Template: Janela · 16 formas · 55 planos · 0 símbolos 2D
+- Tipos: 2400 x 1500, 3000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Parede_Espessura, Base_Espessura, Cobertura_Espessura, Projecao
+- Atende a: Bay window 45°
+- Validação: ok em todos os tipos
+
+### Vetra Janela Box Bay 90° (`JAN-BAY-90`)
+
+![Vetra Janela Box Bay 90°](miniaturas/JAN-BAY-90.svg)
+
+Janela saliente em caixa (box bay / janela de jardim): laterais a 90° da parede.
+
+- Grupo: Bay window / bow window · Movimento: Fixa · 3 folha(s) · Template: Janela · 16 formas · 33 planos · 0 símbolos 2D
+- Tipos: 2400 x 1500, 3000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Parede_Espessura, Base_Espessura, Cobertura_Espessura, Projecao
+- Atende a: Box bay 90° (janela de jardim)
+- Validação: ok em todos os tipos
+
+### Vetra Bow Window 5 Painéis (`JAN-BOW`)
+
+![Vetra Bow Window 5 Painéis](miniaturas/JAN-BOW.svg)
+
+Bow window: cinco painéis em curva suave (15° entre painéis), projetada para fora.
+
+- Grupo: Bay window / bow window · Movimento: Fixa · 5 folha(s) · Template: Janela · 24 formas · 99 planos · 0 símbolos 2D
+- Tipos: 2400 x 1500, 3000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Parede_Espessura, Base_Espessura, Cobertura_Espessura
+- Atende a: Bow window (painéis em curva)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Palladiana (`JAN-PAL`)
+
+![Vetra Janela Palladiana](miniaturas/JAN-PAL.svg)
+
+Conjunto palladiano: janela central alta em arco pleno ladeada por duas janelas retangulares.
+
+- Grupo: Formas especiais · Movimento: Fixa · 3 folha(s) · Template: Janela · 8 formas · 30 planos · 0 símbolos 2D
+- Tipos: 2400 x 2000, 3000 x 2400 - Largura Central 1200
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Largura_Central, Altura_Lateral, Corte_Prof
+- Atende a: Palladiana (central em arco + laterais)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Rosácea (`JAN-ROS`)
+
+![Vetra Janela Rosácea](miniaturas/JAN-ROS.svg)
+
+Janela circular com raios (rosácea) e anel central.
+
+- Grupo: Formas especiais · Movimento: Fixa · 1 folha(s) · Template: Janela · 13 formas · 52 planos · 0 símbolos 2D
+- Tipos: 1200 x 1200, 0600 x 0600, 1000 x 1000
+- Parâmetros principais: Largura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Cruz, Anel_Raio
+- Atende a: Rosácea (circular com raios)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Lanceta (`JAN-LAN`)
+
+![Vetra Janela Lanceta](miniaturas/JAN-LAN.svg)
+
+Janela alta e estreita com arco ogival (lanceta).
+
+- Grupo: Formas especiais · Movimento: Fixa · 1 folha(s) · Template: Janela · 7 formas · 26 planos · 0 símbolos 2D
+- Tipos: 0500 x 2000, 1000 x 1800
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Travessa_Arco
+- Atende a: Lanceta (alta e estreita, ogival)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Sobrancelha (`JAN-SOB`)
+
+![Vetra Janela Sobrancelha](miniaturas/JAN-SOB.svg)
+
+Janela larga e baixa com topo em arco abatido (eyebrow).
+
+- Grupo: Formas especiais · Movimento: Fixa · 1 folha(s) · Template: Janela · 7 formas · 26 planos · 0 símbolos 2D
+- Tipos: 1500 x 0500, 1500 x 0500 - Flecha 350
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Corte_Prof, Flecha, Travessa_Arco
+- Atende a: Sobrancelha (eyebrow)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Clerestório (`JAN-CLE`)
+
+![Vetra Janela Clerestório](miniaturas/JAN-CLE.svg)
+
+Faixa alta de janelas maxim-ar para iluminação e ventilação (clerestório).
+
+- Grupo: Janela alta (clerestório) · Movimento: Maxim-ar · 4 folha(s) · Template: Janela · 92 formas · 191 planos · 6 símbolos 2D
+- Tipos: 3600 x 0500, 2700 x 0500, 3600 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Clerestório (faixa alta)
+- Validação: ok em todos os tipos
+
+### Vetra Janela de Saída de Emergência (`JAN-EGR`)
+
+![Vetra Janela de Saída de Emergência](miniaturas/JAN-EGR.svg)
+
+Janela de giro com vão livre para saída de emergência (egress).
+
+- Grupo: Janela de emergência · Movimento: Giro · 1 folha(s) · Template: Janela · 50 formas · 121 planos · 3 símbolos 2D
+- Tipos: 0900 x 1200, 1300 x 1200, 0900 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Janela de saída de emergência (egress)
+- Validação: ok em todos os tipos
+
+### Vetra Janela de Correr 6 Folhas (`JAN-COR-6`)
+
+![Vetra Janela de Correr 6 Folhas](miniaturas/JAN-COR-6.svg)
+
+Quatro folhas de correr centrais e duas fixas nas extremidades.
+
+- Grupo: Janela de correr horizontal · Movimento: Correr · 6 folha(s) · Template: Janela · 115 formas · 242 planos · 10 símbolos 2D
+- Tipos: 3000 x 1200, 2700 x 1200, 3000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: 6 folhas (2 fixas + 4 de correr)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Integrada de Giro com Persiana (`JAN-GIR-PER`)
+
+![Vetra Janela Integrada de Giro com Persiana](miniaturas/JAN-GIR-PER.svg)
+
+Duas folhas de giro com persiana de enrolar integrada.
+
+- Grupo: Janela integrada · Movimento: Giro · 2 folha(s) · Template: Janela · 66 formas · 153 planos · 4 símbolos 2D
+- Tipos: 1200 x 1400, 1500 x 1400, 1200 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Caixa_Persiana_Altura, Persiana_Fechada, Persiana_Espessura
+- Atende a: Janela integrada (giro + persiana)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Maxim-Ar 3 Folhas (`JAN-MAX-3`)
+
+![Vetra Janela Maxim-Ar 3 Folhas](miniaturas/JAN-MAX-3.svg)
+
+Três folhas maxim-ar lado a lado (múltipla).
+
+- Grupo: Janela maxim-ar (projetante superior) · Movimento: Maxim-ar · 3 folha(s) · Template: Janela · 78 formas · 171 planos · 5 símbolos 2D
+- Tipos: 1800 x 0800, 2100 x 0800, 1800 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Maxim-ar múltipla (3 folhas)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Maxim-Ar Dupla Vertical (`JAN-MAX-V`)
+
+![Vetra Janela Maxim-Ar Dupla Vertical](miniaturas/JAN-MAX-V.svg)
+
+Duas folhas maxim-ar sobrepostas (folha principal + bandeira maxim-ar).
+
+- Grupo: Janela maxim-ar (projetante superior) · Movimento: Maxim-ar · 2 folha(s) · Template: Janela · 50 formas · 118 planos · 3 símbolos 2D
+- Tipos: 0800 x 1200, 1300 x 1200, 0800 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Maxim-ar sobreposta (2 folhas na vertical)
+- Validação: ok em todos os tipos
+
+### Vetra Janela Fixa com Basculante (`JAN-FIX-BAS`)
+
+![Vetra Janela Fixa com Basculante](miniaturas/JAN-FIX-BAS.svg)
+
+Vidro fixo com bandeira basculante superior para ventilação.
+
+- Grupo: Janela fixa · Movimento: Fixa · 1 folha(s) · Template: Janela · 48 formas · 122 planos · 2 símbolos 2D
+- Tipos: 1000 x 1500, 1300 x 1500, 1000 x 1500 (2)
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Fixa com basculante
+- Validação: ok em todos os tipos
+
+### Vetra Janela Dobrável 4 Folhas (`JAN-DOB`)
+
+![Vetra Janela Dobrável 4 Folhas](miniaturas/JAN-DOB.svg)
+
+Quatro folhas articuladas que se dobram aos pares (janela camarão / bifold de passa-prato).
+
+- Grupo: Janela dobrável (camarão) · Movimento: Dobrável (camarão) · 4 folha(s) · Template: Janela · 92 formas · 188 planos · 6 símbolos 2D
+- Tipos: 2000 x 1200, 2700 x 1200, 2000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Janela dobrável (bifold / camarão)
+- Validação: ok em todos os tipos
+
+### Vetra Envidraçamento de Sacada (`JAN-ENV`)
+
+![Vetra Envidraçamento de Sacada](miniaturas/JAN-ENV.svg)
+
+Painéis de vidro sem caixilho que deslizam em trilhos superior e inferior e giram para estacionar (sistema europeu, NBR 16259).
+
+- Grupo: Envidraçamento de sacada · Movimento: Correr · 6 folha(s) · Template: Janela · 12 formas · 35 planos · 2 símbolos 2D
+- Tipos: 3000 x 1500, 4500 x 1500 - Paineis 8, 2000 x 1500 - Paineis 4
+- Parâmetros principais: Largura, Altura, Peitoril, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Peitoril_Externo, Peitoril_Projecao, Peitoril_Espessura, Peitoril_Aba, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Afastamento, Guarda_Corpo_Espessura, Corrimao_Secao, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento, Paineis, Trilho_Altura, Trilho_Profundidade, Folga_Painel
+- Atende a: Envidraçamento de sacada (cortina de vidro)
 - Validação: ok em todos os tipos
 
 ## Claraboias
 
 ### Vetra Claraboia Fixa (`CLA-FIX`)
 
+![Vetra Claraboia Fixa](miniaturas/CLA-FIX.svg)
+
 Claraboia fixa com divisões de vidro paramétricas.
 
-- Grupo: Claraboia fixa · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
+- Grupo: Claraboia fixa · Movimento: Fixa · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.1 Claraboia fixa; Simples; Com divisões; Vidro laminado; Vidro temperado; Vidro duplo ou triplo (IGU); Policarbonato alveolar; Acrílico; Estrutura em alumínio, aço ou PVC; 3.15 Materiais de claraboias; 3.14 Funções e acessórios aplicáveis às claraboias; Sensor de chuva; Motor de abertura; Corta-fogo, quando exigido; Condensação e isolamento térmico
@@ -949,9 +1508,11 @@ Claraboia fixa com divisões de vidro paramétricas.
 
 ### Vetra Claraboia com Caixilho Estrutural (`CLA-EST`)
 
+![Vetra Claraboia com Caixilho Estrutural](miniaturas/CLA-EST.svg)
+
 Claraboia de grande vão com caixilho estrutural e montantes.
 
-- Grupo: Claraboia fixa · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
+- Grupo: Claraboia fixa · Movimento: Fixa · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
 - Tipos: 2000 x 2000, 2400 x 2400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: Com caixilho estrutural
@@ -959,9 +1520,11 @@ Claraboia de grande vão com caixilho estrutural e montantes.
 
 ### Vetra Claraboia Basculante Eixo Superior (`CLA-BAS-S`)
 
+![Vetra Claraboia Basculante Eixo Superior](miniaturas/CLA-BAS-S.svg)
+
 Basculante com eixo no lado superior.
 
-- Grupo: Claraboia basculante · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
+- Grupo: Claraboia basculante · Movimento: Basculante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.2 Claraboia basculante (ventilação); Eixo superior; Acionamento manual; Acionamento motorizado com sensor de chuva
@@ -969,9 +1532,11 @@ Basculante com eixo no lado superior.
 
 ### Vetra Claraboia Basculante Eixo Inferior (`CLA-BAS-I`)
 
+![Vetra Claraboia Basculante Eixo Inferior](miniaturas/CLA-BAS-I.svg)
+
 Basculante com eixo no lado inferior.
 
-- Grupo: Claraboia basculante · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
+- Grupo: Claraboia basculante · Movimento: Basculante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: Eixo inferior
@@ -979,9 +1544,11 @@ Basculante com eixo no lado inferior.
 
 ### Vetra Claraboia Basculante Eixo Lateral (`CLA-BAS-L`)
 
+![Vetra Claraboia Basculante Eixo Lateral](miniaturas/CLA-BAS-L.svg)
+
 Basculante com eixo lateral.
 
-- Grupo: Claraboia basculante · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
+- Grupo: Claraboia basculante · Movimento: Basculante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: Eixo lateral
@@ -989,9 +1556,11 @@ Basculante com eixo lateral.
 
 ### Vetra Claraboia Pivotante (`CLA-ABR-PIV`)
 
+![Vetra Claraboia Pivotante](miniaturas/CLA-ABR-PIV.svg)
+
 Claraboia com pivô central.
 
-- Grupo: Claraboia de abrir · Template: BaseadaEmFace · 18 formas · 50 planos · 2 símbolos 2D
+- Grupo: Claraboia de abrir · Movimento: Pivotante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 50 planos · 2 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.3 Claraboia de abrir (projetante); Pivô
@@ -999,9 +1568,11 @@ Claraboia com pivô central.
 
 ### Vetra Claraboia Projetante (`CLA-ABR-PRO`)
 
+![Vetra Claraboia Projetante](miniaturas/CLA-ABR-PRO.svg)
+
 Claraboia projetante.
 
-- Grupo: Claraboia de abrir · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
+- Grupo: Claraboia de abrir · Movimento: Projetante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: Projetante
@@ -1009,9 +1580,11 @@ Claraboia projetante.
 
 ### Vetra Claraboia Deslizante (`CLA-ABR-DES`)
 
+![Vetra Claraboia Deslizante](miniaturas/CLA-ABR-DES.svg)
+
 Claraboia que desliza sobre trilhos no telhado.
 
-- Grupo: Claraboia de abrir · Template: BaseadaEmFace · 18 formas · 58 planos · 2 símbolos 2D
+- Grupo: Claraboia de abrir · Movimento: Deslizante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 58 planos · 2 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Trilhos, Trilho_Largura
 - Atende a: De deslizamento (correr no telhado)
@@ -1019,9 +1592,11 @@ Claraboia que desliza sobre trilhos no telhado.
 
 ### Vetra Claraboia Modular (`CLA-MOD`)
 
+![Vetra Claraboia Modular](miniaturas/CLA-MOD.svg)
+
 Grade de módulos configurável em linhas e colunas, com número de módulos abertos.
 
-- Grupo: Claraboia modular · Template: BaseadaEmFace · 26 formas · 66 planos · 0 símbolos 2D
+- Grupo: Claraboia modular · Movimento: Fixa · Template: BaseadaEmFace · 26 formas · 66 planos · 0 símbolos 2D
 - Tipos: 2000 x 2400, 1400 x 1200 - Colunas 2, Linhas 1, 3000 x 3600 - Colunas 4, Linhas 3
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Colunas, Linhas
 - Atende a: 3.4 Claraboia modular; Linha de módulos padrão; Configurável em linhas e colunas (1×, 2×, 3× no grid); Número de módulos abertos; Ângulo e inclinação configuráveis
@@ -1029,9 +1604,11 @@ Grade de módulos configurável em linhas e colunas, com número de módulos abe
 
 ### Vetra Claraboia Linear (`CLA-LIN`)
 
+![Vetra Claraboia Linear](miniaturas/CLA-LIN.svg)
+
 Faixa contínua de comprimento variável.
 
-- Grupo: Claraboia linear · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
+- Grupo: Claraboia linear · Movimento: Fixa · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
 - Tipos: 1000 x 6000, 1400 x 6400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.5 Claraboia linear (faixa ou cumeeira); Faixa contínua de comprimento variável
@@ -1039,9 +1616,11 @@ Faixa contínua de comprimento variável.
 
 ### Vetra Lanterna Linear (`CLA-LAN-LIN`)
 
+![Vetra Lanterna Linear](miniaturas/CLA-LAN-LIN.svg)
+
 Lanterna linear de duas águas em vidro.
 
-- Grupo: Lanterna · Template: BaseadaEmFace · 6 formas · 21 planos · 0 símbolos 2D
+- Grupo: Lanterna · Movimento: Fixa · Template: BaseadaEmFace · 6 formas · 21 planos · 0 símbolos 2D
 - Tipos: 1200 x 6000, 1600 x 6400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado
 - Atende a: Lanterna linear
@@ -1049,9 +1628,11 @@ Lanterna linear de duas águas em vidro.
 
 ### Vetra Lanterna Retangular (`CLA-LAN-RET`)
 
+![Vetra Lanterna Retangular](miniaturas/CLA-LAN-RET.svg)
+
 Lanterna com paredes de vidro e cobertura de duas águas.
 
-- Grupo: Lanterna · Template: BaseadaEmFace · 12 formas · 29 planos · 0 símbolos 2D
+- Grupo: Lanterna · Movimento: Fixa · Template: BaseadaEmFace · 12 formas · 29 planos · 0 símbolos 2D
 - Tipos: 1500 x 2400, 1900 x 2800
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado, Parede_Altura
 - Atende a: Retangular; 3.6 Lanterna
@@ -1059,9 +1640,11 @@ Lanterna com paredes de vidro e cobertura de duas águas.
 
 ### Vetra Lanterna em Arco (`CLA-LAN-ARC`)
 
+![Vetra Lanterna em Arco](miniaturas/CLA-LAN-ARC.svg)
+
 Lanterna com abóbada de vidro (berço).
 
-- Grupo: Lanterna · Template: BaseadaEmFace · 16 formas · 36 planos · 0 símbolos 2D
+- Grupo: Lanterna · Movimento: Fixa · Template: BaseadaEmFace · 16 formas · 36 planos · 0 símbolos 2D
 - Tipos: 1500 x 2400, 1900 x 2800
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Parede_Altura
 - Atende a: Em arco
@@ -1069,9 +1652,11 @@ Lanterna com abóbada de vidro (berço).
 
 ### Vetra Lanterna em Pirâmide (`CLA-LAN-PIR`)
 
+![Vetra Lanterna em Pirâmide](miniaturas/CLA-LAN-PIR.svg)
+
 Lanterna com paredes de vidro e cobertura piramidal.
 
-- Grupo: Lanterna · Template: BaseadaEmFace · 9 formas · 26 planos · 0 símbolos 2D
+- Grupo: Lanterna · Movimento: Fixa · Template: BaseadaEmFace · 9 formas · 26 planos · 0 símbolos 2D
 - Tipos: 1500 x 2400, 1900 x 2800
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado, Parede_Altura, Topo_Largura
 - Atende a: Em pirâmide
@@ -1079,9 +1664,11 @@ Lanterna com paredes de vidro e cobertura piramidal.
 
 ### Vetra Lanterna de Exaustão (`CLA-LAN-EXA`)
 
+![Vetra Lanterna de Exaustão](miniaturas/CLA-LAN-EXA.svg)
+
 Lanterna de ventilação natural com lâminas.
 
-- Grupo: Lanterna · Template: BaseadaEmFace · 43 formas · 61 planos · 0 símbolos 2D
+- Grupo: Lanterna · Movimento: Fixa · Template: BaseadaEmFace · 43 formas · 61 planos · 0 símbolos 2D
 - Tipos: 1500 x 2400, 1900 x 2800
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado, Parede_Altura, Laminas_Exaustao, Lamina_Espessura, Lamina_Profundidade
 - Atende a: Lanterna de exaustão (ventilação natural)
@@ -1089,9 +1676,11 @@ Lanterna de ventilação natural com lâminas.
 
 ### Vetra Domo Circular (`CLA-DOM-C`)
 
+![Vetra Domo Circular](miniaturas/CLA-DOM-C.svg)
+
 Domo semiesférico de base circular.
 
-- Grupo: Cúpula · Template: BaseadaEmFace · 3 formas · 12 planos · 0 símbolos 2D
+- Grupo: Cúpula · Movimento: Fixa · Template: BaseadaEmFace · 3 formas · 12 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.7 Cúpula; Domo circular
@@ -1099,9 +1688,11 @@ Domo semiesférico de base circular.
 
 ### Vetra Domo Elíptico (`CLA-DOM-E`)
 
+![Vetra Domo Elíptico](miniaturas/CLA-DOM-E.svg)
+
 Domo alongado (base oblonga).
 
-- Grupo: Cúpula · Template: BaseadaEmFace · 5 formas · 14 planos · 0 símbolos 2D
+- Grupo: Cúpula · Movimento: Fixa · Template: BaseadaEmFace · 5 formas · 14 planos · 0 símbolos 2D
 - Tipos: 1000 x 1800, 1400 x 2200
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: Domo elíptico
@@ -1109,9 +1700,11 @@ Domo alongado (base oblonga).
 
 ### Vetra Domo Poligonal (`CLA-DOM-P`)
 
+![Vetra Domo Poligonal](miniaturas/CLA-DOM-P.svg)
+
 Domo facetado de base octogonal.
 
-- Grupo: Cúpula · Template: BaseadaEmFace · 4 formas · 37 planos · 0 símbolos 2D
+- Grupo: Cúpula · Movimento: Fixa · Template: BaseadaEmFace · 4 formas · 37 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Domo
 - Atende a: Domo poligonal
@@ -1119,9 +1712,11 @@ Domo facetado de base octogonal.
 
 ### Vetra Claraboia Piramidal 4 Faces (`CLA-PIR-4`)
 
+![Vetra Claraboia Piramidal 4 Faces](miniaturas/CLA-PIR-4.svg)
+
 Pirâmide de vidro de base retangular.
 
-- Grupo: Piramidal · Template: BaseadaEmFace · 3 formas · 16 planos · 0 símbolos 2D
+- Grupo: Piramidal · Movimento: Fixa · Template: BaseadaEmFace · 3 formas · 16 planos · 0 símbolos 2D
 - Tipos: 1200 x 1200, 1600 x 1600
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Piramide, Topo_Largura
 - Atende a: 3.8 Piramidal; 4 faces
@@ -1129,9 +1724,11 @@ Pirâmide de vidro de base retangular.
 
 ### Vetra Claraboia Piramidal 3 Faces (`CLA-PIR-3`)
 
+![Vetra Claraboia Piramidal 3 Faces](miniaturas/CLA-PIR-3.svg)
+
 Pirâmide de vidro de base triangular.
 
-- Grupo: Piramidal · Template: BaseadaEmFace · 3 formas · 16 planos · 0 símbolos 2D
+- Grupo: Piramidal · Movimento: Fixa · Template: BaseadaEmFace · 3 formas · 16 planos · 0 símbolos 2D
 - Tipos: 1200 x 1100, 1600 x 1500
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Piramide, Topo_Largura
 - Atende a: 3.8 Piramidal; 3 faces
@@ -1139,9 +1736,11 @@ Pirâmide de vidro de base triangular.
 
 ### Vetra Shed Face Vertical (`CLA-SHD-V`)
 
+![Vetra Shed Face Vertical](miniaturas/CLA-SHD-V.svg)
+
 Dente de serra com face envidraçada vertical.
 
-- Grupo: Dente de serra (shed) · Template: BaseadaEmFace · 4 formas · 13 planos · 0 símbolos 2D
+- Grupo: Dente de serra (shed) · Movimento: Fixa · Template: BaseadaEmFace · 4 formas · 13 planos · 0 símbolos 2D
 - Tipos: 3000 x 1500, 3400 x 1900
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Shed
 - Atende a: 3.9 Dente de serra (shed); Simples; Face vertical ou inclinada
@@ -1149,9 +1748,11 @@ Dente de serra com face envidraçada vertical.
 
 ### Vetra Shed Face Inclinada (`CLA-SHD-I`)
 
+![Vetra Shed Face Inclinada](miniaturas/CLA-SHD-I.svg)
+
 Dente de serra com face envidraçada inclinada.
 
-- Grupo: Dente de serra (shed) · Template: BaseadaEmFace · 4 formas · 15 planos · 0 símbolos 2D
+- Grupo: Dente de serra (shed) · Movimento: Fixa · Template: BaseadaEmFace · 4 formas · 15 planos · 0 símbolos 2D
 - Tipos: 3000 x 1500, 3400 x 1900
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Shed, Recuo_Topo
 - Atende a: Face vertical ou inclinada
@@ -1159,9 +1760,11 @@ Dente de serra com face envidraçada inclinada.
 
 ### Vetra Shed Múltiplo (`CLA-SHD-M`)
 
+![Vetra Shed Múltiplo](miniaturas/CLA-SHD-M.svg)
+
 Sequência de dentes de serra (quantidade paramétrica).
 
-- Grupo: Dente de serra (shed) · Template: BaseadaEmFace · 14 formas · 24 planos · 0 símbolos 2D
+- Grupo: Dente de serra (shed) · Movimento: Fixa · Template: BaseadaEmFace · 14 formas · 24 planos · 0 símbolos 2D
 - Tipos: 3000 x 4500, 3400 x 4900
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Shed, Dentes
 - Atende a: Múltiplo
@@ -1169,9 +1772,11 @@ Sequência de dentes de serra (quantidade paramétrica).
 
 ### Vetra Claraboia Tubular (`CLA-TUB`)
 
+![Vetra Claraboia Tubular](miniaturas/CLA-TUB.svg)
+
 Tubo de luz com domo, rufo, tubo refletivo e difusor; diâmetro = Largura.
 
-- Grupo: Tubular (tubo de luz) · Template: BaseadaEmFace · 6 formas · 27 planos · 0 símbolos 2D
+- Grupo: Tubular (tubo de luz) · Movimento: Fixa · Template: BaseadaEmFace · 6 formas · 27 planos · 0 símbolos 2D
 - Tipos: 0350 x 0350, 0250 x 0250, 0530 x 0530
 - Parâmetros principais: Largura, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Tubo_Comprimento, Tubo_Espessura, Aba_Largura, Difusor_Espessura, Refletor_Espessura, Difusor, Refletor
 - Atende a: 3.10 Tubular (tubo de luz); Diâmetro e comprimento; Com ou sem difusor; Com ou sem refletor
@@ -1179,9 +1784,11 @@ Tubo de luz com domo, rufo, tubo refletivo e difusor; diâmetro = Largura.
 
 ### Vetra Claraboia de Piso (`CLA-PIS`)
 
+![Vetra Claraboia de Piso](miniaturas/CLA-PIS.svg)
+
 Claraboia transitável (vidro laminado de piso) com moldura baixa.
 
-- Grupo: Claraboia de piso · Template: BaseadaEmFace · 3 formas · 13 planos · 0 símbolos 2D
+- Grupo: Claraboia de piso · Movimento: Fixa · Template: BaseadaEmFace · 3 formas · 13 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.11 Claraboia de piso; Vidro de piso (permite caminhar); Com estrutura de suporte
@@ -1189,9 +1796,11 @@ Claraboia transitável (vidro laminado de piso) com moldura baixa.
 
 ### Vetra Claraboia com Persiana (`CLA-PRO-PER`)
 
+![Vetra Claraboia com Persiana](miniaturas/CLA-PRO-PER.svg)
+
 Claraboia fixa com persiana integrada.
 
-- Grupo: Claraboia com proteção solar · Template: BaseadaEmFace · 18 formas · 52 planos · 0 símbolos 2D
+- Grupo: Claraboia com proteção solar · Movimento: Fixa · Template: BaseadaEmFace · 18 formas · 52 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Persiana_Fechada, Persiana_Espessura, Cassete_Largura
 - Atende a: 3.12 Claraboia com proteção solar; Com persiana integrada; Persiana e brise
@@ -1199,9 +1808,11 @@ Claraboia fixa com persiana integrada.
 
 ### Vetra Claraboia com Brise (`CLA-PRO-BRI`)
 
+![Vetra Claraboia com Brise](miniaturas/CLA-PRO-BRI.svg)
+
 Claraboia fixa com brise de lâminas.
 
-- Grupo: Claraboia com proteção solar · Template: BaseadaEmFace · 38 formas · 93 planos · 0 símbolos 2D
+- Grupo: Claraboia com proteção solar · Movimento: Fixa · Template: BaseadaEmFace · 38 formas · 93 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Brise, Laminas_Brise, Lamina_Largura, Lamina_Espessura, Brise_Afastamento
 - Atende a: Com brise integrado
@@ -1209,21 +1820,109 @@ Claraboia fixa com brise de lâminas.
 
 ### Vetra Claraboia de Fachada Inclinada (`CLA-FAC`)
 
+![Vetra Claraboia de Fachada Inclinada](miniaturas/CLA-FAC.svg)
+
 Claraboia para parede/fachada inclinada (baseada em face).
 
-- Grupo: Claraboia em fachada inclinada · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
+- Grupo: Claraboia em fachada inclinada · Movimento: Fixa · Template: BaseadaEmFace · 16 formas · 48 planos · 0 símbolos 2D
 - Tipos: 1000 x 1000, 1400 x 1400
 - Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
 - Atende a: 3.13 Claraboia em fachada inclinada; Instalada em parede inclinada, com ângulo de fachada
+- Validação: ok em todos os tipos
+
+### Vetra Escotilha de Acesso ao Telhado (`CLA-ESC`)
+
+![Vetra Escotilha de Acesso ao Telhado](miniaturas/CLA-ESC.svg)
+
+Escotilha (alçapão) de acesso à cobertura: costado, tampa isolada basculante e dobradiças.
+
+- Grupo: Escotilha de telhado · Movimento: Basculante · 1 folha(s) · Template: BaseadaEmFace · 5 formas · 25 planos · 1 símbolos 2D
+- Tipos: 0900 x 0900, 0750 x 1200, 1200 x 1200
+- Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Tampa_Espessura, Tampa_Aba
+- Atende a: 3.16 Novos modelos de claraboias; Escotilha de acesso ao telhado (roof hatch)
+- Validação: ok em todos os tipos
+
+### Vetra Exaustor de Fumaça (`CLA-FUM`)
+
+![Vetra Exaustor de Fumaça](miniaturas/CLA-FUM.svg)
+
+Claraboia basculante motorizada para exaustão natural de fumaça e calor (SHEV/AOV, EN 12101-2).
+
+- Grupo: Exaustor de fumaça e calor · Movimento: Basculante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 55 planos · 1 símbolos 2D
+- Tipos: 1000 x 1000, 1400 x 1400
+- Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
+- Atende a: Exaustor de fumaça e calor (SHEV / AOV)
+- Validação: ok em todos os tipos
+
+### Vetra Cobertura de Átrio Duas Águas (`CLA-ATR-2A`)
+
+![Vetra Cobertura de Átrio Duas Águas](miniaturas/CLA-ATR-2A.svg)
+
+Cobertura de vidro de duas águas com pórticos (caibros) intermediários.
+
+- Grupo: Cobertura de átrio · Movimento: Fixa · Template: BaseadaEmFace · 11 formas · 31 planos · 0 símbolos 2D
+- Tipos: 3000 x 6000, 3400 x 6400
+- Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado
+- Atende a: Cobertura de átrio de duas águas
+- Validação: ok em todos os tipos
+
+### Vetra Cobertura de Átrio Quatro Águas (`CLA-ATR-4A`)
+
+![Vetra Cobertura de Átrio Quatro Águas](miniaturas/CLA-ATR-4A.svg)
+
+Cobertura de vidro de quatro águas (telhado em quadrado com cumeeira).
+
+- Grupo: Cobertura de átrio · Movimento: Fixa · Template: BaseadaEmFace · 4 formas · 17 planos · 0 símbolos 2D
+- Tipos: 3000 x 5000, 3400 x 5400
+- Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado
+- Atende a: Cobertura de átrio de quatro águas
+- Validação: ok em todos os tipos
+
+### Vetra Monitor de Galpão (`CLA-MON`)
+
+![Vetra Monitor de Galpão](miniaturas/CLA-MON.svg)
+
+Lanterna industrial com laterais envidraçadas e cobertura opaca (monitor).
+
+- Grupo: Lanterna · Movimento: Fixa · Template: BaseadaEmFace · 12 formas · 29 planos · 0 símbolos 2D
+- Tipos: 2000 x 6000, 2400 x 6400
+- Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Altura_Telhado, Parede_Altura
+- Atende a: Monitor de galpão (lanterna com laterais envidraçadas)
+- Validação: ok em todos os tipos
+
+### Vetra Domo de Base Quadrada (`CLA-DOM-Q`)
+
+![Vetra Domo de Base Quadrada](miniaturas/CLA-DOM-Q.svg)
+
+Domo semiesférico (acrílico/policarbonato) sobre aba e costado quadrados.
+
+- Grupo: Cúpula · Movimento: Fixa · Template: BaseadaEmFace · 4 formas · 13 planos · 0 símbolos 2D
+- Tipos: 1000 x 1000, 1400 x 1400
+- Parâmetros principais: Largura, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho, Aba_Espessura
+- Atende a: Domo de base quadrada
+- Validação: ok em todos os tipos
+
+### Vetra Janela de Telhado Pivotante (`CLA-JTE`)
+
+![Vetra Janela de Telhado Pivotante](miniaturas/CLA-JTE.svg)
+
+Janela de telhado de perfil baixo com pivô central, no plano do telhado inclinado.
+
+- Grupo: Janela de telhado · Movimento: Pivotante · 1 folha(s) · Template: BaseadaEmFace · 18 formas · 50 planos · 2 símbolos 2D
+- Tipos: 0780 x 0980, 1180 x 1380
+- Parâmetros principais: Largura, Comprimento, Moldura_Altura, Moldura_Face, Caixilho_Altura, Caixilho_Face, Vidro_Espessura, Corte_Prof, Divisoes_X, Divisoes_Y, Barra_Largura, Sensor_Chuva, Motor, Acessorio_Tamanho
+- Atende a: Janela de telhado de pivô central (roof window)
 - Validação: ok em todos os tipos
 
 ## Parede cortina
 
 ### Vetra Painel Cortina Vidro (`COR-PNL-VID`)
 
+![Vetra Painel Cortina Vidro](miniaturas/COR-PNL-VID.svg)
+
 Painel de vidro para parede cortina.
 
-- Grupo: Painel de parede cortina · Template: PainelCortina · 1 formas · 7 planos · 0 símbolos 2D
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 1 formas · 7 planos · 0 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof
 - Atende a: Painel de fachada cortina (curtain wall)
@@ -1231,9 +1930,11 @@ Painel de vidro para parede cortina.
 
 ### Vetra Painel Cortina Cego (`COR-PNL-CEG`)
 
+![Vetra Painel Cortina Cego](miniaturas/COR-PNL-CEG.svg)
+
 Painel opaco (cego) para parede cortina.
 
-- Grupo: Painel de parede cortina · Template: PainelCortina · 1 formas · 7 planos · 0 símbolos 2D
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 1 formas · 7 planos · 0 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof
 - Atende a: Painel de fachada cortina (curtain wall)
@@ -1241,9 +1942,11 @@ Painel opaco (cego) para parede cortina.
 
 ### Vetra Painel Cortina com Divisões (`COR-PNL-DIV`)
 
+![Vetra Painel Cortina com Divisões](miniaturas/COR-PNL-DIV.svg)
+
 Painel de vidro com quadro e divisões paramétricas.
 
-- Grupo: Painel de parede cortina · Template: PainelCortina · 12 formas · 32 planos · 0 símbolos 2D
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 12 formas · 32 planos · 0 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof, Divisoes_V, Divisoes_H, Barra_Largura
 - Atende a: Painel de fachada cortina (curtain wall)
@@ -1251,9 +1954,11 @@ Painel de vidro com quadro e divisões paramétricas.
 
 ### Vetra Painel Cortina Veneziana (`COR-PNL-VEN`)
 
+![Vetra Painel Cortina Veneziana](miniaturas/COR-PNL-VEN.svg)
+
 Painel de lâminas (ventilação) para parede cortina.
 
-- Grupo: Painel de parede cortina · Template: PainelCortina · 41 formas · 90 planos · 0 símbolos 2D
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 41 formas · 90 planos · 0 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof, Laminas, Lamina_Espessura
 - Atende a: Painel de fachada cortina (curtain wall)
@@ -1261,9 +1966,11 @@ Painel de lâminas (ventilação) para parede cortina.
 
 ### Vetra Janela Maxim-Ar para Cortina (`COR-JAN-MAX`)
 
+![Vetra Janela Maxim-Ar para Cortina](miniaturas/COR-JAN-MAX.svg)
+
 Painel de parede cortina com folha maxim-ar.
 
-- Grupo: Janela em parede cortina · Template: PainelCortina · 44 formas · 99 planos · 3 símbolos 2D
+- Grupo: Janela em parede cortina · Movimento: Maxim-ar · 1 folha(s) · Template: PainelCortina · 44 formas · 99 planos · 3 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Atende a: Painel de fachada cortina (curtain wall)
@@ -1271,47 +1978,337 @@ Painel de parede cortina com folha maxim-ar.
 
 ### Vetra Janela de Correr para Cortina (`COR-JAN-COR`)
 
+![Vetra Janela de Correr para Cortina](miniaturas/COR-JAN-COR.svg)
+
 Painel de parede cortina com duas folhas de correr.
 
-- Grupo: Janela em parede cortina · Template: PainelCortina · 57 formas · 147 planos · 6 símbolos 2D
+- Grupo: Janela em parede cortina · Movimento: Correr · 1 folha(s) · Template: PainelCortina · 57 formas · 147 planos · 6 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Janelas de painel: maxim-ar, correr, giro e fixa
 - Validação: ok em todos os tipos
 
 ### Vetra Janela de Giro para Cortina (`COR-JAN-GIR`)
 
+![Vetra Janela de Giro para Cortina](miniaturas/COR-JAN-GIR.svg)
+
 Painel de parede cortina com folha de giro.
 
-- Grupo: Janela em parede cortina · Template: PainelCortina · 44 formas · 102 planos · 3 símbolos 2D
+- Grupo: Janela em parede cortina · Movimento: Giro · 1 folha(s) · Template: PainelCortina · 44 formas · 102 planos · 3 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Validação: ok em todos os tipos
 
 ### Vetra Janela Fixa para Cortina (`COR-JAN-FIX`)
 
+![Vetra Janela Fixa para Cortina](miniaturas/COR-JAN-FIX.svg)
+
 Painel de parede cortina com caixilho fixo e divisões.
 
-- Grupo: Janela em parede cortina · Template: PainelCortina · 42 formas · 103 planos · 2 símbolos 2D
+- Grupo: Janela em parede cortina · Movimento: Fixa · Template: PainelCortina · 42 formas · 103 planos · 2 símbolos 2D
 - Tipos: Padrão
 - Parâmetros principais: Largura, Altura, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
 - Validação: ok em todos os tipos
 
 ### Vetra Porta para Cortina 1 Folha (`COR-POR-1`)
 
+![Vetra Porta para Cortina 1 Folha](miniaturas/COR-POR-1.svg)
+
 Porta de vidro de uma folha para parede cortina.
 
-- Grupo: Porta em parede cortina · Template: PortaCortina · 39 formas · 102 planos · 4 símbolos 2D
+- Grupo: Porta em parede cortina · Movimento: Giro · 1 folha(s) · Template: PortaCortina · 66 formas · 152 planos · 4 símbolos 2D
 - Tipos: Padrão
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse
 - Atende a: Painel de fachada cortina (curtain wall)
 - Validação: ok em todos os tipos
 
 ### Vetra Porta para Cortina 2 Folhas (`COR-POR-2`)
 
+![Vetra Porta para Cortina 2 Folhas](miniaturas/COR-POR-2.svg)
+
 Porta de vidro de duas folhas para parede cortina.
 
-- Grupo: Porta em parede cortina · Template: PortaCortina · 70 formas · 118 planos · 7 símbolos 2D
+- Grupo: Porta em parede cortina · Movimento: Giro · 2 folha(s) · Template: PortaCortina · 123 formas · 191 planos · 7 símbolos 2D
 - Tipos: Padrão
-- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Assimetrica, Folha_Ativa_Largura
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Assimetrica, Folha_Ativa_Largura
+- Atende a: Portas de painel: 1 e 2 folhas
+- Validação: ok em todos os tipos
+
+### Vetra Painel Cortina Spandrel (`COR-PNL-SPD`)
+
+![Vetra Painel Cortina Spandrel](miniaturas/COR-PNL-SPD.svg)
+
+Painel spandrel: vidro opaco com painel isolante de fundo.
+
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 2 formas · 9 planos · 0 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof, Fundo_Afastamento, Isolamento_Espessura
+- Atende a: Painel spandrel
+- Validação: ok em todos os tipos
+
+### Vetra Painel Cortina Shadow Box (`COR-PNL-SBX`)
+
+![Vetra Painel Cortina Shadow Box](miniaturas/COR-PNL-SBX.svg)
+
+Shadow box: vidro de visão com fundo opaco recuado e laterais.
+
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 3 formas · 13 planos · 0 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof, Recuo_Fundo, Fundo_Espessura
+- Atende a: Painel shadow box
+- Validação: ok em todos os tipos
+
+### Vetra Painel Cortina com Brise (`COR-PNL-BRI`)
+
+![Vetra Painel Cortina com Brise](miniaturas/COR-PNL-BRI.svg)
+
+Painel de vidro com lâminas de brise horizontais externas.
+
+- Grupo: Painel de parede cortina · Movimento: Fixa · Template: PainelCortina · 21 formas · 49 planos · 0 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Painel_Espessura, Vidro_Espessura, Quadro_Face, Quadro_Prof, Laminas, Lamina_Espessura, Lamina_Profundidade, Brise_Afastamento
+- Atende a: Painel com brise
+- Validação: ok em todos os tipos
+
+### Vetra Janela Basculante para Cortina (`COR-JAN-BAS`)
+
+![Vetra Janela Basculante para Cortina](miniaturas/COR-JAN-BAS.svg)
+
+Painel de parede cortina com folha basculante.
+
+- Grupo: Janela em parede cortina · Movimento: Basculante · 1 folha(s) · Template: PainelCortina · 44 formas · 99 planos · 3 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Janela basculante para parede cortina
+- Validação: ok em todos os tipos
+
+### Vetra Janela Oscilo-Batente para Cortina (`COR-JAN-OSC`)
+
+![Vetra Janela Oscilo-Batente para Cortina](miniaturas/COR-JAN-OSC.svg)
+
+Painel de parede cortina com folha oscilo-batente.
+
+- Grupo: Janela em parede cortina · Movimento: Oscilo-batente · 1 folha(s) · Template: PainelCortina · 44 formas · 102 planos · 4 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Marco_Face, Marco_Prof, Folha_Perfil, Folha_Prof, Vidro_Espessura, Folga, Montante, Transpasse, Folga_Trilho, Bandeira, Bandeira_Altura, Bandeira_Tipo, Divisoes_V, Divisoes_H, Barra_Largura, Laminas, Lamina_Espessura, Fechos, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Tela, Tela_Espessura, Grade, Grade_Barras, Grade_Barra_Largura, Grade_Afastamento
+- Atende a: Janela oscilo-batente para parede cortina
+- Validação: ok em todos os tipos
+
+### Vetra Porta de Correr para Cortina (`COR-POR-COR`)
+
+![Vetra Porta de Correr para Cortina](miniaturas/COR-POR-COR.svg)
+
+Duas folhas de correr de vidro em painel de parede cortina.
+
+- Grupo: Porta em parede cortina · Movimento: Correr · 2 folha(s) · Template: PortaCortina · 118 formas · 198 planos · 5 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Transpasse, Folga_Trilho, Trilho_Inferior, Trilho_Altura
+- Atende a: Porta de correr para parede cortina
+- Validação: ok em todos os tipos
+
+### Vetra Porta Pivotante para Cortina (`COR-POR-PIV`)
+
+![Vetra Porta Pivotante para Cortina](miniaturas/COR-POR-PIV.svg)
+
+Porta pivotante de vidro em painel de parede cortina.
+
+- Grupo: Porta em parede cortina · Movimento: Pivotante · 1 folha(s) · Template: PortaCortina · 65 formas · 146 planos · 7 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Pivo_Distancia
+- Atende a: Porta pivotante para parede cortina
+- Validação: ok em todos os tipos
+
+### Vetra Porta Automática para Cortina (`COR-POR-AUT`)
+
+![Vetra Porta Automática para Cortina](miniaturas/COR-POR-AUT.svg)
+
+Entrada automática de correr (duas folhas) em painel de parede cortina.
+
+- Grupo: Porta em parede cortina · Movimento: Correr · 2 folha(s) · Template: PortaCortina · 115 formas · 189 planos · 4 símbolos 2D
+- Tipos: Padrão
+- Parâmetros principais: Largura, Altura, Batente_Face, Batente_Prof, Folha_Espessura, Folha_Recuo, Folga, Folga_Piso, Vidro_Espessura, Caixilho_Perfil, Soleira, Soleira_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Bandeira, Bandeira_Altura, Bandeira_Basculante, Tipo_Folha, Reguas_Folha, Friso_Largura, Montante_Folha, Laminas_Folha, Lamina_Espessura, Visor_Largura, Visor_Altura, Visor_Base, Almofada_Margem, Almofada_Espessura, Fechadura, Dobradicas, Antipanico, Mola_Aerea, Macaneta_Altura, Puxador_Recuo, Puxador_Comprimento, Puxador_Secao, Puxador_Projecao, Dobradica_Largura, Dobradica_Altura, Dobradica_Projecao, Mola_Comprimento, Mola_Altura, Mola_Profundidade, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Sobreposicao, Folga_Parede, Trilho_Altura, Trilho_Profundidade, Sensor, Sensor_Largura, Sensor_Altura
+- Atende a: Porta automática para parede cortina
+- Validação: ok em todos os tipos
+
+## Vãos
+
+### Vetra Vão de Passagem Retangular (`VAO-PAS-RET`)
+
+![Vetra Vão de Passagem Retangular](miniaturas/VAO-PAS-RET.svg)
+
+Passagem sem folha com requadro, guarnições e verga opcionais.
+
+- Grupo: Vão de passagem · Movimento: Vão (sem folha) · Template: Porta · 4 formas · 16 planos · 0 símbolos 2D
+- Tipos: 0900 x 2100, 1200 x 2100, 0900 x 2400
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: 5.1 Vãos de passagem; Passagem retangular
+- Validação: ok em todos os tipos
+
+### Vetra Vão de Passagem em Arco Pleno (`VAO-PAS-ARC`)
+
+![Vetra Vão de Passagem em Arco Pleno](miniaturas/VAO-PAS-ARC.svg)
+
+Passagem com arco semicircular.
+
+- Grupo: Vão de passagem · Movimento: Vão (sem folha) · Template: Porta · 3 formas · 14 planos · 0 símbolos 2D
+- Tipos: 1200 x 2500, 1500 x 2500, 1200 x 2800
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: Passagem em arco pleno
+- Validação: ok em todos os tipos
+
+### Vetra Vão de Passagem em Arco Abatido (`VAO-PAS-ABA`)
+
+![Vetra Vão de Passagem em Arco Abatido](miniaturas/VAO-PAS-ABA.svg)
+
+Passagem com arco abatido.
+
+- Grupo: Vão de passagem · Movimento: Vão (sem folha) · Template: Porta · 3 formas · 15 planos · 0 símbolos 2D
+- Tipos: 1200 x 2500, 1500 x 2500, 1200 x 2800
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Flecha
+- Atende a: Passagem em arco abatido
+- Validação: ok em todos os tipos
+
+### Vetra Vão de Passagem Ogival (`VAO-PAS-OGI`)
+
+![Vetra Vão de Passagem Ogival](miniaturas/VAO-PAS-OGI.svg)
+
+Passagem com arco ogival (gótico).
+
+- Grupo: Vão de passagem · Movimento: Vão (sem folha) · Template: Porta · 3 formas · 14 planos · 0 símbolos 2D
+- Tipos: 1200 x 2500, 1500 x 2500, 1200 x 2800
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: Passagem ogival
+- Validação: ok em todos os tipos
+
+### Vetra Vão de Janela Retangular (`VAO-PAR-RET`)
+
+![Vetra Vão de Janela Retangular](miniaturas/VAO-PAR-RET.svg)
+
+Vão elevado na parede com requadro, verga e contraverga.
+
+- Grupo: Vão de janela · Movimento: Vão (sem folha) · Template: Janela · 5 formas · 19 planos · 0 símbolos 2D
+- Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: 5.2 Vãos de janela; Vão de janela retangular; 5.6 Verga e contraverga; Verga sobre o vão (transpasse paramétrico); Contraverga sob o vão
+- Validação: ok em todos os tipos
+
+### Vetra Vão de Janela em Arco (`VAO-PAR-ARC`)
+
+![Vetra Vão de Janela em Arco](miniaturas/VAO-PAR-ARC.svg)
+
+Vão elevado com arco pleno.
+
+- Grupo: Vão de janela · Movimento: Vão (sem folha) · Template: Janela · 4 formas · 16 planos · 0 símbolos 2D
+- Tipos: 1000 x 1200, 1300 x 1200, 1000 x 1500
+- Parâmetros principais: Largura, Altura, Peitoril, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: Vão de janela em arco
+- Validação: ok em todos os tipos
+
+### Vetra Vão Circular (Óculo) (`VAO-PAR-RED`)
+
+![Vetra Vão Circular (Óculo)](miniaturas/VAO-PAR-RED.svg)
+
+Vão circular na parede (óculo).
+
+- Grupo: Vão de janela · Movimento: Vão (sem folha) · Template: Janela · 4 formas · 16 planos · 0 símbolos 2D
+- Tipos: 0600 x 0600, 0900 x 0900
+- Parâmetros principais: Largura, Peitoril, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse
+- Atende a: Óculo (vão circular)
+- Validação: ok em todos os tipos
+
+### Vetra Nicho Retangular (`VAO-NIC-RET`)
+
+![Vetra Nicho Retangular](miniaturas/VAO-NIC-RET.svg)
+
+Nicho embutido na parede (baseado em parede): recorte com profundidade, fundo revestido e prateleiras opcionais.
+
+- Grupo: Nicho · Movimento: Vão (sem folha) · Template: BaseadaEmParede · 6 formas · 15 planos · 0 símbolos 2D
+- Tipos: 0400 x 0600, 0300 x 0300, 0900 x 0400 - Prateleiras 1
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Altura_Base, Profundidade, Prateleiras, Prateleira_Espessura
+- Atende a: Nicho retangular; 5.3 Nichos
+- Validação: ok em todos os tipos
+
+### Vetra Nicho em Arco (`VAO-NIC-ARC`)
+
+![Vetra Nicho em Arco](miniaturas/VAO-NIC-ARC.svg)
+
+Nicho embutido na parede (baseado em parede): recorte com profundidade, fundo revestido e prateleiras opcionais.
+
+- Grupo: Nicho · Movimento: Vão (sem folha) · Template: BaseadaEmParede · 6 formas · 16 planos · 0 símbolos 2D
+- Tipos: 0400 x 0600, 0300 x 0450, 0600 x 0900 - Prateleiras 1
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Altura_Base, Profundidade, Prateleiras, Prateleira_Espessura
+- Atende a: Nicho em arco
+- Validação: ok em todos os tipos
+
+### Vetra Passa-Prato (`VAO-PPR`)
+
+![Vetra Passa-Prato](miniaturas/VAO-PPR.svg)
+
+Vão de serviço entre cozinha e sala com bancada atravessando a parede.
+
+- Grupo: Passa-prato · Movimento: Vão (sem folha) · Template: Janela · 4 formas · 18 planos · 0 símbolos 2D
+- Tipos: 1000 x 0600, 1500 x 0600, 0800 x 0500
+- Parâmetros principais: Largura, Altura, Peitoril, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Bancada_Espessura, Bancada_Projecao, Bancada_Aba
+- Atende a: Passa-prato (vão de serviço com bancada); 5.4 Vãos de serviço e instalações
+- Validação: ok em todos os tipos
+
+### Vetra Grelha de Ventilação (`VAO-VEN`)
+
+![Vetra Grelha de Ventilação](miniaturas/VAO-VEN.svg)
+
+Vão de ventilação permanente com moldura, lâminas e tela.
+
+- Grupo: Ventilação · Movimento: Vão (sem folha) · Template: Janela · 17 formas · 41 planos · 0 símbolos 2D
+- Tipos: 0400 x 0300, 0600 x 0400, 0200 x 0200
+- Parâmetros principais: Largura, Altura, Peitoril, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Laminas, Lamina_Espessura, Moldura_Face, Grelha_Prof, Tela
+- Atende a: Grelha de ventilação permanente
+- Validação: ok em todos os tipos
+
+### Vetra Passagem de Duto (`VAO-DUT`)
+
+![Vetra Passagem de Duto](miniaturas/VAO-DUT.svg)
+
+Vão retangular para passagem de duto, com contramarco.
+
+- Grupo: Passagem de instalações · Movimento: Vão (sem folha) · Template: Janela · 2 formas · 12 planos · 0 símbolos 2D
+- Tipos: 0400 x 0250, 0600 x 0300, 0300 x 0200
+- Parâmetros principais: Largura, Altura, Peitoril, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Contramarco, Contramarco_Face
+- Atende a: Passagem de duto retangular
+- Validação: ok em todos os tipos
+
+### Vetra Passagem de Tubulação (`VAO-TUB`)
+
+![Vetra Passagem de Tubulação](miniaturas/VAO-TUB.svg)
+
+Furo circular atravessando a parede (baseado em parede) com luva/camisa opcional.
+
+- Grupo: Passagem de instalações · Movimento: Vão (sem folha) · Template: BaseadaEmParede · 2 formas · 13 planos · 0 símbolos 2D
+- Tipos: 0100 x 0100, 0050 x 0050, 0150 x 0150
+- Parâmetros principais: Largura, Parede_Espessura, Revestimento, Revestimento_Espessura, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura, Corte_Prof, Verga, Contraverga, Verga_Altura, Verga_Transpasse, Altura_Centro, Luva, Luva_Espessura
+- Atende a: Passagem de tubulação circular
+- Validação: ok em todos os tipos
+
+### Vetra Vão Retangular em Laje (`VAO-LAJ-RET`)
+
+![Vetra Vão Retangular em Laje](miniaturas/VAO-LAJ-RET.svg)
+
+Recorte em laje, forro ou telhado (baseado em face), com borda e guarda-corpo opcionais.
+
+- Grupo: Vão em laje, forro ou telhado · Movimento: Vão (sem folha) · Template: BaseadaEmFace · 3 formas · 16 planos · 2 símbolos 2D
+- Tipos: 1000 x 1000, 0600 x 0600, 1200 x 2800
+- Parâmetros principais: Largura, Comprimento, Corte_Prof, Corte_Topo, Borda, Borda_Altura, Borda_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Espessura
+- Atende a: Vão retangular em laje, forro ou telhado; 5.5 Vãos em laje, forro e telhado; Shaft vertical multipavimento (comando Vetra › Shaft)
+- Validação: ok em todos os tipos
+
+### Vetra Vão Circular em Laje (`VAO-LAJ-CIR`)
+
+![Vetra Vão Circular em Laje](miniaturas/VAO-LAJ-CIR.svg)
+
+Recorte em laje, forro ou telhado (baseado em face), com borda e guarda-corpo opcionais.
+
+- Grupo: Vão em laje, forro ou telhado · Movimento: Vão (sem folha) · Template: BaseadaEmFace · 3 formas · 16 planos · 0 símbolos 2D
+- Tipos: 1000 x 1000, 0300 x 0300, 1500 x 1500
+- Parâmetros principais: Largura, Corte_Prof, Corte_Topo, Borda, Borda_Altura, Borda_Espessura, Guarda_Corpo, Guarda_Corpo_Altura, Guarda_Corpo_Espessura
+- Atende a: Vão circular em laje, forro ou telhado
 - Validação: ok em todos os tipos
 

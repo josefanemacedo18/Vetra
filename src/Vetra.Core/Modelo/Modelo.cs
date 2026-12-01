@@ -1,7 +1,7 @@
 namespace Vetra.Core.Modelo;
 
 /// <summary>Categoria de catálogo do Vetra.</summary>
-public enum CategoriaVetra { Porta, Janela, Claraboia, Cortina }
+public enum CategoriaVetra { Porta, Janela, Claraboia, Cortina, Vao }
 
 /// <summary>Modelo (template .rft) usado para criar a família no Revit.</summary>
 public enum ModeloFamilia
@@ -16,6 +16,8 @@ public enum ModeloFamilia
     PainelCortina,
     /// <summary>Porta de parede cortina (categoria Portas).</summary>
     PortaCortina,
+    /// <summary>Modelo genérico baseado em parede — nichos e passagens de tubulação (categoria Modelos genéricos).</summary>
+    BaseadaEmParede,
 }
 
 public enum Eixo { X, Y, Z }
@@ -213,8 +215,40 @@ public sealed class Receita
     public List<TipoFamilia> Tipos { get; } = new();
     /// <summary>Itens do catálogo (docs/catalogo.md) atendidos por esta receita.</summary>
     public List<string> Cobertura { get; } = new();
+    /// <summary>Tipo de movimento/abertura (filtro do catálogo e parâmetro Tipo_Abertura).</summary>
+    public string Movimento { get; set; } = "";
+    /// <summary>Número de folhas (0 = não se aplica).</summary>
+    public int Folhas { get; set; }
+    /// <summary>Palavras-chave adicionais para busca.</summary>
+    public List<string> Etiquetas { get; } = new();
 
     public Parametro? Parametro(string nome) => Parametros.FirstOrDefault(p => p.Nome == nome);
+
+    /// <summary>
+    /// Cópia independente para edição: parâmetros, tipos e metadados são copiados; planos, formas e símbolos
+    /// (imutáveis depois de construídos) são compartilhados.
+    /// </summary>
+    public Receita Clonar()
+    {
+        var c = new Receita
+        {
+            Id = Id, Nome = Nome, Categoria = Categoria, Modelo = Modelo, Grupo = Grupo, Descricao = Descricao,
+            SubstituirAberturaDoModelo = SubstituirAberturaDoModelo, Movimento = Movimento, Folhas = Folhas,
+        };
+        foreach (var p in Parametros)
+            c.Parametros.Add(new Parametro
+            {
+                Nome = p.Nome, Tipo = p.Tipo, Instancia = p.Instancia, Formula = p.Formula, Padrao = p.Padrao, PadraoTexto = p.PadraoTexto,
+                Grupo = p.Grupo, Descricao = p.Descricao, Embutido = p.Embutido, ColunaDeTipo = p.ColunaDeTipo, Minimo = p.Minimo, Maximo = p.Maximo,
+            });
+        c.Planos.AddRange(Planos);
+        c.Formas.AddRange(Formas);
+        c.Simbolos.AddRange(Simbolos);
+        foreach (var t in Tipos) c.Tipos.Add(new TipoFamilia { Nome = t.Nome, Valores = new Dictionary<string, double>(t.Valores, StringComparer.Ordinal) });
+        c.Cobertura.AddRange(Cobertura);
+        c.Etiquetas.AddRange(Etiquetas);
+        return c;
+    }
     public Plano? PlanoPorNome(string nome) => Planos.FirstOrDefault(p => p.Nome == nome);
 
     public const string OrigemX = "Origem_X";

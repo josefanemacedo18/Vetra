@@ -45,6 +45,7 @@ public static class Claraboias
          .Texto("Isolamento", "", "Condensação e isolamento térmico.")
          .Texto("Fabricante", "")
          .Texto("Modelo", "");
+        b.DadosBim(Comuns.OmniClaraboias, Comuns.UniAberturasCobertura);
         return b;
     }
 
@@ -140,7 +141,7 @@ public static class Claraboias
 
     // ================================================================== planas (fixa, basculante, de abrir...)
 
-    internal enum Plana { Fixa, Estrutural, BasculanteSuperior, BasculanteInferior, BasculanteLateral, Pivo, Projetante, Deslizante, Persiana, Brise, Fachada, Linear }
+    internal enum Plana { Fixa, Estrutural, BasculanteSuperior, BasculanteInferior, BasculanteLateral, Pivo, Projetante, Deslizante, Persiana, Brise, Fachada, Linear, Fumaca, JanelaTelhado }
 
     internal static ReceitaBuilder ClaraboiaPlana(string id, string nome, string grupo, string descricao, Plana tipo)
     {
@@ -158,6 +159,14 @@ public static class Claraboias
                 b.SimNao("Brise", true).Inteiro("Laminas_Brise", 8, 2, 20, "Quantidade de lâminas do brise.")
                  .Comprimento("Lamina_Largura", 80, grupo: GrupoParametro.Construcao).Comprimento("Lamina_Espessura", 20, grupo: GrupoParametro.Construcao)
                  .Comprimento("Brise_Afastamento", 100, grupo: GrupoParametro.Construcao).Material("Material_Brise", "Alumínio pintado");
+                break;
+            case Plana.Fumaca:
+                b.Padrao("Motor", 1).Padrao("Sensor_Chuva", 1).Padrao("Resistencia_Fogo", 30)
+                 .Texto("Certificacao_Fumaca", "EN 12101-2", "Norma do exaustor natural de fumaça e calor (SHEV/AOV).")
+                 .Numero("Area_Aerodinamica", 0, "Área aerodinâmica útil (m²) informada pelo fabricante.");
+                break;
+            case Plana.JanelaTelhado:
+                b.Padrao("Moldura_Altura", 40).Padrao("Caixilho_Altura", 50).Padrao("Moldura_Face", 60).Padrao("Largura", 780).Padrao("Comprimento", 980);
                 break;
             case Plana.Deslizante:
                 b.SimNao("Trilhos", true).Comprimento("Trilho_Largura", 40, grupo: GrupoParametro.Construcao);
@@ -194,6 +203,7 @@ public static class Claraboias
         {
             case Plana.BasculanteSuperior:
             case Plana.Projetante:
+            case Plana.Fumaca:
                 b.Simbolo("Abertura", VistaSimbolo.Planta, Contorno.Em(xc0, yc0).Linha(xm, yc1).Linha(xc1, yc0));
                 Dobradicas(true, q.YB);
                 break;
@@ -206,6 +216,7 @@ public static class Claraboias
                 Dobradicas(false, q.XE);
                 break;
             case Plana.Pivo:
+            case Plana.JanelaTelhado:
                 b.Simbolo("Eixo do pivô", VistaSimbolo.Planta, Contorno.Em(xc0, ym).Linha(xc1, ym));
                 b.Simbolo("Abertura", VistaSimbolo.Planta, Contorno.Em(xc0, yc0).Linha(xm, ym).Linha(xc1, yc0));
                 b.Caixa("Pivô esquerdo", Eixo.Z, (q.XE, xc0), (b.Y(ym, "-Acessorio_Tamanho / 2"), b.Y(ym, "Acessorio_Tamanho / 2")), zDob, fer);
@@ -292,18 +303,29 @@ public static class Claraboias
 
     // ================================================================== lanternas
 
-    internal enum Lanterna { Linear, Retangular, Arco, Piramide, Exaustao }
+    internal enum Lanterna { Linear, Retangular, Arco, Piramide, Exaustao, Atrio2, Atrio4, Monitor }
 
     internal static ReceitaBuilder LanternaZenital(string id, string nome, string descricao, Lanterna tipo)
     {
-        var b = Base(id, nome, "Lanterna", descricao, tipo == Lanterna.Linear ? 1200 : 1500, tipo == Lanterna.Linear ? 6000 : 2400);
+        var (lg, cp) = tipo switch
+        {
+            Lanterna.Linear => (1200.0, 6000.0),
+            Lanterna.Atrio2 => (3000, 6000),
+            Lanterna.Atrio4 => (3000, 5000),
+            Lanterna.Monitor => (2000, 6000),
+            _ => (1500, 2400),
+        };
+        var comParedes = tipo is Lanterna.Retangular or Lanterna.Arco or Lanterna.Piramide or Lanterna.Exaustao or Lanterna.Monitor;
+        var b = Base(id, nome, tipo is Lanterna.Atrio2 or Lanterna.Atrio4 ? "Cobertura de átrio" : "Lanterna", descricao, lg, cp);
+        if (tipo is Lanterna.Atrio2 or Lanterna.Atrio4) b.Padrao("Divisoes_Y", 3).Padrao("Barra_Largura", 60).Padrao("Caixilho_Face", 80);
+        if (tipo == Lanterna.Monitor) b.Padrao("Moldura_Altura", 300);
         b.Comprimento("Altura_Telhado", 500, grupo: GrupoParametro.Dimensoes, coluna: true, descricao: "Altura da cobertura da lanterna.");
-        if (tipo != Lanterna.Linear) b.Comprimento("Parede_Altura", 500, grupo: GrupoParametro.Dimensoes, descricao: "Altura das paredes da lanterna.");
+        if (comParedes) b.Comprimento("Parede_Altura", 500, grupo: GrupoParametro.Dimensoes, descricao: "Altura das paredes da lanterna.");
         if (tipo == Lanterna.Piramide) b.Comprimento("Topo_Largura", 40, grupo: GrupoParametro.Construcao);
         if (tipo == Lanterna.Exaustao)
             b.Inteiro("Laminas_Exaustao", 6, 2, 15, "Lâminas de ventilação por lado.").Comprimento("Lamina_Espessura", 15, grupo: GrupoParametro.Construcao)
              .Comprimento("Lamina_Profundidade", 60, grupo: GrupoParametro.Construcao);
-        if (tipo is Lanterna.Linear or Lanterna.Retangular or Lanterna.Exaustao)
+        if (tipo is Lanterna.Linear or Lanterna.Retangular or Lanterna.Exaustao or Lanterna.Atrio2 or Lanterna.Monitor)
         {
             b.Comprimento("Inraio_Topo", 0, "Largura * Altura_Telhado / (Largura + 2 * sqrt(Largura ^ 2 / 4 + Altura_Telhado ^ 2))", GrupoParametro.Interno)
              .Numero("Escala_Topo", 0, grupo: GrupoParametro.Interno).Formula("Escala_Topo", "(Inraio_Topo - Caixilho_Face) / Inraio_Topo");
@@ -313,7 +335,7 @@ public static class Claraboias
         var estC = Est(SubcategoriaVetra.Estrutura, "Material_Caixilho");
         var estV = Est(SubcategoriaVetra.Vidro, "Material_Vidro");
         var zBase = q.ZM;
-        if (tipo != Lanterna.Linear)
+        if (comParedes)
         {
             var zw = b.Z(q.ZM, "Parede_Altura");
             var xv0 = b.X(q.XE, "Vidro_Espessura");
@@ -356,10 +378,13 @@ public static class Claraboias
             case Lanterna.Linear:
             case Lanterna.Retangular:
             case Lanterna.Exaustao:
+            case Lanterna.Atrio2:
+            case Lanterna.Monitor:
             {
+                var opaca = tipo is Lanterna.Exaustao or Lanterna.Monitor;
                 var tri = Contorno.Poligono((q.XE, zBase), (q.XD, zBase), (X0, zTop));
-                b.Extrusao(tipo == Lanterna.Exaustao ? "Cobertura" : "Cobertura de vidro", Eixo.Y, q.YA, q.YB, tri,
-                    tipo == Lanterna.Exaustao ? Est(SubcategoriaVetra.Estrutura, "Material_Estrutura") : estV);
+                b.Extrusao(opaca ? "Cobertura" : "Cobertura de vidro", Eixo.Y, q.YA, q.YB, tri,
+                    opaca ? Est(SubcategoriaVetra.Estrutura, "Material_Estrutura") : estV);
                 b.Caixa("Cumeeira", Eixo.Y, (b.X("-Barra_Largura / 2"), b.X("Barra_Largura / 2")), (q.YA, q.YB), (b.Z(zTop, "-Barra_Largura"), zTop), estC);
                 // oitões (pórticos triangulares) nas extremidades
                 var xi = b.X("Largura / 2 * Escala_Topo");
@@ -369,6 +394,27 @@ public static class Claraboias
                 foreach (var (n, y0, y1) in new[] { ("inicial", q.YA, b.Y(q.YA, "Caixilho_Face")), ("final", b.Y(q.YB, "-Caixilho_Face"), q.YB) })
                     b.Extrusao($"Oitão {n}", Eixo.Y, y0, y1, Contorno.Poligono((q.XE, zBase), (q.XD, zBase), (X0, zTop)), estC,
                         Contorno.Poligono((xin, zi0), (xi, zi0), (X0, zap)));
+                if (tipo == Lanterna.Atrio2)
+                {
+                    // pórticos intermediários (caibros) em quantidade paramétrica
+                    var dy = b.Dist(q.YA, q.YB);
+                    for (var i = 1; i <= 5; i++)
+                    {
+                        var y = b.Y(q.YA, Sub(Canonica($"({dy}) * {i} / (Divisoes_Y + 1)"), "Barra_Largura / 2"));
+                        b.Extrusao($"Pórtico intermediário {i}", Eixo.Y, y, b.Y(y, "Barra_Largura"), Contorno.Poligono((q.XE, zBase), (q.XD, zBase), (X0, zTop)),
+                            Est(SubcategoriaVetra.Estrutura, "Material_Caixilho", $"Divisoes_Y > {i - 1}"), Contorno.Poligono((xin, zi0), (xi, zi0), (X0, zap)));
+                    }
+                }
+                break;
+            }
+            case Lanterna.Atrio4:
+            {
+                var rx0 = b.X("-Barra_Largura / 2");
+                var rx1 = b.X("Barra_Largura / 2");
+                var ry0 = b.Y(q.YA, "Largura / 2");
+                var ry1 = b.Y(q.YB, "-Largura / 2");
+                b.Mistura("Cobertura de vidro de quatro águas", zBase, zTop, Contorno.Retangulo(q.XE, q.XD, q.YA, q.YB), Contorno.Retangulo(rx0, rx1, ry0, ry1), estV);
+                b.Caixa("Cumeeira", Eixo.Y, (rx0, rx1), (ry0, ry1), (b.Z(zTop, "-Barra_Largura"), zTop), estC);
                 break;
             }
             case Lanterna.Arco:
@@ -420,6 +466,9 @@ public static class Claraboias
             Lanterna.Retangular => "Retangular",
             Lanterna.Arco => "Em arco",
             Lanterna.Piramide => "Em pirâmide",
+            Lanterna.Atrio2 => "Cobertura de átrio de duas águas",
+            Lanterna.Atrio4 => "Cobertura de átrio de quatro águas",
+            Lanterna.Monitor => "Monitor de galpão (lanterna com laterais envidraçadas)",
             _ => "Lanterna de exaustão (ventilação natural)",
         });
         Tipos(b);
@@ -428,7 +477,7 @@ public static class Claraboias
 
     // ================================================================== domos e pirâmides
 
-    internal enum Domo { Circular, Eliptico, Poligonal }
+    internal enum Domo { Circular, Eliptico, Poligonal, Quadrado }
 
     internal static ReceitaBuilder DomoZenital(string id, string nome, string descricao, Domo tipo)
     {
@@ -441,6 +490,17 @@ public static class Claraboias
         var corte = (b.Z("-Corte_Prof"), b.Z("Corte_Topo"));
         switch (tipo)
         {
+            case Domo.Quadrado:
+            {
+                b.Comprimento("Aba_Espessura", 10, grupo: GrupoParametro.Construcao, descricao: "Espessura da aba (flange) do domo.");
+                var q = Planos(b);
+                MolduraRetangular(b, q);
+                var za = b.Z(q.ZM, "Aba_Espessura");
+                b.Caixa("Aba do domo", Eixo.Z, (q.XE, q.XD), (q.YA, q.YB), (q.ZM, za), estV);
+                Semiesfera(b, "Domo", Y0, za, "Largura / 2", estV);
+                b.Cobre("Domo de base quadrada");
+                break;
+            }
             case Domo.Circular:
             {
                 b.Extrusao("Moldura", Eixo.Z, Z0, zm, Circulo(b, "Largura / 2"), estM, Circulo(b, "Largura / 2 - Moldura_Face"));

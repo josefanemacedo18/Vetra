@@ -34,6 +34,12 @@ public sealed class App : IExternalApplication
         Adicionar(gerar, asm, "Cortina", "Parede\ncortina", typeof(Comandos.CmdCortina), Icones.Tipo.Cortina,
             "Gera painéis, janelas e portas para parede cortina.");
 
+        var vaos = app.CreateRibbonPanel(Aba, "Vãos");
+        Adicionar(vaos, asm, "Vaos", "Vãos", typeof(Comandos.CmdVaos), Icones.Tipo.Vao,
+            "Vãos sem folha: passagens (retangular, arco pleno, arco abatido, ogival), vãos de janela, óculo, nichos, passa-prato, grelha de ventilação, passagens de duto e tubulação, vãos em laje.");
+        Adicionar(vaos, asm, "Shaft", "Shaft", typeof(Comandos.CmdShaft), Icones.Tipo.Shaft,
+            "Cria um shaft nativo (retangular ou circular) atravessando lajes, forros e telhados entre dois níveis.");
+
         var catalogo = app.CreateRibbonPanel(Aba, "Catálogo");
         Adicionar(catalogo, asm, "Biblioteca", "Biblioteca", typeof(Comandos.CmdBiblioteca), Icones.Tipo.Biblioteca,
             "Todos os modelos do catálogo Vetra em uma única janela, com busca.");
@@ -49,11 +55,18 @@ public sealed class App : IExternalApplication
             "Testa todos os tipos da família selecionada (flexão) e confere a especificação.");
         Adicionar(ferramentas, asm, "Relatorio", "Relatório\nde tipos", typeof(Comandos.CmdRelatorio), Icones.Tipo.Relatorio,
             "Lista todas as famílias e tipos Vetra do projeto (CSV).");
+        Adicionar(ferramentas, asm, "Tabelas", "Tabelas", typeof(Comandos.CmdTabelas), Icones.Tipo.Tabelas,
+            "Cria quadros de portas, janelas/claraboias, vãos e painéis com os parâmetros Vetra (abertura, folhas, materiais, fogo, acústica, classificação).");
 
         var config = app.CreateRibbonPanel(Aba, "Configuração");
         Adicionar(config, asm, "Configurar", "Configurar", typeof(Comandos.CmdConfigurar), Icones.Tipo.Configurar,
             "Pastas de templates e de saída, templates específicos e opções de geração.");
         Adicionar(config, asm, "Sobre", "Sobre", typeof(Comandos.CmdSobre), Icones.Tipo.Sobre, "Versão e informações do Vetra.");
+        // monta o catálogo em segundo plano para a primeira janela abrir sem espera
+        System.Threading.Tasks.Task.Run(() =>
+        {
+            try { Vetra.Core.Catalogo.CatalogoVetra.Preparar(); } catch { /* erros aparecem ao abrir o gerador */ }
+        });
         return Result.Succeeded;
     }
 
@@ -74,7 +87,7 @@ public sealed class App : IExternalApplication
 /// <summary>Ícones vetoriais desenhados em tempo de execução (sem arquivos de imagem).</summary>
 public static class Icones
 {
-    public enum Tipo { Porta, Janela, Claraboia, Cortina, Biblioteca, Catalogo, Arquivo, Editar, Validar, Relatorio, Configurar, Sobre }
+    public enum Tipo { Porta, Janela, Claraboia, Cortina, Biblioteca, Catalogo, Arquivo, Editar, Validar, Relatorio, Configurar, Sobre, Vao, Shaft, Tabelas }
 
     public static BitmapSource Criar(Tipo tipo, int tamanho)
     {
@@ -145,6 +158,22 @@ public static class Icones
                 case Tipo.Relatorio:
                     dc.DrawRectangle(null, caneta, R(5, 4, 22, 25));
                     for (var i = 0; i < 4; i++) dc.DrawLine(fina, P(9, 10 + i * 5), P(23, 10 + i * 5));
+                    break;
+                case Tipo.Vao:
+                {
+                    var tr = new Pen(azul, Math.Max(1, 2 * s)) { DashStyle = DashStyles.Dash };
+                    dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(225, 220, 212)), null, R(3, 3, 26, 26));
+                    dc.DrawRectangle(Brushes.White, tr, R(10, 9, 12, 20));
+                    break;
+                }
+                case Tipo.Shaft:
+                    for (var i = 0; i < 3; i++) dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(225, 220, 212)), fina, R(3, 5 + i * 9, 26, 3));
+                    dc.DrawRectangle(Brushes.White, caneta, R(12, 3, 8, 27));
+                    break;
+                case Tipo.Tabelas:
+                    dc.DrawRectangle(null, caneta, R(4, 5, 24, 22));
+                    for (var i = 1; i < 4; i++) dc.DrawLine(fina, P(4, 5 + i * 5.5), P(28, 5 + i * 5.5));
+                    dc.DrawLine(fina, P(13, 5), P(13, 27));
                     break;
                 case Tipo.Configurar:
                     dc.DrawEllipse(null, new Pen(azul, 3 * s), P(16, 16), 8 * s, 8 * s);

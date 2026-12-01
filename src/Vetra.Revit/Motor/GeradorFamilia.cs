@@ -42,7 +42,8 @@ public sealed class GeradorFamilia
             log.Info($"Template: {template}");
             fam = _app.NewFamilyDocument(template) ?? throw new InvalidOperationException("O Revit não criou o documento de família.");
 
-            var ctx = new ContextoFamilia(fam, receita, log);
+            using var compart = CriarCompartilhados(log);
+            var ctx = new ContextoFamilia(fam, receita, log, _cfg, compart);
             ctx.Preparar();
             ctx.CriarParametros();
             ctx.CriarPlanos();
@@ -68,6 +69,20 @@ public sealed class GeradorFamilia
             log.Duracao = relogio.Elapsed;
         }
         return log;
+    }
+
+    private ParametrosCompartilhados? CriarCompartilhados(RegistroGeracao log)
+    {
+        if (!_cfg.ParametrosCompartilhados) return null;
+        try
+        {
+            return new ParametrosCompartilhados(_app);
+        }
+        catch (Exception ex)
+        {
+            log.Aviso("Parâmetros compartilhados indisponíveis; usando parâmetros de família: " + ex.Message);
+            return null;
+        }
     }
 
     private static void ApagarBackups(string caminho)

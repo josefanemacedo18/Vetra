@@ -1,9 +1,10 @@
 # Vetra — Ferramentas e funções do plugin
 
-Add-in para o Revit 2027 (.NET 10) que gera **famílias paramétricas reais** de portas, janelas, claraboias e componentes de parede cortina.
+Add-in para o Revit 2027 (.NET 10) que gera **famílias paramétricas reais** de portas, janelas, claraboias, componentes de parede cortina e vãos.
 
 - Catálogo de requisitos: [`catalogo.md`](catalogo.md)
 - Índice das receitas implementadas: [`receitas.md`](receitas.md)
+- Galeria com as miniaturas: [`galeria.md`](galeria.md)
 
 ---
 
@@ -32,16 +33,22 @@ Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
 ### Painel "Gerar"
 | Botão | Função |
 |---|---|
-| **Porta** | Gerador filtrado em portas (45 modelos) |
-| **Janela** | Gerador filtrado em janelas (47 modelos) |
-| **Claraboia** | Gerador filtrado em claraboias (28 modelos) |
-| **Parede cortina** | Painéis, janelas e portas de parede cortina (10 modelos) |
+| **Porta** | Gerador filtrado em portas (59 modelos) |
+| **Janela** | Gerador filtrado em janelas (64 modelos) |
+| **Claraboia** | Gerador filtrado em claraboias (35 modelos) |
+| **Parede cortina** | Painéis, janelas e portas de parede cortina (18 modelos) |
+
+### Painel "Vãos"
+| Botão | Função |
+|---|---|
+| **Vãos** | Passagens, vãos de janela, óculo, nichos, passa-prato, grelha, passagens de duto e tubulação, vãos em laje (15 modelos) |
+| **Shaft** | Shaft nativo multipavimento (retangular ou circular) entre dois níveis |
 
 ### Painel "Catálogo"
 | Botão | Função |
 |---|---|
-| **Biblioteca** | Todos os modelos, com busca por nome, grupo ou código |
-| **Gerar catálogo** | Gera as 130 famílias com os tipos padrão (opcionalmente carrega no projeto) |
+| **Biblioteca** | Todos os modelos, com busca e filtros |
+| **Gerar catálogo** | Gera as 191 famílias com os tipos padrão (opcionalmente carrega no projeto) |
 | **De arquivo JSON** | Gera a partir de uma ou várias especificações JSON |
 
 ### Painel "Ferramentas"
@@ -50,15 +57,17 @@ Especificação (JSON) → Receita (núcleo) → Validador (todos os tipos)
 | **Editar família** | Lê a especificação gravada na família selecionada, reabre o gerador e regenera no lugar |
 | **Validar família** | Abre a família selecionada, testa a flexão de todos os tipos e confere a especificação |
 | **Relatório de tipos** | CSV com todas as famílias e tipos Vetra do projeto e a quantidade de instâncias |
+| **Tabelas** | Quadros de portas, janelas/claraboias, vãos e painéis com os parâmetros compartilhados do Vetra |
 
 ### Painel "Configuração"
 | Botão | Função |
 |---|---|
-| **Configurar** | Pasta de templates, pasta de saída, carregar no projeto, testar tipos, template específico por modelo |
+| **Configurar** | Pasta de templates, pasta de saída, carregar no projeto, testar tipos, template específico por modelo, idioma e prefixo dos parâmetros, parâmetros compartilhados, unidade da interface |
 | **Sobre** | Versão e quantidade de modelos por categoria |
 
 ### Janela do gerador
-- Lista do catálogo com filtro por categoria e busca.
+- Lista do catálogo com filtro por categoria, busca por palavras (nome, código, etiquetas como "bay window", "PCF", "camarão") e filtros por movimento, número de folhas, material, uso, recurso e faixa de largura.
+- Pré-visualização vetorial: elevação vista do lado interno e planta em corte (portas a 1,20 m, janelas a meia altura), atualizada com os valores editados e com o tipo selecionado.
 - Aba **Parâmetros**: todos os parâmetros editáveis, com unidade, grupo e descrição.
 - Aba **Tipos**: tabela de tipos (adicionar, remover, adicionar coluna, importar e exportar CSV).
 - **Validar**: confere todas as fórmulas, cotas e perfis em todos os tipos antes de gerar.
@@ -136,7 +145,15 @@ Cada plano, forma e símbolo é criado em uma transação própria. Se o travame
 
 ---
 
-## 6. Regras de validação (núcleo)
+## 6. BIM, tabelas, idioma e unidades
+
+- **Classificação**: `Classificacao_OmniClass` (portas 23-17 11 00, janelas 23-17 13 00, claraboias 23-17 17 00), `Codigo_Uniformat` (C1020 portas internas, B2030 externas, B2020 janelas e parede cortina, B3020 claraboias; também gravado no código de montagem nativo) e `Classificacao_NBR15965` para o código adotado pelo escritório.
+- **Identidade nativa**: descrição, fabricante, modelo, URL e resistência ao fogo são preenchidos nos parâmetros do Revit.
+- **Parâmetros compartilhados**: dados, identificação, materiais e colunas de tipo são compartilhados, com GUID derivado do nome e do tipo de dado (iguais em qualquer máquina). Isso permite tabelas e etiquetas com `Tipo_Abertura`, `Numero_Folhas`, materiais, vidro, fogo, acústica e transmitância.
+- **Idioma e prefixo**: os nomes podem ser criados em português (padrão) ou inglês, com prefixo opcional (ex.: `VT_`). As fórmulas são traduzidas automaticamente.
+- **Unidades**: a interface aceita mm, cm, m ou polegadas; o núcleo trabalha sempre em milímetros.
+
+## 7. Regras de validação (núcleo)
 
 - Fórmulas só com funções nativas do Revit e sem números decimais (o separador decimal varia com o idioma).
 - Unidades coerentes: comprimento com comprimento, condições sim/não, `sqrt` de área etc.
@@ -148,7 +165,7 @@ Cada plano, forma e símbolo é criado em uma transação própria. Se o travame
 
 ---
 
-## 7. Decisões tomadas
+## 8. Decisões tomadas
 
 - **.NET**: o Revit 2027 usa `net10.0-windows`.
 - **Parede cortina**: incluída como componentes (painéis, janelas, portas). O sistema de parede cortina continua sendo o nativo do Revit.

@@ -83,6 +83,10 @@ public sealed class JanelaConfiguracao : Window
     private readonly TextBox _saida = new() { MinWidth = 420 };
     private readonly CheckBox _carregar = new() { Content = "Carregar no projeto após gerar" };
     private readonly CheckBox _testar = new() { Content = "Testar todos os tipos (flexionar) antes de salvar" };
+    private readonly CheckBox _compartilhados = new() { Content = "Criar dados, materiais e identificação como parâmetros compartilhados (para tabelas e etiquetas)" };
+    private readonly ComboBox _idioma = new() { Width = 160 };
+    private readonly TextBox _prefixo = new() { Width = 100 };
+    private readonly ComboBox _unidade = new() { Width = 100 };
     private readonly System.Collections.Generic.Dictionary<ModeloFamilia, TextBox> _arquivos = new();
 
     public JanelaConfiguracao(ConfiguracaoVetra cfg)
@@ -96,12 +100,29 @@ public sealed class JanelaConfiguracao : Window
         _saida.Text = cfg.PastaSaida;
         _carregar.IsChecked = cfg.CarregarNoProjeto;
         _testar.IsChecked = cfg.TestarTipos;
+        _compartilhados.IsChecked = cfg.ParametrosCompartilhados;
+        _idioma.Items.Add("Português");
+        _idioma.Items.Add("English");
+        _idioma.SelectedIndex = cfg.Idioma == Vetra.Core.IdiomaParametros.Ingles ? 1 : 0;
+        _prefixo.Text = cfg.Prefixo;
+        foreach (var u in new[] { "mm", "cm", "m", "pol" }) _unidade.Items.Add(u);
+        _unidade.SelectedItem = cfg.Unidade;
+        if (_unidade.SelectedIndex < 0) _unidade.SelectedIndex = 0;
 
         var p = new StackPanel { Margin = new Thickness(14) };
         p.Children.Add(Linha("Pasta de templates (.rft):", _templates, pasta: true));
         p.Children.Add(Linha("Pasta de saída das famílias:", _saida, pasta: true));
         p.Children.Add(_carregar);
         p.Children.Add(_testar);
+        p.Children.Add(_compartilhados);
+        var linha = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
+        linha.Children.Add(new TextBlock { Text = "Nomes dos parâmetros:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
+        linha.Children.Add(_idioma);
+        linha.Children.Add(new TextBlock { Text = "  Prefixo:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
+        linha.Children.Add(_prefixo);
+        linha.Children.Add(new TextBlock { Text = "  Unidade na interface:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
+        linha.Children.Add(_unidade);
+        p.Children.Add(linha);
         p.Children.Add(new TextBlock
         {
             Text = "Templates específicos (opcional — deixe vazio para busca automática em português ou inglês):",
@@ -125,6 +146,7 @@ public sealed class JanelaConfiguracao : Window
         ModeloFamilia.Janela => "Janela",
         ModeloFamilia.BaseadaEmFace => "Baseada em face (claraboias)",
         ModeloFamilia.PainelCortina => "Painel de parede cortina",
+        ModeloFamilia.BaseadaEmParede => "Baseada em parede (nichos, tubulação)",
         _ => "Porta de parede cortina",
     };
 
@@ -163,6 +185,10 @@ public sealed class JanelaConfiguracao : Window
         _cfg.PastaSaida = _saida.Text.Trim();
         _cfg.CarregarNoProjeto = _carregar.IsChecked == true;
         _cfg.TestarTipos = _testar.IsChecked == true;
+        _cfg.ParametrosCompartilhados = _compartilhados.IsChecked == true;
+        _cfg.Idioma = _idioma.SelectedIndex == 1 ? Vetra.Core.IdiomaParametros.Ingles : Vetra.Core.IdiomaParametros.Portugues;
+        _cfg.Prefixo = new string(_prefixo.Text.Trim().Where(c => char.IsLetterOrDigit(c) || c == '_').ToArray());
+        _cfg.Unidade = _unidade.SelectedItem as string ?? "mm";
         _cfg.Templates = _arquivos.Where(kv => kv.Value.Text.Trim().Length > 0).ToDictionary(kv => kv.Key.ToString(), kv => kv.Value.Text.Trim());
         _cfg.Salvar();
         DialogResult = true;

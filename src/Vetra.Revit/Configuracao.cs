@@ -17,6 +17,19 @@ public sealed class ConfiguracaoVetra
     public bool TestarTipos { get; set; } = true;
     /// <summary>Arquivo .rft escolhido manualmente para cada modelo (sobrepõe a busca automática).</summary>
     public Dictionary<string, string> Templates { get; set; } = new();
+    /// <summary>Idioma dos nomes de parâmetros criados nas famílias.</summary>
+    public Vetra.Core.IdiomaParametros Idioma { get; set; } = Vetra.Core.IdiomaParametros.Portugues;
+    /// <summary>Prefixo opcional dos parâmetros (ex.: "VT_").</summary>
+    public string Prefixo { get; set; } = "";
+    /// <summary>Cria dados, materiais e identificação como parâmetros compartilhados (aparecem em tabelas e etiquetas).</summary>
+    public bool ParametrosCompartilhados { get; set; } = true;
+    /// <summary>Unidade de comprimento exibida na interface: mm, cm, m ou pol.</summary>
+    public string Unidade { get; set; } = "mm";
+
+    public double FatorUnidade => Unidade switch { "cm" => 10, "m" => 1000, "pol" => 25.4, _ => 1 };
+
+    /// <summary>Nome do parâmetro no Revit conforme idioma e prefixo.</summary>
+    public string NomeParametro(string nome) => Vetra.Core.Traducao.Nome(nome, Idioma, Prefixo);
 
     public static string Pasta => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vetra");
     public static string Arquivo => Path.Combine(Pasta, "config.json");
@@ -56,6 +69,11 @@ public static class ResolvedorTemplate
         },
         [ModeloFamilia.PainelCortina] = new[] { "Metric Curtain Wall Panel.rft", "Curtain Wall Panel.rft", "Painel de parede cortina métrico.rft" },
         [ModeloFamilia.PortaCortina] = new[] { "Metric Door - Curtain Wall.rft", "Door - Curtain Wall.rft", "Porta métrica - Parede cortina.rft" },
+        [ModeloFamilia.BaseadaEmParede] = new[]
+        {
+            "Metric Generic Model wall based.rft", "Generic Model wall based.rft", "Modelo genérico métrico baseado em parede.rft",
+            "Modelo genérico baseado em parede.rft",
+        },
     };
 
     public static string Resolver(ConfiguracaoVetra cfg, string pastaPadrao, ModeloFamilia modelo)
@@ -99,6 +117,7 @@ public static class ResolvedorTemplate
                 ModeloFamilia.BaseadaEmFace => Contem(a.Nome, "face based", "baseado em face", "baseada em face") && Contem(a.Nome, "generic", "generico"),
                 ModeloFamilia.PainelCortina => Contem(a.Nome, "curtain wall panel", "painel de parede cortina", "painel cortina"),
                 ModeloFamilia.PortaCortina => Contem(a.Nome, "door", "porta") && Contem(a.Nome, "curtain", "cortina"),
+                ModeloFamilia.BaseadaEmParede => Contem(a.Nome, "wall based", "baseado em parede", "baseada em parede") && Contem(a.Nome, "generic", "generico"),
                 _ => false,
             })
             .OrderByDescending(a => Contem(a.Nome, "metric", "metrico", "metrica"))

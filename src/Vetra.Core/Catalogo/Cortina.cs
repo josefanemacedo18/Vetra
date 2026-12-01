@@ -12,7 +12,7 @@ public static class Cortina
 {
     private const string Z0 = Receita.OrigemZ;
 
-    private static ReceitaBuilder BasePainel(string id, string nome, string descricao)
+    internal static ReceitaBuilder BasePainel(string id, string nome, string descricao)
     {
         var b = new ReceitaBuilder(id, nome, CategoriaVetra.Cortina, ModeloFamilia.PainelCortina, "Painel de parede cortina", descricao);
         b.Comprimento("Largura", 1200, embutido: Embutido.Largura, instancia: true, min: 100, descricao: "Largura do painel (definida pela grade).")
@@ -29,16 +29,17 @@ public static class Cortina
          .Texto("Tipo_Vidro", "Laminado 5+5")
          .Texto("Fabricante", "")
          .Texto("Modelo", "");
+        b.DadosBim("", Comuns.UniJanelasExternas);
         return b;
     }
 
-    private static (RetXZ R, string Ya, string Yb) Planos(ReceitaBuilder b, string espessura)
+    internal static (RetXZ R, string Ya, string Yb) Planos(ReceitaBuilder b, string espessura)
     {
         var r = new RetXZ(b.X("-Largura / 2"), b.X("Largura / 2"), Z0, b.Z("Altura"));
         return (r, b.Y($"-{espessura} / 2"), b.Y($"{espessura} / 2"));
     }
 
-    private static Receita Painel(string id, string nome, string descricao, Action<ReceitaBuilder, RetXZ> corpo, params string[] cobre)
+    internal static Receita Painel(string id, string nome, string descricao, Action<ReceitaBuilder, RetXZ> corpo, params string[] cobre)
     {
         var b = BasePainel(id, nome, descricao);
         var (r, _, _) = Planos(b, "Quadro_Prof");
@@ -48,7 +49,7 @@ public static class Cortina
     }
 
     /// <summary>Remove tipos que variam Largura/Altura (parâmetros de relatório não podem ser fixados por tipo).</summary>
-    private static Receita SomenteTipoPadrao(ReceitaBuilder b)
+    internal static Receita SomenteTipoPadrao(ReceitaBuilder b)
     {
         b.Receita.Tipos.Clear();
         b.Tipo("Padrão");
@@ -91,7 +92,8 @@ public static class Cortina
             .Cobre("Painel de fachada cortina (curtain wall)"));
         yield return SomenteTipoPadrao(Janelas.JanelaPaineis("COR-JAN-COR", "Vetra Janela de Correr para Cortina", "Janela em parede cortina",
             "Painel de parede cortina com duas folhas de correr.", Janelas.Modo.Correr,
-            new[] { new Janelas.Painel(TipoFolha.Correr, Trilho: 1), new Janelas.Painel(TipoFolha.Correr, Trilho: 0) }, ModeloFamilia.PainelCortina));
+            new[] { new Janelas.Painel(TipoFolha.Correr, Trilho: 1), new Janelas.Painel(TipoFolha.Correr, Trilho: 0) }, ModeloFamilia.PainelCortina)
+            .Cobre("Janelas de painel: maxim-ar, correr, giro e fixa"));
         yield return SomenteTipoPadrao(Janelas.JanelaPaineis("COR-JAN-GIR", "Vetra Janela de Giro para Cortina", "Janela em parede cortina",
             "Painel de parede cortina com folha de giro.", Janelas.Modo.Montantes, new[] { new Janelas.Painel(TipoFolha.Giro) }, ModeloFamilia.PainelCortina));
         yield return SomenteTipoPadrao(Janelas.JanelaPaineis("COR-JAN-FIX", "Vetra Janela Fixa para Cortina", "Janela em parede cortina",
@@ -106,6 +108,7 @@ public static class Cortina
         yield return SomenteTipoPadrao(Portas.PortaGiro("COR-POR-2", "Vetra Porta para Cortina 2 Folhas", "Porta em parede cortina",
             "Porta de vidro de duas folhas para parede cortina.", 2, modelo: ModeloFamilia.PortaCortina,
             ajustes: b => b.Padrao("Tipo_Folha", 4).Padrao("Guarnicao", 0).PadraoTexto("Material_Folha", "Alumínio anodizado")
-                .PadraoTexto("Material_Batente", "Alumínio anodizado").PadraoTexto("Uso", "Externa")));
+                .PadraoTexto("Material_Batente", "Alumínio anodizado").PadraoTexto("Uso", "Externa"))
+            .Cobre("Portas de painel: 1 e 2 folhas"));
     }
 }

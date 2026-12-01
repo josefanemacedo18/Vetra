@@ -1,6 +1,7 @@
 # Catálogo completo de esquadrias — Vetra
 
-Este documento lista **todos os tipos, variantes e modelos** de portas, janelas e claraboias que o Vetra deve cobrir. Cada item é uma **família** paramétrica (tipo de abertura) com **variantes** (parâmetros de tipo: folhas, lado, forma, divisões etc.).
+Este documento lista **todos os tipos, variantes e modelos** de portas, janelas, claraboias, componentes de parede cortina e vãos que o Vetra cobre.
+A versão 1.1 incorporou modelos levantados em catálogos de fabricantes, guias técnicos e normas (ver as fontes no fim do documento). Cada item é uma **família** paramétrica (tipo de abertura) com **variantes** (parâmetros de tipo: folhas, lado, forma, divisões etc.).
 
 Categorias no Revit:
 - Portas → `Doors`
@@ -89,6 +90,23 @@ Categorias no Revit:
 - Vidro
 - Fibra de vidro
 - Ferro (portões)
+
+### 1.14 Novos modelos de portas
+- Porta camarão (2 folhas dobráveis para um lado)
+- Porta camarão (4 folhas, abertura central)
+- Folha palheta (semi-ventilada)
+- Folha lambril (réguas horizontais)
+- Folha ripada (réguas verticais)
+- Folha meio vidro
+- Porta holandesa (meia-porta)
+- Porta com painel lateral fixo (1 lado)
+- Porta com painéis laterais fixos (2 lados)
+- Porta corta-fogo (PCF) 1 e 2 folhas
+- Porta acústica
+- Porta celeiro (barn door) 1 e 2 folhas
+- Porta elevar e correr (lift and slide)
+- Porta de correr empilhável (multi-slide)
+- Alçapão de piso e de forro (acesso técnico)
 
 ---
 
@@ -189,6 +207,26 @@ Categorias no Revit:
 - Ferro
 - Fibra de vidro
 
+### 2.17 Novos modelos de janelas
+- Bay window 30°
+- Bay window 45°
+- Box bay 90° (janela de jardim)
+- Bow window (painéis em curva)
+- Palladiana (central em arco + laterais)
+- Rosácea (circular com raios)
+- Lanceta (alta e estreita, ogival)
+- Sobrancelha (eyebrow)
+- Clerestório (faixa alta)
+- Janela de saída de emergência (egress)
+- 6 folhas (2 fixas + 4 de correr)
+- Janela integrada (giro + persiana)
+- Maxim-ar múltipla (3 folhas)
+- Maxim-ar sobreposta (2 folhas na vertical)
+- Fixa com basculante
+- Janela dobrável (bifold / camarão)
+- Envidraçamento de sacada (cortina de vidro)
+- Guarda-corpo de vidro (balcão francês)
+
 ---
 
 ## 3. Claraboias
@@ -271,43 +309,127 @@ Categorias no Revit:
 - Acrílico
 - Estrutura em alumínio, aço ou PVC
 
+### 3.16 Novos modelos de claraboias
+- Escotilha de acesso ao telhado (roof hatch)
+- Exaustor de fumaça e calor (SHEV / AOV)
+- Cobertura de átrio de duas águas
+- Cobertura de átrio de quatro águas
+- Monitor de galpão (lanterna com laterais envidraçadas)
+- Domo de base quadrada
+- Janela de telhado de pivô central (roof window)
+
 ---
 
-## 4. Atributos transversais (valem para todas as famílias)
+## 4. Parede cortina
 
-### 4.1 Dimensões
+- Painel de fachada cortina (curtain wall)
+- Painel spandrel
+- Painel shadow box
+- Painel com brise
+- Janelas de painel: maxim-ar, correr, giro e fixa
+- Janela basculante para parede cortina
+- Janela oscilo-batente para parede cortina
+- Portas de painel: 1 e 2 folhas
+- Porta de correr para parede cortina
+- Porta pivotante para parede cortina
+- Porta automática para parede cortina
+
+---
+
+## 5. Vãos
+
+### 5.1 Vãos de passagem
+- Passagem retangular
+- Passagem em arco pleno
+- Passagem em arco abatido
+- Passagem ogival
+
+### 5.2 Vãos de janela
+- Vão de janela retangular
+- Vão de janela em arco
+- Óculo (vão circular)
+
+### 5.3 Nichos
+- Nicho retangular
+- Nicho em arco
+
+### 5.4 Vãos de serviço e instalações
+- Passa-prato (vão de serviço com bancada)
+- Grelha de ventilação permanente
+- Passagem de duto retangular
+- Passagem de tubulação circular
+
+### 5.5 Vãos em laje, forro e telhado
+- Vão retangular em laje, forro ou telhado
+- Vão circular em laje, forro ou telhado
+- Shaft vertical multipavimento (comando Vetra › Shaft)
+
+### 5.6 Verga e contraverga
+- Verga sobre o vão (transpasse paramétrico)
+- Contraverga sob o vão
+
+---
+
+## 6. Atributos transversais (valem para todas as famílias)
+
+### 6.1 Dimensões
 - Largura, altura, peitoril (janelas) e espessura de parede
 - Rough opening (vão de alvenaria)
 - Espessura de moldura, batente e caixilho
 - Espessura de vidro
 
-### 4.2 Estrutura
+### 6.2 Estrutura
 - Número de folhas
 - Número de divisões
 - Ângulo de abertura
 - Inclinação (claraboias)
 - Offset e posição na parede ou no telhado
 
-### 4.3 Vidro
+### 6.3 Vidro
 - Simples, duplo (IGU), triplo, laminado, temperado
 - Low-E, controle solar, colorido, fosco ou jateado
 - Aramado e resistente ao fogo
 
-### 4.4 Desempenho
+### 6.4 Desempenho
 - Corta-fogo: 30, 60 e 90 minutos
 - Acústico (Rw)
 - Térmico (U)
 - Segurança (antiintrusão, antivandalismo)
 - Estanqueidade
 
-### 4.5 Ferragens e acessórios
+### 6.5 Ferragens e acessórios
 - Dobradiças, fechaduras, puxadores, barras antipânico
 - Motores e sensores
 - Persianas e brises
 
 ---
 
-## 5. Decisões
+### 6.6 Dados BIM
+- Classificação OmniClass (tabela 23), UNIFORMAT II e campo para ABNT NBR 15965
+- Fabricante, modelo, código e URL do produto
+- Parâmetros compartilhados com GUID estável (tabelas e etiquetas)
+
+---
+
+## 7. Decisões
 
 - **Painel de fachada cortina (curtain wall):** incluído. O Vetra gera os componentes (painéis de vidro, cego, com divisões e veneziana; janelas e portas de painel). O sistema de parede cortina em si continua sendo o nativo do Revit.
 - **Guarda-corpo e grade de proteção:** incluídos como acessórios de janelas e portas (parâmetros de visibilidade), não como famílias independentes.
+
+---
+
+## Fontes da pesquisa (versão 1.1)
+
+- Porta camarão: [AECweb](https://www.aecweb.com.br/produto/porta-camarao/118719), [Telhanorte](https://www.telhanorte.com.br/portas-e-janelas/portas/porta-camarao)
+- Porta palheta e lambril: [Telhanorte — porta palheta](https://www.telhanorte.com.br/porta-palheta-lado-de-abertura-esquerdo-de-aluminio-ecosul-esquadrisul-alt-210cm-x-comp-0-80cm-aluminio-branco-1641220/p)
+- Tipologias brasileiras: [Sienge](https://www.sienge.com.br/blog/tipos-de-esquadrias/), [Guia de Esquadrias CBIC 2017](https://cbic.org.br/wp-content/uploads/2017/11/Guia_de_Esquadrias_para_Edificacoes_2017.pdf), [Sapa Linha Luna](https://www.aecweb.com.br/produto/linha-luna/29664)
+- Maxim-ar (projetante-deslizante): [Target — NBR 10821](https://www.normas.com.br/visualizar/genius-faq/5853/conforme-nbr10821-1-de-02-2017-o-que-e-uma-esquadria-projetante-deslizante-maxim-ar)
+- Bay e bow windows: [Pella](https://www.pella.com/ideas/windows/bay-windows/), [Milgard](https://milgard.com/blog/bow-window-vs-bay-window), [Andersen](https://www.andersenwindows.com/ideas-and-inspiration/blog/tips/bay-and-bow-windows)
+- Tipos de janela (jalousie, clerestório, palladiana, lanceta, eyebrow, egress): [Designing Buildings](https://www.designingbuildings.co.uk/wiki/Types_of_window), [Wikipedia](https://Www.wikipedia.org/wiki/Window)
+- Tipos de porta (holandesa, celeiro, elevar e correr, empilhável, embutida): [Bob Vila](https://bobvila.com/articles/types-of-doors), [Angi](https://www.angi.com/articles/types-of-sliding-doors.htm)
+- Envidraçamento de sacada: [Hydro — Mirante](https://www.hydro.com:443/globalassets/08-about-hydro/hydro-worldwide/brasil/extrudados/materiais-tecnicos/catalogo_mirante-r04.pdf), [Technal Easy Slide](https://technal.com/globalassets/upload/technal-portugal/documentos/easy-slide/easy-slide_catalogo-conc_d041.005_jul-2015.pdf)
+- Escotilhas, exaustores de fumaça e átrios: [VELUX Commercial](https://commercial.velux.co.uk/products/additional-products/smoke-and-natural-ventilation), [Brett Martin Mardome](https://www.brettmartin.com/daylight-systems/our-products/product/mardome-smoke-vent), [NBS Source](https://source.thenbs.com/manufacturer/lamilux-rooflights-ltd/218stp6ukD7kYgZnGHiNi6/products)
+- Parede cortina (spandrel, shadow box): [WBDG](https://wbdg.org/node/396), [Construction Specifier](https://www.constructionspecifier.com/glass-spandrels-and-shadow-boxes-design-and-construction-considerations/print)
+- Vãos e aberturas no Revit: [Autodesk — openings](https://help.autodesk.com/cloudhelp/2022/ENU/RevitLT-ArchDes/files/GUID-EDD89181-EC92-4191-8E53-BC7881826F73.htm), [Fórum Autodesk — nicho](https://forums.autodesk.com/t5/revit-architecture-forum/wall-niche-family/m-p/9564112), [Sienge — shaft](https://www.sienge.com.br/blog/o-que-e-shaft-e-como-e-utilizado/)
+- Verga e contraverga: [Sienge](https://sienge.com.br/blog/vergas-contravergas-cinta-de-amarracao/), [SINAPI](https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-VERGAS-CONTRAVERGAS-E-FIXACAO-DE-ALVENARIA.pdf)
+- Classificação: [OmniClass tabela 23 (NIBS)](https://www.nibs.org/files/pdfs/nbimsv3/NBIMS-US_V3_2.4.4.6_Omniclass_Table_23_Products.pdf), [UNIFORMAT II (NIST)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication841.pdf), [NBR 15965 (CBIC)](https://cbic.org.br/wp-content/uploads/2024/08/240826-cbic-apresentacao-do-sistema-15965-joao-gaspar-1.pdf)
