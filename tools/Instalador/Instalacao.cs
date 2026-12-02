@@ -120,12 +120,14 @@ internal static class Instalacao
             foreach (var (nome, abrir) in Carga())
             {
                 var arq = Path.Combine(destino, nome);
+                PermitirEscrita(arq);
                 using var origem = abrir();
                 using var saida = File.Create(arq);
                 origem.CopyTo(saida);
             }
             // símbolos de depuração antigos (versões instaladas pelo script de desenvolvedor) não servem mais
             foreach (var pdb in Directory.GetFiles(destino, "*.pdb")) TentarApagar(pdb);
+            PermitirEscrita(Path.Combine(addins, "Vetra.addin"));
             using (var m = Manifesto())
             using (var f = File.Create(Path.Combine(addins, "Vetra.addin")))
                 m.CopyTo(f);
@@ -137,7 +139,15 @@ internal static class Instalacao
         Directory.CreateDirectory(pastaInst);
         var exe = Path.Combine(pastaInst, "VetraSetup.exe");
         var atual = Assembly.GetExecutingAssembly().Location;
-        if (!string.Equals(Path.GetFullPath(atual), Path.GetFullPath(exe), StringComparison.OrdinalIgnoreCase)) File.Copy(atual, exe, true);
+        if (!string.Equals(Path.GetFullPath(atual), Path.GetFullPath(exe), StringComparison.OrdinalIgnoreCase))
+        {
+            // a cópia serve só para desinstalar pelo Windows: se não puder ser trocada, o plugin continua instalado
+            if (!CopiarInstalador(atual, exe, log))
+            {
+                exe = atual;
+                log("Aviso: a cópia do instalador para desinstalação não pôde ser atualizada; o registro aponta para este arquivo. O plugin foi instalado normalmente.");
+            }
+        }
 
         var hive = todos ? Registry.LocalMachine : Registry.CurrentUser;
         using (var k = hive.CreateSubKey(ChaveDesinstalar))
@@ -169,7 +179,7 @@ internal static class Instalacao
             var dados = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vetra");
             if (Directory.Exists(dados))
             {
-                Directory.Delete(dados, true);
+                ApagarPasta(dados);
                 log("Configurações, biblioteca de esquadrias e parâmetros compartilhados do Vetra removidos.");
             }
         }
@@ -185,8 +195,12 @@ internal static class Instalacao
             var addins = PastaAddins(todos, versao);
             var manifesto = Path.Combine(addins, "Vetra.addin");
             var pasta = Path.Combine(addins, "Vetra");
-            if (File.Exists(manifesto)) File.Delete(manifesto);
-            if (Directory.Exists(pasta)) Directory.Delete(pasta, true);
+            if (File.Exists(manifesto))
+            {
+                PermitirEscrita(manifesto);
+                File.Delete(manifesto);
+            }
+            if (Directory.Exists(pasta)) ApagarPasta(pasta);
             log($"Revit {versao}: plugin removido de {addins}");
         }
         if (!removerRegistro) return;
@@ -219,8 +233,65 @@ internal static class Instalacao
         }
     }
 
+    /// <summary>Apaga a pasta inteira, inclusive arquivos marcados como somente leitura.</summary>
+    private static void ApagarPasta(string pasta)
+    {
+        foreach (var arq in Directory.GetFiles(pasta, "*", SearchOption.AllDirectories)) PermitirEscrita(arq);
+        Directory.Delete(pasta, true);
+    }
+
+    /// <summary>Tira o atributo somente leitura (arquivos extraídos de .zip ou copiados de mídia podem vir assim).</summary>
+    private static void PermitirEscrita(string arq)
+    {
+        try
+        {
+            if (File.Exists(arq) && (File.GetAttributes(arq) & FileAttributes.ReadOnly) != 0)
+                File.SetAttributes(arq, File.GetAttributes(arq) & ~FileAttributes.ReadOnly);
+        }
+        catch
+        {
+            // sem permissão para mudar atributos: a cópia informa o erro
+        }
+    }
+
+    /// <summary>
+    /// Copia o instalador para a pasta de desinstalação. Se a cópia antiga estiver somente leitura, em uso (aberta por
+    /// outra janela do instalador) ou bloqueada pelo antivírus, ela é renomeada (o Windows permite renomear um .exe em
+    /// execução) e a nova é gravada no lugar. Retorna false se mesmo assim não der.
+    /// </summary>
+    private static bool CopiarInstalador(string origem, string destino, Action<string> log)
+    {
+        var pasta = Path.GetDirectoryName(destino)!;
+        foreach (var velho in Directory.GetFiles(pasta, "VetraSetup.antigo-*.exe")) TentarApagar(velho);
+        try
+        {
+            PermitirEscrita(destino);
+            File.Copy(origem, destino, true);
+            PermitirEscrita(destino);
+            return true;
+        }
+        catch (Exception e1) when (e1 is UnauthorizedAccessException or IOException)
+        {
+            try
+            {
+                var antigo = Path.Combine(pasta, $"VetraSetup.antigo-{DateTime.Now:yyyyMMddHHmmss}.exe");
+                File.Move(destino, antigo);
+                File.Copy(origem, destino, true);
+                PermitirEscrita(destino);
+                TentarApagar(antigo);
+                return true;
+            }
+            catch (Exception e2)
+            {
+                log($"Cópia do instalador em {destino}: {e1.Message} / {e2.Message}");
+                return false;
+            }
+        }
+    }
+
     private static void TentarApagar(string arq)
     {
+        PermitirEscrita(arq);
         try { File.Delete(arq); }
         catch { /* em uso ou sem permissão */ }
     }

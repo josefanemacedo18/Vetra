@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.4.2
+
+### Instalador
+- Ao atualizar, aparecia "O acesso ao caminho ...\\AppData\\Local\\Vetra\\Instalador\\VetraSetup.exe foi negado" e a atualização parava. A cópia do instalador usada para desinstalar pelo Windows podia estar somente leitura ou em uso. Agora o atributo é retirado; se o arquivo estiver em uso, ele é renomeado e substituído; e, se mesmo assim não der, a atualização termina normalmente e o registro aponta para o instalador atual.
+- Arquivos do plugin e pastas marcados como somente leitura também são substituídos e apagados (atualizar e desinstalar).
+
 ## 1.4.1
 
 ### Correções

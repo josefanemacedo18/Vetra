@@ -2,7 +2,7 @@
 
 > Arquivo gerado por `dotnet run --project tools/GerarDoc`. Não edite à mão.
 
-Versão do catálogo: **1.4.1** — **327 famílias paramétricas**.
+Versão do catálogo: **1.4.2** — **327 famílias paramétricas**.
 
 | Categoria | Famílias | Formas | Planos de referência | Tipos |
 |---|---|---|---|---|
