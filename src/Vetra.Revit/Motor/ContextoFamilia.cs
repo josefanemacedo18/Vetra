@@ -442,7 +442,7 @@ internal sealed class ContextoFamilia
     /// <summary>Preenche os parâmetros de identidade nativos do Revit (descrição, fabricante, modelo, URL, código de montagem, resistência ao fogo).</summary>
     private void DefinirIdentidade(TipoFamilia? tipo)
     {
-        string Txt(string n) => _r.Parametro(n)?.PadraoTexto ?? "";
+        string Txt(string n) => _r.Parametro(n)?.PadraoTexto ?? (_r.TextosFixos.TryGetValue(n, out var t) ? t : "");
         void Def(BuiltInParameter bip, string valor)
         {
             if (string.IsNullOrWhiteSpace(valor)) return;
@@ -550,50 +550,142 @@ internal sealed class ContextoFamilia
 
     // =================================================================== planos de referência
 
-    public void CriarPlanos()
+    /// <summary>Como o plano é controlado: sem cota (posição fixa ou plano do template), cota travada (distância constante) ou cota rotulada.</summary>
+    private enum ModoPlano { Fixo, Modelo, Travado, Rotulado }
+
+    private readonly Dictionary<string, bool> _constante = new(StringComparer.Ordinal);
+
+    /// <summary>A posição absoluta do plano não depende de nenhum parâmetro?</summary>
+    private bool PlanoFixo(string plano)
     {
-        foreach (var p in _r.Planos)
-        {
-            ReferencePlane? rp = null;
-            var ok = Transacao("plano " + p.Nome, true, () =>
-            {
-                rp = CriarPlanoBruto(p.Eixo, PosPlano(p.Nome), p.Nome);
-                _planos[p.Nome] = (rp, rp.GetReference());
-                _doc.Regenerate();
-                RotularPlano(p, rp);
-            }, out var c);
-            if (ok)
-            {
-                _log.Planos++;
-                _log.PlanosRotulados++;
-                continue;
-            }
-            // sem cota paramétrica: mantém o plano para não perder a geometria
-            Transacao("plano livre " + p.Nome, false, () =>
-            {
-                rp = CriarPlanoBruto(p.Eixo, PosPlano(p.Nome), p.Nome);
-                _planos[p.Nome] = (rp, rp.GetReference());
-            }, out _);
-            _log.Planos++;
-            _log.Aviso($"Plano {p.Nome} ({p.Deslocamento}) sem cota paramétrica: {string.Join("; ", c.Erros)}");
-        }
+        if (Receita.EhOrigem(plano)) return true;
+        if (_constante.TryGetValue(plano, out var c)) return c;
+        c = !Expressao.Referencias(Expressao.Analisar(_r.ExpressaoAbsoluta(plano))).Any();
+        _constante[plano] = c;
+        return c;
     }
 
-    private void RotularPlano(Plano p, ReferencePlane rp)
+    private static bool Constante(string formula) => !Expressao.Referencias(Expressao.Analisar(formula)).Any();
+
+    /// <summary>
+    /// Cria os planos em lotes (uma transação e uma regeneração por lote). Se um lote falhar, ele é dividido ao meio
+    /// até isolar o plano problemático, que é refeito sozinho (com cota) ou, em último caso, sem cota.
+    /// </summary>
+    public void CriarPlanos()
     {
+        EmLotes(_r.Planos, 40, "planos", lote =>
+        {
+            var modos = new List<(Plano P, ModoPlano Modo)>();
+            foreach (var p in lote) modos.Add((p, PosicionarPlano(p)));
+            _doc.Regenerate();
+            foreach (var (p, modo) in modos) CotarPlano(p, modo);
+            return () =>
+            {
+                foreach (var (_, modo) in modos)
+                {
+                    _log.Planos++;
+                    if (modo == ModoPlano.Rotulado) _log.PlanosRotulados++;
+                    if (modo == ModoPlano.Modelo) _log.PlanosDoModelo++;
+                }
+            };
+        }, PlanoIndividual);
+    }
+
+    private void PlanoIndividual(Plano p)
+    {
+        var ok = Transacao("plano " + p.Nome, true, () =>
+        {
+            var modo = PosicionarPlano(p);
+            _doc.Regenerate();
+            CotarPlano(p, modo);
+            if (modo == ModoPlano.Rotulado) _log.PlanosRotulados++;
+        }, out var c);
+        _log.Planos++;
+        if (ok) return;
+        // sem cota paramétrica: mantém o plano para não perder a geometria
+        Transacao("plano livre " + p.Nome, false, () =>
+        {
+            var rp = CriarPlanoBruto(p.Eixo, PosPlano(p.Nome), p.Nome);
+            _planos[p.Nome] = (rp, rp.GetReference());
+        }, out _);
+        _log.Aviso($"Plano {p.Nome} ({p.Deslocamento}) sem cota paramétrica: {string.Join("; ", c.Erros)}");
+    }
+
+    /// <summary>Cria o plano (ou reaproveita um plano do template na mesma posição e controlado pelos mesmos parâmetros).</summary>
+    private ModoPlano PosicionarPlano(Plano p)
+    {
+        var pos = PosPlano(p.Nome);
+        if (p.Base == null && PlanoDoModelo(p, pos) is { } existente)
+        {
+            _planos[p.Nome] = (existente, existente.GetReference());
+            return ModoPlano.Modelo;
+        }
+        var rp = CriarPlanoBruto(p.Eixo, pos, p.Nome);
+        _planos[p.Nome] = (rp, rp.GetReference());
+        if (PlanoFixo(p.Nome)) return ModoPlano.Fixo;
+        return Constante(p.Deslocamento) ? ModoPlano.Travado : ModoPlano.Rotulado;
+    }
+
+    /// <summary>
+    /// Os templates de porta e janela já têm planos controlados por Largura e Altura (Esquerda, Direita, Topo):
+    /// um plano da receita na mesma posição e que depende só desses parâmetros usa o plano do template.
+    /// </summary>
+    private ReferencePlane? PlanoDoModelo(Plano p, double pos)
+    {
+        var refs = Expressao.Referencias(Expressao.Analisar(p.Deslocamento)).Distinct().ToList();
+        if (refs.Count == 0 || refs.Any(n => _r.Parametro(n) is not { Embutido: not Embutido.Nenhum })) return null;
+        var origem = _origens[p.Eixo].Elem.Id;
+        return PlanosModelo(p.Eixo).FirstOrDefault(rp => _preexistentes.Contains(rp.Id) && rp.Id != origem && Math.Abs(Coord(rp.BubbleEnd, p.Eixo) - pos) < Tol);
+    }
+
+    private void CotarPlano(Plano p, ModoPlano modo)
+    {
+        if (modo is ModoPlano.Fixo or ModoPlano.Modelo) return;
         var baseNome = p.Base ?? Receita.Origem(p.Eixo);
-        var desloc = _aval.Comprimento(p.Deslocamento);
-        var formula = desloc >= 0 ? p.Deslocamento : Expressao.Neg(p.Deslocamento);
-        var pBase = PosPlano(baseNome);
-        var pPos = PosPlano(p.Nome);
-        var (vista, linha) = LinhaCota(p.Eixo, pBase, pPos);
+        var (vista, linha) = LinhaCota(p.Eixo, PosPlano(baseNome), PosPlano(p.Nome));
         if (vista == null) throw new InvalidOperationException("sem vista para cotar o plano");
         var refs = new ReferenceArray();
         refs.Append(RefPlano(baseNome));
-        refs.Append(rp.GetReference());
+        refs.Append(RefPlano(p.Nome));
         var cota = _doc.FamilyCreate.NewDimension(vista, linha, refs);
+        if (modo == ModoPlano.Travado)
+        {
+            // distância constante: cota travada, sem parâmetro
+            cota.IsLocked = true;
+            return;
+        }
+        var desloc = _aval.Comprimento(p.Deslocamento);
+        var formula = desloc >= 0 ? p.Deslocamento : Expressao.Neg(p.Deslocamento);
         var rotulo = Interno("Cota_", formula, TipoParametro.Comprimento) ?? throw new InvalidOperationException("rótulo indisponível");
         cota.FamilyLabel = rotulo;
+    }
+
+    /// <summary>
+    /// Executa os itens em lotes, uma transação por lote. A ação do lote devolve o que registrar se ele for confirmado.
+    /// Lote com falha é dividido ao meio; um item sozinho que falha vai para <paramref name="individual"/>.
+    /// </summary>
+    private void EmLotes<T>(IReadOnlyList<T> itens, int tamanho, string nome, Func<IReadOnlyList<T>, Action> lote, Action<T> individual)
+    {
+        void Processar(IReadOnlyList<T> parte)
+        {
+            if (parte.Count == 0) return;
+            if (parte.Count == 1)
+            {
+                individual(parte[0]);
+                return;
+            }
+            Action? registrar = null;
+            var ok = Transacao($"{nome} ({parte.Count})", true, () => registrar = lote(parte), out _);
+            if (ok)
+            {
+                registrar?.Invoke();
+                return;
+            }
+            var meio = parte.Count / 2;
+            Processar(parte.Take(meio).ToList());
+            Processar(parte.Skip(meio).ToList());
+        }
+        for (var i = 0; i < itens.Count; i += tamanho) Processar(itens.Skip(i).Take(tamanho).ToList());
     }
 
     private (View? Vista, Line Linha) LinhaCota(CoreEixo e, double a, double b)
@@ -613,48 +705,73 @@ internal sealed class ContextoFamilia
 
     public void CriarFormas()
     {
-        foreach (var f in _r.Formas)
+        EmLotes(_r.Formas, 15, "formas", lote =>
         {
-            _log.Formas++;
-            var restr = new Restricoes();
-            Element? criada = null;
-            var ok = Transacao("forma " + f.Nome, true, () =>
+            var criadas = lote.Select(f => (F: f, E: CriarForma(f))).ToList();
+            _doc.Regenerate();
+            var resultados = new List<(CoreForma F, Element E, Restricoes R)>();
+            foreach (var (f, e) in criadas)
             {
-                criada = CriarForma(f);
-                _doc.Regenerate();
-                restr = Travar(f, criada);
-                Associar(f, criada);
-            }, out var c);
-            if (ok && criada != null)
-            {
-                Registrar(f, criada);
-                _log.FormasComRestricoes++;
-                _log.Travamentos += restr.Aplicados;
-                _log.TravamentosFalhos += restr.Falhos;
-                foreach (var m in restr.Mensagens) _log.Aviso($"{f.Nome}: {m}");
-                continue;
+                var restr = Travar(f, e);
+                Associar(f, e);
+                resultados.Add((f, e, restr));
             }
-            // segunda tentativa sem travamentos (geometria correta para o tipo atual, mas sem flexibilidade total)
-            var erroTravado = string.Join("; ", c.Erros);
-            ok = Transacao("forma livre " + f.Nome, true, () =>
+            return () =>
             {
-                criada = CriarForma(f);
-                _doc.Regenerate();
-                Associar(f, criada);
-            }, out var c2);
-            if (ok && criada != null)
-            {
-                Registrar(f, criada);
-                _log.FormasSemRestricoes++;
-                _log.Aviso($"{f.Nome}: criada sem travamento nos planos ({erroTravado}).");
-            }
-            else
-            {
-                _log.FormasFalhas++;
-                _log.Erro($"{f.Nome}: {string.Join("; ", c2.Erros.Concat(c.Erros).Distinct())}");
-            }
-        }
+                foreach (var (f, e, restr) in resultados)
+                {
+                    _log.Formas++;
+                    Registrar(f, e);
+                    _log.FormasComRestricoes++;
+                    _log.Travamentos += restr.Aplicados;
+                    _log.TravamentosFalhos += restr.Falhos;
+                    foreach (var m in restr.Mensagens) _log.Aviso($"{f.Nome}: {m}");
+                }
+            };
+        }, FormaIndividual);
         CortarHospedeiro();
+    }
+
+    private void FormaIndividual(CoreForma f)
+    {
+        _log.Formas++;
+        var restr = new Restricoes();
+        Element? criada = null;
+        var ok = Transacao("forma " + f.Nome, true, () =>
+        {
+            criada = CriarForma(f);
+            _doc.Regenerate();
+            restr = Travar(f, criada);
+            Associar(f, criada);
+        }, out var c);
+        if (ok && criada != null)
+        {
+            Registrar(f, criada);
+            _log.FormasComRestricoes++;
+            _log.Travamentos += restr.Aplicados;
+            _log.TravamentosFalhos += restr.Falhos;
+            foreach (var m in restr.Mensagens) _log.Aviso($"{f.Nome}: {m}");
+            return;
+        }
+        // segunda tentativa sem travamentos (geometria correta para o tipo atual, mas sem flexibilidade total)
+        var erroTravado = string.Join("; ", c.Erros);
+        ok = Transacao("forma livre " + f.Nome, true, () =>
+        {
+            criada = CriarForma(f);
+            _doc.Regenerate();
+            Associar(f, criada);
+        }, out var c2);
+        if (ok && criada != null)
+        {
+            Registrar(f, criada);
+            _log.FormasSemRestricoes++;
+            _log.Aviso($"{f.Nome}: criada sem travamento nos planos ({erroTravado}).");
+        }
+        else
+        {
+            _log.FormasFalhas++;
+            _log.Erro($"{f.Nome}: {string.Join("; ", c2.Erros.Concat(c.Erros).Distinct())}");
+        }
     }
 
     private void Registrar(CoreForma f, Element e)
@@ -905,7 +1022,9 @@ internal sealed class ContextoFamilia
                 // a face oposta ao plano de esboço trava no outro plano
                 var pHost = Coord(host.GetPlane().Origin, ex.Eixo);
                 var alvo = Math.Abs(pHost - PosPlano(ex.Inicio)) < Tol ? ex.Fim : ex.Inicio;
-                TravarFace(alvo, ex.Eixo, faces, res);
+                // profundidade constante: a extrusão acompanha o plano do esboço e mantém a espessura sem travamento
+                var profundidadeFixa = Constante(Expressao.Sub(_r.ExpressaoAbsoluta(ex.Fim), _r.ExpressaoAbsoluta(ex.Inicio)));
+                if (!profundidadeFixa) TravarFace(alvo, ex.Eixo, faces, res);
                 _ = outro;
                 var (eu, ev) = Receita.EixosDoPerfil(ex.Eixo);
                 foreach (var c in new[] { ex.Externo }.Concat(ex.Furos)) TravarContorno(c, ex.Eixo, eu, ev, faces, arestas, res, prisma: true);
@@ -1015,6 +1134,8 @@ internal sealed class ContextoFamilia
 
     private void CotarRaio(CoreEixo eixo, CoreEixo eu, CoreEixo ev, Vertice de, SegArco a, List<Edge> arestas, Restricoes res, bool prisma)
     {
+        // raio constante (ferragens, peças redondas): as extremidades travadas mantêm o arco; sem cota nem parâmetro de raio
+        if (prisma && Constante(a.Raio)) return;
         var r = Mm(_aval.Comprimento(a.Raio));
         var (centro, _) = Geometria2D.Arco(Geometria2D.Pt(_aval, de), Geometria2D.Pt(_aval, a.Fim), _aval.Comprimento(a.Raio), a.Lado, a.Maior);
         var cu = PosRevit(eu, centro.U);
@@ -1120,12 +1241,16 @@ internal sealed class ContextoFamilia
 
     public void CriarSimbolos()
     {
-        foreach (var s in _r.Simbolos)
+        EmLotes(_r.Simbolos, 50, "símbolos", lote =>
+        {
+            foreach (var s in lote) CriarSimbolo(s);
+            return () => _log.Simbolos += lote.Count;
+        }, s =>
         {
             var ok = Transacao("símbolo " + s.Nome, true, () => CriarSimbolo(s), out var c);
             if (ok) _log.Simbolos++;
             else _log.Aviso($"Símbolo {s.Nome}: {string.Join("; ", c.Erros)}");
-        }
+        });
     }
 
     private void CriarSimbolo(Simbolo s)

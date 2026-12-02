@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using Autodesk.Revit.ApplicationServices;
 using Autodesk.Revit.DB;
+using Vetra.Core.Construcao;
 using Vetra.Core.Especificacao;
 using Vetra.Core.Modelo;
 using Vetra.Core.Validacao;
@@ -31,6 +32,13 @@ public sealed class GeradorFamilia
         Document? fam = null;
         try
         {
+            var etapa = Stopwatch.StartNew();
+            void Etapa(string nome)
+            {
+                log.Etapas.Add((nome, etapa.Elapsed));
+                etapa.Restart();
+            }
+
             var (receita, erros) = spec.AplicarEValidar();
             log.Familia = receita.Nome;
             if (erros.Count > 0)
@@ -38,6 +46,24 @@ public sealed class GeradorFamilia
                 foreach (var e in erros) log.Erro(e);
                 return log;
             }
+            if (!_cfg.FamiliaCompleta)
+            {
+                // parâmetros construtivos viram constantes e opções desligadas não geram geometria
+                var simples = Simplificador.Simplificar(receita, new OpcoesSimplificacao
+                {
+                    Manter = new HashSet<string>(spec.Editaveis ?? new List<string>(), StringComparer.Ordinal),
+                    DadosCompletos = _cfg.DadosCompletos,
+                });
+                var errosS = ValidadorReceita.Validar(simples);
+                if (errosS.Count == 0)
+                {
+                    log.Info($"Família simplificada: {simples.Parametros.Count} parâmetros (de {receita.Parametros.Count}), " +
+                             $"{simples.Formas.Count} formas (de {receita.Formas.Count}), {simples.Planos.Count} planos (de {receita.Planos.Count}).");
+                    receita = simples;
+                }
+                else log.Aviso("Simplificação recusada pela validação; gerando a família completa: " + errosS[0]);
+            }
+            Etapa("receita");
             var template = ResolvedorTemplate.Resolver(_cfg, _app.FamilyTemplatePath, receita.Modelo);
             log.Info($"Template: {template}");
             fam = _app.NewFamilyDocument(template) ?? throw new InvalidOperationException("O Revit não criou o documento de família.");
@@ -45,17 +71,27 @@ public sealed class GeradorFamilia
             using var compart = CriarCompartilhados(log);
             var ctx = new ContextoFamilia(fam, receita, log, _cfg, compart);
             ctx.Preparar();
+            Etapa("template");
             ctx.CriarParametros();
+            Etapa("parâmetros");
             ctx.CriarPlanos();
+            Etapa("planos");
             ctx.CriarFormas();
+            Etapa("formas");
             ctx.CriarSimbolos();
             ctx.CriarTipos();
             ctx.GravarEspecificacao(spec.ParaJson());
-            if (_cfg.TestarTipos) ctx.TestarTipos();
+            Etapa("símbolos e tipos");
+            if (_cfg.TestarTipos)
+            {
+                ctx.TestarTipos();
+                Etapa("teste dos tipos");
+            }
 
             Directory.CreateDirectory(pastaSaida);
             var caminho = Path.Combine(pastaSaida, Texto.NomeArquivo(receita.Nome) + ".rfa");
             fam.SaveAs(caminho, new SaveAsOptions { OverwriteExistingFile = true, MaximumBackups = 1 });
+            Etapa("gravação");
             log.Arquivo = caminho;
             ApagarBackups(caminho);
         }

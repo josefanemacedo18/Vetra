@@ -24,7 +24,9 @@ public sealed class RegistroGeracao
     public List<string> Avisos { get; } = new();
     public List<string> Erros { get; } = new();
     public int Formas, FormasComRestricoes, FormasSemRestricoes, FormasFalhas;
-    public int Planos, PlanosRotulados;
+    public int Planos, PlanosRotulados, PlanosDoModelo;
+    /// <summary>Tempo de cada etapa da geração.</summary>
+    public List<(string Etapa, TimeSpan Tempo)> Etapas { get; } = new();
     public int Travamentos, TravamentosFalhos;
     public int Simbolos;
     public int Tipos, TiposComFalha;
@@ -40,11 +42,12 @@ public sealed class RegistroGeracao
         var sb = new StringBuilder();
         sb.AppendLine($"■ {Familia} — {(Sucesso ? "gerada" : "com erros")} em {Duracao.TotalSeconds:0.0} s");
         if (Arquivo != null) sb.AppendLine($"  Arquivo: {Arquivo}");
-        sb.AppendLine($"  Planos de referência: {Planos} ({PlanosRotulados} com cota paramétrica)");
+        sb.AppendLine($"  Planos de referência: {Planos} ({PlanosRotulados} com cota paramétrica, {PlanosDoModelo} do template)");
         sb.AppendLine($"  Formas: {Formas} ({FormasComRestricoes} travadas nos planos, {FormasSemRestricoes} sem travamento, {FormasFalhas} falharam)");
         sb.AppendLine($"  Travamentos: {Travamentos} aplicados, {TravamentosFalhos} não aplicados");
         sb.AppendLine($"  Símbolos 2D: {Simbolos}");
         sb.AppendLine($"  Tipos: {Tipos} ({TiposComFalha} com falha no teste de flexibilidade)");
+        if (Etapas.Count > 0) sb.AppendLine("  Tempos: " + string.Join(", ", Etapas.Select(e => $"{e.Etapa} {e.Tempo.TotalSeconds:0.0} s")));
         foreach (var e in Erros) sb.AppendLine("  ERRO: " + e);
         foreach (var a in Avisos.Take(40)) sb.AppendLine("  aviso: " + a);
         if (Avisos.Count > 40) sb.AppendLine($"  ... mais {Avisos.Count - 40} avisos");

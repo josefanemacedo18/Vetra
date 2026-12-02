@@ -9,7 +9,14 @@ namespace Vetra.Core.Tests;
 
 public class GradeTests
 {
-    private static List<string> ValidarReceita(GradeEsquadria g) => ValidadorReceita.Validar(CatalogoVetra.Finalizar(ConstrutorGrade.ParaReceita(g)));
+    private static List<string> ValidarReceita(GradeEsquadria g)
+    {
+        var r = CatalogoVetra.Finalizar(ConstrutorGrade.ParaReceita(g));
+        var erros = ValidadorReceita.Validar(r);
+        // a versão simplificada (a que vai para o Revit) também precisa ser válida
+        if (erros.Count == 0) erros.AddRange(ValidadorReceita.Validar(Vetra.Core.Construcao.Simplificador.Simplificar(r)).Select(e => "simplificada: " + e));
+        return erros;
+    }
 
     [Fact]
     public void ModelosProntosSaoValidosEFazemIdaEVoltaEmJson()
@@ -115,7 +122,7 @@ public class GradeTests
         var rnd = new Random(1234);
         var aceitas = 0;
         var falhas = new List<string>();
-        for (var k = 0; k < 300; k++)
+        for (var k = 0; k < 400; k++)
         {
             var g = Aleatoria(rnd);
             if (ValidadorGrade.Validar(g).Erros.Count > 0) continue;

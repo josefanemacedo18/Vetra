@@ -168,8 +168,29 @@ public sealed class ReceitaBuilder
 
     // ------------------------------------------------------------------ formas
 
+    private readonly List<string> _condicoes = new();
+
+    /// <summary>
+    /// Enquanto o escopo estiver aberto, toda forma sólida e todo símbolo criado só aparece quando
+    /// <paramref name="condicao"/> for verdadeira (combinada com a visibilidade própria de cada peça).
+    /// </summary>
+    public IDisposable SomenteSe(string condicao)
+    {
+        _condicoes.Add(condicao);
+        return new Escopo(() => _condicoes.RemoveAt(_condicoes.Count - 1));
+    }
+
+    private sealed class Escopo(Action fim) : IDisposable
+    {
+        public void Dispose() => fim();
+    }
+
+    private EstiloForma NoEscopo(EstiloForma e) =>
+        e.Vazio || _condicoes.Count == 0 ? e : e with { Visivel = E(new[] { e.Visivel }.Concat(_condicoes).ToArray()) };
+
     public ReceitaBuilder Extrusao(string nome, Eixo eixo, string inicio, string fim, Contorno externo, EstiloForma estilo, params Contorno[] furos)
     {
+        estilo = NoEscopo(estilo);
         Receita.Formas.Add(new Extrusao
         {
             Nome = Unico(nome), Eixo = eixo, Inicio = inicio, Fim = fim, Externo = externo, Furos = furos.ToList(), Estilo = estilo,
@@ -191,6 +212,7 @@ public sealed class ReceitaBuilder
 
     public ReceitaBuilder Revolucao(string nome, string eixoX, string eixoY, Contorno perfil, EstiloForma estilo, double angIni = 0, double angFim = 360)
     {
+        estilo = NoEscopo(estilo);
         Receita.Formas.Add(new Revolucao
         {
             Nome = Unico(nome), EixoX = eixoX, EixoY = eixoY, Perfil = perfil, Estilo = estilo, AnguloInicio = angIni, AnguloFim = angFim,
@@ -200,12 +222,14 @@ public sealed class ReceitaBuilder
 
     public ReceitaBuilder Mistura(string nome, string zBase, string zTopo, Contorno perfilBase, Contorno perfilTopo, EstiloForma estilo)
     {
+        estilo = NoEscopo(estilo);
         Receita.Formas.Add(new Mistura { Nome = Unico(nome), Base = zBase, Topo = zTopo, PerfilBase = perfilBase, PerfilTopo = perfilTopo, Estilo = estilo });
         return this;
     }
 
     public ReceitaBuilder Simbolo(string nome, VistaSimbolo vista, Contorno linhas, string? visivel = null)
     {
+        if (_condicoes.Count > 0) visivel = E(new[] { visivel }.Concat(_condicoes).ToArray());
         Receita.Simbolos.Add(new Simbolo { Nome = Unico(nome), Vista = vista, Linhas = linhas, Visivel = visivel });
         return this;
     }

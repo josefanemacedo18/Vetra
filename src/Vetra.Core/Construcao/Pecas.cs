@@ -82,7 +82,11 @@ public static class Pecas
 
     // ------------------------------------------------------------------ símbolos
 
-    /// <summary>Linhas de abertura em elevação: "V" com vértice no lado da dobradiça.</summary>
+    /// <summary>
+    /// Linhas de abertura em elevação (vista de quem está do lado para onde a folha abre). Convenção usada em tudo:
+    /// as linhas se encontram no lado das dobradiças/eixo — à esquerda ou à direita = giro; em cima = maxim-ar;
+    /// embaixo = basculante; linha cheia no meio = eixo do pivô; seta = sentido de correr ou subir.
+    /// </summary>
     public static void SimboloAbertura(this ReceitaBuilder b, string nome, RetXZ r, TipoFolha tipo, Dobradica dob, string? vis)
     {
         string xm() => b.Meio(Eixo.X, r.X0, r.X1);
@@ -102,9 +106,16 @@ public static class Pecas
                 b.Simbolo(nome, VistaSimbolo.Elevacao, Contorno.Em(r.X0, r.Z1).Linha(xm(), r.Z0).Linha(r.X1, r.Z1), vis);
                 break;
             case TipoFolha.OsciloBatente:
+            {
+                // giro: "V" com o vértice nas dobradiças; tombar (oscilo): "V" pequeno no centro da base, vértice no eixo inferior.
+                // Os dois "V" grandes sobrepostos formavam um "X" difícil de ler.
                 b.SimboloAbertura(nome + " giro", r, TipoFolha.Giro, dob, vis);
-                b.SimboloAbertura(nome + " basculante", r, TipoFolha.Basculante, dob, vis);
+                var xa = b.Fracao(Eixo.X, r.X0, r.X1, 3, 8);
+                var xb = b.Fracao(Eixo.X, r.X0, r.X1, 5, 8);
+                var za = b.Fracao(Eixo.Z, r.Z0, r.Z1, 1, 5);
+                b.Simbolo(nome + " oscilo", VistaSimbolo.Elevacao, Contorno.Em(xa, za).Linha(xm(), r.Z0).Linha(xb, za), vis);
                 break;
+            }
             case TipoFolha.PivoHorizontal:
                 b.Simbolo(nome, VistaSimbolo.Elevacao, Contorno.Em(r.X0, zm()).Linha(r.X1, zm()), vis);
                 b.Simbolo(nome + " abertura", VistaSimbolo.Elevacao, Contorno.Em(r.X0, r.Z0).Linha(xm(), zm()).Linha(r.X1, r.Z0), vis);

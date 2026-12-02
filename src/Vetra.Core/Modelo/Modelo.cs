@@ -223,6 +223,10 @@ public sealed class Receita
     public List<string> Etiquetas { get; } = new();
     /// <summary>Tipos de imóvel indicados (residencial, comercial, industrial, saúde...). Vazio = definido pelas regras do catálogo.</summary>
     public List<string> Usos { get; } = new();
+    /// <summary>Textos de parâmetros removidos na simplificação (gravados nos parâmetros nativos de identidade do Revit).</summary>
+    public Dictionary<string, string> TextosFixos { get; } = new(StringComparer.Ordinal);
+    /// <summary>Receita já simplificada (parâmetros construtivos fixos e formas ocultas removidas).</summary>
+    public bool Simplificada { get; set; }
 
     public Parametro? Parametro(string nome) => Parametros.FirstOrDefault(p => p.Nome == nome);
 
@@ -250,6 +254,8 @@ public sealed class Receita
         c.Cobertura.AddRange(Cobertura);
         c.Etiquetas.AddRange(Etiquetas);
         c.Usos.AddRange(Usos);
+        foreach (var kv in TextosFixos) c.TextosFixos[kv.Key] = kv.Value;
+        c.Simplificada = Simplificada;
         return c;
     }
     public Plano? PlanoPorNome(string nome) => Planos.FirstOrDefault(p => p.Nome == nome);

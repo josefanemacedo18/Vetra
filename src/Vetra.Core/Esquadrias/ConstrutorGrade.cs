@@ -399,6 +399,23 @@ public static class ConstrutorGrade
 
         private void FolhaPorta(string nome, NoGrade c, RetXZ r, Contexto ctx)
         {
+            var giro = !ctx.EmCorrer && c.Abertura is AberturaCelula.PortaGiroEsquerda or AberturaCelula.PortaGiroDireita;
+            if (!giro)
+            {
+                FolhaPortaDetalhada(nome, c, r, ctx);
+                return;
+            }
+            // folha de giro: detalhada quando fechada; aberta no ângulo "Abertura" (parâmetro de instância)
+            AberturaFolha.Garantir(_b);
+            (RetXZ Folha, string Y0) f;
+            using (_b.SomenteSe(AberturaFolha.Fechada)) f = FolhaPortaDetalhada(nome, c, r, ctx);
+            var (xh, xt) = c.Abertura == AberturaCelula.PortaGiroDireita ? (f.Folha.X1, f.Folha.X0) : (f.Folha.X0, f.Folha.X1);
+            var mat = Material(c, c.Preenchimento == PreenchimentoCelula.Vidro ? "Material_Vidro" : "Material_Folha");
+            AberturaFolha.FolhaAberta(_b, nome + " aberta", xh, xt, f.Y0, "Folha_Espessura", true, f.Folha.Z0, f.Folha.Z1, mat, null);
+        }
+
+        private (RetXZ Folha, string Y0) FolhaPortaDetalhada(string nome, NoGrade c, RetXZ r, Contexto ctx)
+        {
             var b = _b;
             var a = c.Abertura;
             var correr = ctx.EmCorrer;
@@ -421,14 +438,7 @@ public static class ConstrutorGrade
                 case PreenchimentoCelula.Almofadado:
                 {
                     b.CaixaXZ(nome + " folha", folha, y0, y1, Est(SubcategoriaVetra.Folha, mat, null, oculta));
-                    var xa0 = b.X(folha.X0, "Almofada_Margem");
-                    var xa1 = b.X(folha.X1, "-Almofada_Margem");
-                    var zm = b.Meio(Eixo.Z, folha.Z0, folha.Z1);
-                    var faixas = new[] { (b.Z(folha.Z0, "Almofada_Margem"), b.Z(zm, "-Almofada_Margem / 2")), (b.Z(zm, "Almofada_Margem / 2"), b.Z(folha.Z1, "-Almofada_Margem")) };
-                    var k = 0;
-                    foreach (var (za, zb) in faixas)
-                    foreach (var (ya, yb) in new[] { (b.Y(y0, "-Almofada_Espessura"), y0), (y1, b.Y(y1, "Almofada_Espessura")) })
-                        b.Caixa($"{nome} almofada {++k}", Eixo.Y, (xa0, xa1), (ya, yb), (za, zb), Est(SubcategoriaVetra.Folha, mat, null, oculta));
+                    Almofadas(nome, folha, y0, y1, c, mat, SubcategoriaVetra.Folha, oculta, linhasPadrao: 2);
                     break;
                 }
                 case PreenchimentoCelula.RipadoVertical:
@@ -449,6 +459,7 @@ public static class ConstrutorGrade
                 }
             }
             FerragensPorta(nome, a, folha, y0, y1, ctx);
+            return (folha, y0);
         }
 
         private double NumeroLargura(RetXZ r) => Math.Abs(_b.AvaliarPadrao().Comprimento(_b.Dist(r.X0, r.X1)));
@@ -463,14 +474,13 @@ public static class ConstrutorGrade
             if (a == AberturaCelula.PortaCorrer) dob = ctx.Indice < ctx.Total / 2.0 ? Dobradica.Esquerda : Dobradica.Direita;
             if (a != AberturaCelula.PortaVaivem && a != AberturaCelula.Fixo)
             {
-                // puxadores no lado oposto à dobradiça
-                var (xl, s) = dob == Dobradica.Esquerda ? (f.X1, "-") : (f.X0, "");
-                var xp0 = b.X(xl, s + "Puxador_Recuo");
-                var xp1 = b.X(xp0, s + "Puxador_Comprimento");
-                var px = s == "-" ? (xp1, xp0) : (xp0, xp1);
-                var zp = (b.Z("Macaneta_Altura"), b.Z(b.Z("Macaneta_Altura"), "Puxador_Secao"));
-                b.Caixa(nome + " puxador interno", Eixo.Y, px, (b.Y(y0, "-Puxador_Projecao"), y0), zp, fer);
-                b.Caixa(nome + " puxador externo", Eixo.Y, px, (y1, b.Y(y1, "Puxador_Projecao")), zp, fer);
+                // maçanetas/puxadores no lado oposto à dobradiça, a 60 mm da borda
+                Ferragens.GarantirParametros(b);
+                var (xl, dentro) = dob == Dobradica.Esquerda ? (f.X1, -1) : (f.X0, 1);
+                var xe = b.X(xl, Ferragens.Mm(dentro * 60));
+                var za = b.Z("Macaneta_Altura");
+                Ferragens.Macaneta(b, nome + " maçaneta interna", xe, dentro, za, y0, -1, "Fechos", oculta);
+                Ferragens.Macaneta(b, nome + " maçaneta externa", xe, dentro, za, y1, 1, "Fechos", oculta);
             }
             var (xh, xt) = dob == Dobradica.Esquerda ? (f.X0, f.X1) : (f.X1, f.X0);
             var estF = Est(SubcategoriaVetra.Ferragem, "Material_Ferragem", null, true, true);
@@ -479,14 +489,11 @@ public static class ConstrutorGrade
                 case AberturaCelula.PortaGiroEsquerda:
                 case AberturaCelula.PortaGiroDireita:
                 {
-                    var xd0 = b.X(xh, "-Dobradica_Largura / 2");
-                    var xd1 = b.X(xh, "Dobradica_Largura / 2");
-                    for (var i = 1; i <= 3; i++)
-                    {
-                        var zc = b.Fracao(Eixo.Z, f.Z0, f.Z1, i, 4);
-                        b.Caixa($"{nome} dobradiça {i}", Eixo.Y, (xd0, xd1), (b.Y(y0, "-Dobradica_Projecao"), y0),
-                            (b.Z(zc, "-Dobradica_Altura / 2"), b.Z(zc, "Dobradica_Altura / 2")), estF);
-                    }
+                    var z1 = b.Z(f.Z0, "300mm");
+                    var z3 = b.Z(f.Z1, "-250mm");
+                    var k = 0;
+                    foreach (var zc in new[] { z1, b.Meio(Eixo.Z, z1, z3), z3 })
+                        Ferragens.Dobradica(b, $"{nome} dobradiça {++k}", xh, y0, zc, null, true);
                     b.SimboloGiroPlanta($"Giro {nome}", xh, xt, y0, true, null);
                     b.SimboloAbertura($"Abertura {nome}", f, TipoFolha.Giro, dob, null);
                     break;
@@ -519,6 +526,34 @@ public static class ConstrutorGrade
 
         // ------------------------------------------------------------------ preenchimentos
 
+        /// <summary>
+        /// Almofadas em grade nas duas faces: colunas = divisões verticais + 1, linhas = divisões horizontais + 1
+        /// (sem divisões: <paramref name="linhasPadrao"/> linhas). Ex.: porta de 6 almofadas = 1 divisão vertical e 2 horizontais.
+        /// </summary>
+        private void Almofadas(string nome, RetXZ r, string y0, string y1, NoGrade c, string mat, SubcategoriaVetra sub, bool oculta, int linhasPadrao)
+        {
+            var b = _b;
+            var cols = c.DivisoesV + 1;
+            var linhas = c.DivisoesV == 0 && c.DivisoesH == 0 ? linhasPadrao : c.DivisoesH + 1;
+            var w = b.Dist(r.X0, r.X1);
+            var h = b.Dist(r.Z0, r.Z1);
+            string Inicio(string total, int n, int i) => Canonica($"Almofada_Margem + {i} * (({total}) - {n + 1} * Almofada_Margem) / {n} + {i} * Almofada_Margem");
+            string Tamanho(string total, int n) => Canonica($"(({total}) - {n + 1} * Almofada_Margem) / {n}");
+            var k = 0;
+            for (var i = 0; i < cols; i++)
+            {
+                var xa = b.X(r.X0, Inicio(w, cols, i));
+                var xb = b.X(xa, Tamanho(w, cols));
+                for (var j = 0; j < linhas; j++)
+                {
+                    var za = b.Z(r.Z0, Inicio(h, linhas, j));
+                    var zb = b.Z(za, Tamanho(h, linhas));
+                    foreach (var (ya, yb) in new[] { (b.Y(y0, "-Almofada_Espessura"), y0), (y1, b.Y(y1, "Almofada_Espessura")) })
+                        b.Caixa($"{nome} almofada {++k}", Eixo.Y, (xa, xb), (ya, yb), (za, zb), Est(sub, mat, null, oculta));
+                }
+            }
+        }
+
         private void Preencher(string nome, RetXZ r, string yc, NoGrade c, bool oculta)
         {
             var b = _b;
@@ -540,12 +575,7 @@ public static class ConstrutorGrade
                     var y0 = b.Y(yc, "-Painel_Espessura / 2");
                     var y1 = b.Y(yc, "Painel_Espessura / 2");
                     b.CaixaXZ(nome + " painel", r, y0, y1, Est(SubcategoriaVetra.Painel, mat, null, oculta));
-                    if (p == PreenchimentoCelula.Almofadado)
-                    {
-                        var ri = Interno(b, r, "Almofada_Margem");
-                        b.CaixaXZ(nome + " almofada interna", ri, b.Y(y0, "-Almofada_Espessura"), y0, Est(SubcategoriaVetra.Painel, mat, null, oculta));
-                        b.CaixaXZ(nome + " almofada externa", ri, y1, b.Y(y1, "Almofada_Espessura"), Est(SubcategoriaVetra.Painel, mat, null, oculta));
-                    }
+                    if (p == PreenchimentoCelula.Almofadado) Almofadas(nome, r, y0, y1, c, mat, SubcategoriaVetra.Painel, oculta, linhasPadrao: 1);
                     return;
                 }
                 case PreenchimentoCelula.Vazio:

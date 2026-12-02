@@ -27,7 +27,7 @@ public sealed record ItemCatalogo(string Id, CategoriaVetra Categoria, Categoria
 /// <summary>Registro de todas as receitas do Vetra.</summary>
 public static class CatalogoVetra
 {
-    public const string Versao = "1.3.0";
+    public const string Versao = "1.4.0";
 
     private static readonly Lazy<Dictionary<string, Receita>> _prototipos = new(() => Todas().ToDictionary(r => r.Id, StringComparer.Ordinal));
     private static readonly Lazy<IReadOnlyList<ItemCatalogo>> _itens = new(() => _prototipos.Value.Values.Select(Resumir).ToList());
@@ -160,6 +160,9 @@ public static class CatalogoVetra
                 Nome = "Numero_Folhas", Tipo = TipoParametro.Inteiro, Padrao = r.Folhas, Grupo = GrupoParametro.Dados, Minimo = 0, Maximo = 20,
                 Descricao = "Número de folhas (para tabelas).",
             });
+        // modelo de maçaneta conforme a abertura (concha em portas de correr, puxador tubular em pivotantes e de vidro)
+        if (r.Parametro(Construcao.Ferragens.ParametroModelo) is { Padrao: 1 } pm)
+            pm.Padrao = (int)Construcao.Ferragens.ModeloPadrao(r.Movimento, r.Id);
         // portas externas usam o código de portas externas
         if (r.Categoria == CategoriaVetra.Porta && r.Parametro("Codigo_Uniformat") is { } uni && uni.PadraoTexto == Comuns.UniPortasInternas
             && r.Parametro("Uso")?.PadraoTexto is { } uso && !uso.Contains("Interna") && !uso.Contains("Técnica") && !uso.Contains("técnico"))

@@ -1,5 +1,47 @@
 # Histórico de versões
 
+## 1.4.0
+
+### Parâmetros simples
+- A família gerada tem só o essencial: em média **19 parâmetros** (antes 65). Largura, altura, peitoril, abertura em graus, guarnição, soleira e peitoril externo, materiais e dados BIM continuam editáveis no Revit.
+- Tipo de folha, modelo de maçaneta, peças incluídas, espessuras, perfis e folgas são escolhidos no gerador e entram como medidas fixas (`80mm` nas fórmulas).
+- Opções desligadas não geram geometria; planos coincidentes são fundidos. Teste de equivalência confere, para as 327 famílias e todos os tipos, que a geometria é idêntica à da família completa.
+- **Família completa** (gerador ou Configurar) mantém todos os parâmetros, como antes; **Editável no Revit** (aba Avançado) mantém só os que você escolher.
+- Dados pouco usados (URL, código do fabricante, fator solar, usos indicados) vão para os parâmetros nativos do Revit; **Dados completos** em Configurar os mantém.
+
+### Geração muito mais rápida
+- Planos, formas e símbolos em **lotes** (uma transação e uma regeneração por lote, com divisão automática do lote quando algo falha), em vez de uma transação por peça.
+- Distâncias fixas viram cotas travadas (sem parâmetro); planos de posição fixa não recebem cota; planos do template (esquerda, direita, topo) são reaproveitados; extrusões de espessura fixa não travam a face oposta; arcos de raio fixo não recebem cota de raio.
+- Média de **53 planos e 14 formas** por família (antes 111 e 52).
+- Teste de flexão de todos os tipos passou a ser opcional (Configurar); o relatório mostra o tempo de cada etapa.
+
+### Ferragens detalhadas
+- Maçanetas com 5 modelos (parâmetro **Modelo de maçaneta**): alavanca reta tubular com roseta e espelho de cilindro, alavanca com ponta curvada, puxador tubular Ø32 x 600, puxador barra e concha embutida. O padrão segue a abertura (concha nas de correr, puxador tubular nas pivotantes e de vidro).
+- Dobradiças de pino Ø14 com ponteiras, mola aérea arredondada com braço, barra antipânico com caixas de comando.
+- Janelas: manopla (cremona) nas de abrir, oscilo-batente, maxim-ar e basculante; fecho concha nas de correr e guilhotina.
+
+### Abertura em graus
+- Parâmetro de instância **Abertura** (0° a 90°) nas portas de giro, janelas de abrir e portas de giro do criador: 0° mostra a folha fechada e detalhada; acima de 3°, a folha aparece girada no ângulo pedido, em 3D e na planta.
+- O validador confere as cotas com a abertura em 0°, 45° e 90° em todos os tipos.
+
+### Símbolos
+- Convenção única, explicada em `docs/simbolos.md` e na janela do gerador: as linhas se encontram no lado das dobradiças (ou do eixo); seta = correr.
+- Oscilo-batente: o tombar virou um "V" pequeno junto à base (os dois "V" grandes formavam um "X").
+- Teste que confere, em todas as famílias, que o vértice do símbolo está no lado das dobradiças da mesma folha.
+
+### Gerador
+- Aba **Opções** com medidas, botões de tamanhos comuns, desenho em listas com nomes, peças em caixas de marcar e materiais; todos os parâmetros em **Avançado** (recolhido).
+- Botão **Tamanhos comuns** na aba Tipos; resumo do tamanho da família que será gerada.
+
+### Criador de esquadrias
+- **Mais folhas**: "+ à esquerda", "+ à direita", "+ faixa acima", "+ faixa abaixo" (folhas de giro vizinhas já vêm espelhadas), **2 a 6 folhas de correr** e divisão em **N** colunas ou linhas.
+- Menu do **botão direito** no desenho e **galeria** visual de modelos com miniaturas.
+- **Almofadas em grade** (portas de 4 e 6 almofadas), com aviso quando não cabem.
+- 6 modelos novos (40 no total): porta de 6 almofadas, porta de 4 almofadas horizontais, porta dupla colonial com bandeira, porta de correr de 4 folhas com bandeira, janela de correr de 4 folhas com bandeira e janela colonial de abrir com pinázios.
+
+### Correções
+- Fórmulas com sinal antes de potência são impressas como `-(x ^ 2)` (o Revit e outras calculadoras divergem na precedência).
+
 ## 1.3.0
 
 ### Criador de esquadrias (novo)

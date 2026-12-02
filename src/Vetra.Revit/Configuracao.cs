@@ -11,10 +11,21 @@ namespace Vetra.Revit;
 /// <summary>Configurações do Vetra gravadas em %AppData%\Vetra\config.json.</summary>
 public sealed class ConfiguracaoVetra
 {
+
     public string PastaTemplates { get; set; } = "";
     public string PastaSaida { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Vetra", "Familias");
     public bool CarregarNoProjeto { get; set; } = true;
-    public bool TestarTipos { get; set; } = true;
+    /// <summary>Testa cada tipo depois de gerar (mais lento; útil para depurar famílias).</summary>
+    public bool TestarTipos { get; set; }
+    /// <summary>
+    /// Gera a família com todos os parâmetros construtivos editáveis (espessuras, perfis, ferragens...). Desligado (padrão),
+    /// a família tem só os parâmetros essenciais e é gerada muito mais rápido.
+    /// </summary>
+    public bool FamiliaCompleta { get; set; }
+    /// <summary>Mantém todos os dados BIM (URL, código do fabricante, fator solar...).</summary>
+    public bool DadosCompletos { get; set; }
+    /// <summary>Versão do arquivo de configuração (para migrar padrões antigos).</summary>
+    public int VersaoConfig { get; set; }
     /// <summary>Arquivo .rft escolhido manualmente para cada modelo (sobrepõe a busca automática).</summary>
     public Dictionary<string, string> Templates { get; set; } = new();
     /// <summary>Idioma dos nomes de parâmetros criados nas famílias.</summary>
@@ -39,7 +50,16 @@ public sealed class ConfiguracaoVetra
         try
         {
             if (File.Exists(Arquivo))
-                return JsonSerializer.Deserialize<ConfiguracaoVetra>(File.ReadAllText(Arquivo)) ?? new ConfiguracaoVetra();
+            {
+                var c = JsonSerializer.Deserialize<ConfiguracaoVetra>(File.ReadAllText(Arquivo)) ?? new ConfiguracaoVetra();
+                if (c.VersaoConfig < 14)
+                {
+                    // 1.4: o teste de tipos deixou de ser padrão (geração rápida)
+                    c.TestarTipos = false;
+                    c.VersaoConfig = 14;
+                }
+                return c;
+            }
         }
         catch
         {
@@ -50,6 +70,7 @@ public sealed class ConfiguracaoVetra
 
     public void Salvar()
     {
+        VersaoConfig = 14;
         Directory.CreateDirectory(Pasta);
         File.WriteAllText(Arquivo, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
     }

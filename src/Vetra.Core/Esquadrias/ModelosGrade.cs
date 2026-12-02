@@ -93,6 +93,10 @@ public static class ModelosGrade
         Jn("GRD-JAN-12", T(EmMadeira(J("Janela com Treliça e Giro", 1800, 1500,
             Colunas(C(GiroEsquerda), C(Fixo, Trelica).Com(FundoCelula.Vidro), C(GiroDireita)))), (2100, 1500)));
         Jn("GRD-JAN-13", T(J("Janela Gradeada com Maxim-Ar", 1200, 1200, Linhas(C(Fixo, PreenchimentoCelula.Grade).Com(FundoCelula.Vidro), C(MaximAr).Mm(400))), (1000, 1000)));
+        Jn("GRD-JAN-15", T(J("Janela de Correr 4 Folhas com Bandeira", 2000, 1400,
+            Linhas(Correr(C(Fixo), C(AberturaCelula.Correr), C(AberturaCelula.Correr), C(Fixo)), Colunas(C(Basculante), C(Basculante)).Mm(400))), (2400, 1400)));
+        Jn("GRD-JAN-16", T(EmMadeira(J("Janela Colonial de Abrir com Pinázios", 1200, 1200,
+            Colunas(C(GiroEsquerda).Div(1, 2), C(GiroDireita).Div(1, 2)))), (1000, 1200)));
         Jn("GRD-JAN-14", T(J("Vitrine com Bandeira Basculante", 3000, 2400,
             Linhas(Colunas(C(), C(), C()), Colunas(C(Basculante), C(Basculante), C(Basculante)).Mm(500)), 400), (3600, 2600)));
 
@@ -123,6 +127,13 @@ public static class ModelosGrade
         ferro.MaterialMarco = "Ferro pintado";
         ferro.MaterialFolha = "Ferro pintado";
         Pt("GRD-POR-12", T(ferro, (900, 2100)));
+        // almofadas em grade (divisões da célula = colunas e linhas de almofadas)
+        Pt("GRD-POR-13", T(EmMadeira(P("Porta de 6 Almofadas", 900, 2100, C(PortaGiroEsquerda, Almofadado).Div(1, 2))), (800, 2100), (700, 2100)));
+        Pt("GRD-POR-14", T(EmMadeira(P("Porta de 4 Almofadas Horizontais", 900, 2100, C(PortaGiroEsquerda, Almofadado).Div(0, 3))), (800, 2100)));
+        Pt("GRD-POR-15", T(EmMadeira(P("Porta Dupla Colonial com Bandeira", 1600, 2500,
+            Linhas(Colunas(C(PortaGiroEsquerda, Almofadado).Div(0, 2), C(PortaGiroDireita, Almofadado).Div(0, 2)), C().Div(3, 0).Mm(400)))), (1400, 2500)));
+        Pt("GRD-POR-16", T(P("Porta de Correr 4 Folhas com Bandeira", 3000, 2600,
+            Linhas(Correr(C(Fixo), C(PortaCorrer), C(PortaCorrer), C(Fixo)), Colunas(C(Basculante), C(), C(Basculante)).Mm(400))), (2400, 2600)));
 
         // ---------------- parede cortina: divisórias, janelas e portas
         Ct("GRD-DIV-01", Cortina(J("Painel Ripado com Vidro Canelado", 1200, 2700,

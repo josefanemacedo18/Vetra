@@ -178,6 +178,15 @@ public static class ValidadorGrade
             var (n, passo, ehX) = ConstrutorGrade.Elementos(g, c.No, c.Largura, c.Altura);
             if (n > 0 && passo <= ConstrutorGrade.LarguraElemento(c.No.Preenchimento) + 2)
                 erros.Add($"{nome}: {n} elementos não cabem em {(ehX ? c.Largura : c.Altura):0} mm; diminua a quantidade.");
+            if (p == PreenchimentoCelula.Almofadado)
+            {
+                // almofadas em grade: margem de 100 mm entre elas e ao menos 60 mm de almofada (folga do quadro incluída)
+                var cols = c.No.DivisoesV + 1;
+                var linhas = c.No.DivisoesV == 0 && c.No.DivisoesH == 0 ? 2 : c.No.DivisoesH + 1;
+                var quadro = 2 * Math.Max(g.Montante, g.Perfil);
+                if (c.Largura - quadro < (cols + 1) * 100 + cols * 60 || c.Altura - quadro < (linhas + 1) * 100 + linhas * 60)
+                    erros.Add($"{nome}: {cols} x {linhas} almofadas não cabem em {c.Largura:0} x {c.Altura:0} mm; diminua as divisões.");
+            }
             if (p == PreenchimentoCelula.Vazio && a != AberturaCelula.Passagem && c.No.Fundo == FundoCelula.Nenhum && g.Tipo != TipoEsquadria.Porta)
                 avisos.Add($"{nome}: célula vazia (sem vidro nem painel).");
         }

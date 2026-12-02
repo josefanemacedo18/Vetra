@@ -82,7 +82,9 @@ public sealed class JanelaConfiguracao : Window
     private readonly TextBox _templates = new() { MinWidth = 420 };
     private readonly TextBox _saida = new() { MinWidth = 420 };
     private readonly CheckBox _carregar = new() { Content = "Carregar no projeto após gerar" };
-    private readonly CheckBox _testar = new() { Content = "Testar todos os tipos (flexionar) antes de salvar" };
+    private readonly CheckBox _testar = new() { Content = "Testar todos os tipos (flexionar) antes de salvar (mais lento)" };
+    private readonly CheckBox _completa = new() { Content = "Família completa: todos os parâmetros construtivos editáveis no Revit (geração mais lenta)" };
+    private readonly CheckBox _dados = new() { Content = "Dados BIM completos (URL, código do fabricante, fator solar, usos indicados)" };
     private readonly CheckBox _compartilhados = new() { Content = "Criar dados, materiais e identificação como parâmetros compartilhados (para tabelas e etiquetas)" };
     private readonly ComboBox _idioma = new() { Width = 160 };
     private readonly TextBox _prefixo = new() { Width = 100 };
@@ -100,6 +102,8 @@ public sealed class JanelaConfiguracao : Window
         _saida.Text = cfg.PastaSaida;
         _carregar.IsChecked = cfg.CarregarNoProjeto;
         _testar.IsChecked = cfg.TestarTipos;
+        _completa.IsChecked = cfg.FamiliaCompleta;
+        _dados.IsChecked = cfg.DadosCompletos;
         _compartilhados.IsChecked = cfg.ParametrosCompartilhados;
         _idioma.Items.Add("Português");
         _idioma.Items.Add("English");
@@ -114,6 +118,8 @@ public sealed class JanelaConfiguracao : Window
         p.Children.Add(Linha("Pasta de saída das famílias:", _saida, pasta: true));
         p.Children.Add(_carregar);
         p.Children.Add(_testar);
+        p.Children.Add(_completa);
+        p.Children.Add(_dados);
         p.Children.Add(_compartilhados);
         var linha = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
         linha.Children.Add(new TextBlock { Text = "Nomes dos parâmetros:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
@@ -185,6 +191,8 @@ public sealed class JanelaConfiguracao : Window
         _cfg.PastaSaida = _saida.Text.Trim();
         _cfg.CarregarNoProjeto = _carregar.IsChecked == true;
         _cfg.TestarTipos = _testar.IsChecked == true;
+        _cfg.FamiliaCompleta = _completa.IsChecked == true;
+        _cfg.DadosCompletos = _dados.IsChecked == true;
         _cfg.ParametrosCompartilhados = _compartilhados.IsChecked == true;
         _cfg.Idioma = _idioma.SelectedIndex == 1 ? Vetra.Core.IdiomaParametros.Ingles : Vetra.Core.IdiomaParametros.Portugues;
         _cfg.Prefixo = new string(_prefixo.Text.Trim().Where(c => char.IsLetterOrDigit(c) || c == '_').ToArray());

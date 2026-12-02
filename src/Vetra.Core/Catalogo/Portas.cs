@@ -256,34 +256,26 @@ public static class Portas
     internal static void Ferragens(ReceitaBuilder b, string nome, RetXZ r, string y0, string y1, Dobradica dob, bool ocultarPlanta, string? vis, bool dobradicas)
     {
         string? V(string c) => E(vis, c);
-        var fer = "Material_Ferragem";
-        // lado da fechadura é o oposto da dobradiça; o puxador avança para o centro da folha
-        var (xLk, s) = dob == Dobradica.Esquerda ? (r.X1, "-") : (r.X0, "");
-        var xp0 = b.X(xLk, s + "Puxador_Recuo");
-        var xp1 = b.X(xp0, s + "Puxador_Comprimento");
-        var px = s == "-" ? (xp1, xp0) : (xp0, xp1);
-        var zp = (b.Z("Macaneta_Altura"), b.Z(b.Z("Macaneta_Altura"), "Puxador_Secao"));
-        b.Caixa(nome + " puxador interno", Eixo.Y, px, (b.Y(y0, "-Puxador_Projecao"), y0), zp, Est(SubcategoriaVetra.Ferragem, fer, V("Fechadura"), ocultarPlanta, true));
-        b.Caixa(nome + " puxador externo", Eixo.Y, px, (y1, b.Y(y1, "Puxador_Projecao")), zp, Est(SubcategoriaVetra.Ferragem, fer, V("Fechadura"), ocultarPlanta, true));
-        b.Caixa(nome + " barra antipânico", Eixo.Y, (b.X(r.X0, "Puxador_Recuo"), b.X(r.X1, "-Puxador_Recuo")), (y1, b.Y(y1, "Puxador_Projecao")), zp,
-            Est(SubcategoriaVetra.Ferragem, fer, V("Antipanico"), ocultarPlanta, true));
+        Construcao.Ferragens.GarantirParametros(b);
+        // lado da fechadura é o oposto da dobradiça; a maçaneta fica a 60 mm da borda (broca padrão) e aponta para o centro
+        var (xLk, dentro) = dob == Dobradica.Esquerda ? (r.X1, -1) : (r.X0, 1);
+        var xEixo = b.X(xLk, Construcao.Ferragens.Mm(dentro * 60));
+        var za = b.Z("Macaneta_Altura");
+        Construcao.Ferragens.Macaneta(b, nome + " maçaneta interna", xEixo, dentro, za, y0, -1, V("Fechadura"), ocultarPlanta);
+        Construcao.Ferragens.Macaneta(b, nome + " maçaneta externa", xEixo, dentro, za, y1, 1, V("Fechadura"), ocultarPlanta);
+        Construcao.Ferragens.BarraAntipanico(b, nome + " barra antipânico", b.X(r.X0, "40mm"), b.X(r.X1, "-40mm"), za, y1, 1, V("Antipanico"), ocultarPlanta);
 
-        var (xh, sh) = dob == Dobradica.Esquerda ? (r.X0, "") : (r.X1, "-");
-        var xm0 = b.X(xh, sh + "Puxador_Recuo");
-        var xm1 = b.X(xm0, sh + "Mola_Comprimento");
-        b.Caixa(nome + " mola aérea", Eixo.Y, sh == "-" ? (xm1, xm0) : (xm0, xm1), (b.Y(y0, "-Mola_Profundidade"), y0), (b.Z(r.Z1, "-Mola_Altura"), r.Z1),
-            Est(SubcategoriaVetra.Ferragem, fer, V("Mola_Aerea"), ocultarPlanta, true));
+        var (xh, dentroH) = dob == Dobradica.Esquerda ? (r.X0, 1) : (r.X1, -1);
+        Construcao.Ferragens.MolaAerea(b, nome + " mola aérea", xh, dentroH, r.Z1, y0, -1, V("Mola_Aerea"), ocultarPlanta);
 
         if (!dobradicas) return;
-        var xd0 = b.X(xh, "-Dobradica_Largura / 2");
-        var xd1 = b.X(xh, "Dobradica_Largura / 2");
-        for (var i = 1; i <= 3; i++)
-        {
-            var zc = b.Fracao(Eixo.Z, r.Z0, r.Z1, i, 4);
-            b.Caixa($"{nome} dobradiça {i}", Eixo.Y, (xd0, xd1), (b.Y(y0, "-Dobradica_Projecao"), y0),
-                (b.Z(zc, "-Dobradica_Altura / 2"), b.Z(zc, "Dobradica_Altura / 2")),
-                Est(SubcategoriaVetra.Ferragem, fer, V("Dobradicas"), ocultarPlanta, true));
-        }
+        // três dobradiças: 250 mm da base, 200 mm do topo e no meio
+        var z1 = b.Z(r.Z0, "300mm");
+        var z3 = b.Z(r.Z1, "-250mm");
+        var z2 = b.Meio(Eixo.Z, z1, z3);
+        var i = 0;
+        foreach (var zc in new[] { z1, z2, z3 })
+            Construcao.Ferragens.Dobradica(b, $"{nome} dobradiça {++i}", xh, y0, zc, V("Dobradicas"), ocultarPlanta);
     }
 
     // ================================================================== porta de giro (1 a 4 folhas, vaivém, pivotante)
@@ -342,15 +334,19 @@ public static class Portas
             if (folhas == 1) dob = Dobradica.Esquerda;
             var r = new RetXZ(a, c, q.ZL0, q.ZL1);
             var nomeFolha = limites.Count == 1 ? "Folha" : $"Folha {k + 1}";
-            Folha(b, nomeFolha, r, q.YF0, q.YF1, dob, ocultarPlanta: true, dobradicas: giro == Giro.Normal, extras: folhas <= 2);
+            // portas de giro: folha detalhada quando fechada, folha girada no ângulo "Abertura" quando aberta
+            var visFechada = giro == Giro.Normal ? AberturaFolha.Fechada : null;
+            if (giro == Giro.Normal) AberturaFolha.Garantir(b);
+            Folha(b, nomeFolha, r, q.YF0, q.YF1, dob, ocultarPlanta: true, vis: visFechada, dobradicas: giro == Giro.Normal, extras: folhas <= 2);
             porFolha?.Invoke(b, nomeFolha, r, q.YF0, q.YF1, dob);
 
             var (xh, xt) = dob == Dobradica.Esquerda ? (a, c) : (c, a);
             switch (giro)
             {
                 case Giro.Normal:
-                    b.SimboloGiroPlanta($"Giro {nomeFolha}", xh, xt, q.YF0, true, null);
-                    b.SimboloAbertura($"Abertura {nomeFolha}", r, TipoFolha.Giro, dob, null);
+                    b.SimboloGiroPlanta($"Giro {nomeFolha}", xh, xt, q.YF0, true, visFechada);
+                    b.SimboloAbertura($"Abertura {nomeFolha}", r, TipoFolha.Giro, dob, visFechada);
+                    AberturaFolha.FolhaAberta(b, $"{nomeFolha} aberta", xh, xt, q.YF0, "Folha_Espessura", true, q.ZL0, q.ZL1, "Material_Folha", null);
                     break;
                 case Giro.Vaivem:
                 {

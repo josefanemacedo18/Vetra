@@ -30,6 +30,8 @@ public sealed class ErroExpressao(string mensagem) : Exception(mensagem);
 
 public abstract record No;
 public sealed record NoNumero(double Valor) : No;
+/// <summary>Comprimento literal em milímetros (impresso como "80mm", sintaxe aceita pelas fórmulas do Revit).</summary>
+public sealed record NoMedida(double Mm) : No;
 public sealed record NoRef(string Nome) : No;
 public sealed record NoNegativo(No A) : No;
 public sealed record NoBinario(string Op, No A, No B) : No;
@@ -151,6 +153,14 @@ public static class Expressao
                 var s = t[ini.._i];
                 if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v))
                     throw new ErroExpressao($"Número inválido \"{s}\" em \"{t}\".");
+                // sufixo de unidade: 80mm ou 80 mm
+                var j = _i;
+                while (j < t.Length && t[j] == ' ') j++;
+                if (j + 1 < t.Length && t[j] == 'm' && t[j + 1] == 'm' && (j + 2 == t.Length || !(char.IsLetterOrDigit(t[j + 2]) || t[j + 2] == '_')))
+                {
+                    _i = j + 2;
+                    return new NoMedida(v);
+                }
                 return new NoNumero(v);
             }
             if (char.IsLetter(c) || c == '_')
@@ -189,6 +199,7 @@ public static class Expressao
         NoBinario { Op: "*" or "/" } => 3,
         NoNegativo => 4,
         NoNumero n when n.Valor < 0 => 4,
+        NoMedida m when m.Mm < 0 => 4,
         NoBinario { Op: "^" } => 5,
         _ => 6,
     };
@@ -198,8 +209,10 @@ public static class Expressao
         var s = no switch
         {
             NoNumero n => Numero(n.Valor),
+            NoMedida m => Numero(m.Mm) + "mm",
             NoRef r => r.Nome,
-            NoNegativo u => "-" + Imprimir(u.A, 4),
+            // "-(x ^ 2)": a precedência do sinal diante da potência varia entre calculadoras; os parênteses evitam ambiguidade
+            NoNegativo u => "-" + Imprimir(u.A, u.A is NoBinario { Op: "^" } ? 7 : 4),
             NoFuncao f => f.Nome + "(" + string.Join(", ", f.Args.Select(a => Imprimir(a, 0))) + ")",
             NoBinario b => b.Op switch
             {
@@ -214,7 +227,7 @@ public static class Expressao
     }
 
     // operando direito negativo sempre entre parênteses: "a * (-b)" em vez de "a * -b"
-    private static int Direito(No no, int minimo) => no is NoNegativo || no is NoNumero { Valor: < 0 } ? 7 : minimo;
+    private static int Direito(No no, int minimo) => no is NoNegativo || no is NoNumero { Valor: < 0 } || no is NoMedida { Mm: < 0 } ? 7 : minimo;
 
     public static string Numero(double v)
     {
@@ -229,6 +242,11 @@ public static class Expressao
     public static string Canonica(string texto) => Imprimir(Normalizar(Analisar(texto)));
 
     public static No Normalizar(No no) => Linear.DeNo(no).ParaNo();
+
+    /// <summary>Divide uma expressão de comprimento em parte variável (nula se não houver) e constante em mm.</summary>
+    public static (No? Variavel, double Mm) SepararMedida(No no) => Linear.DeNo(no).SepararMedida();
+
+    private static readonly NoMedida MilimetroUnitario = new(1);
 
     /// <summary>Combinação linear Σ coef·termo com coeficientes racionais.</summary>
     private sealed class Linear
@@ -246,6 +264,19 @@ public static class Expressao
         }
 
         public bool EhConstante => _termos.Count == 0;
+
+        /// <summary>Separa a parte em milímetros constantes (termos "k·1mm") do restante.</summary>
+        public (No? Variavel, double Mm) SepararMedida()
+        {
+            var resto = new Linear { _const = _const };
+            var mm = 0.0;
+            foreach (var kv in _termos)
+            {
+                if (kv.Value.T == MilimetroUnitario) mm = (double)kv.Value.C.Num / kv.Value.C.Den;
+                else resto._termos[kv.Key] = kv.Value;
+            }
+            return (resto._termos.Count == 0 && resto._const.EhZero ? null : resto.ParaNo(), mm);
+        }
         public Racional ValorConstante => _const;
 
         public static Linear Somar(Linear a, Linear b, Racional fatorB)
@@ -277,6 +308,10 @@ public static class Expressao
                     return Constante(r);
                 case NoNumero n:
                     return Termo(n);
+                case NoMedida m when Racional.TentarDe(m.Mm, out var rm):
+                    return Termo(MilimetroUnitario).Escalar(rm);
+                case NoMedida m:
+                    return Termo(m);
                 case NoRef:
                     return Termo(no);
                 case NoNegativo u:
@@ -312,11 +347,13 @@ public static class Expressao
         public No ParaNo()
         {
             No? acc = null;
-            foreach (var (c, t) in _termos.Values)
+            // termos em mm por último, como as constantes: "Largura - 80mm"
+            foreach (var (c, t) in _termos.Values.OrderBy(x => x.T == MilimetroUnitario))
             {
                 var abs = c.Abs();
                 No termo = t;
-                if (abs.Num != 1) termo = new NoBinario("*", new NoNumero(abs.Num), termo);
+                if (t == MilimetroUnitario) termo = new NoMedida(abs.Num);
+                else if (abs.Num != 1) termo = new NoBinario("*", new NoNumero(abs.Num), termo);
                 if (abs.Den != 1) termo = new NoBinario("/", termo, new NoNumero(abs.Den));
                 if (acc == null) acc = c.Negativo ? new NoNegativo(termo) : termo;
                 else acc = new NoBinario(c.Negativo ? "-" : "+", acc, termo);
@@ -401,6 +438,9 @@ public static class Expressao
     {
         switch (no)
         {
+            case NoMedida m when Math.Abs(m.Mm - Math.Round(m.Mm)) > 1e-12:
+                yield return $"medida decimal {Numero(m.Mm)}mm (use frações inteiras)";
+                break;
             case NoNumero n when Math.Abs(n.Valor - Math.Round(n.Valor)) > 1e-12:
                 yield return $"número decimal {Numero(n.Valor)} (use frações inteiras, o separador decimal varia com o idioma do Revit)";
                 break;
@@ -427,6 +467,7 @@ public static class Expressao
         switch (no)
         {
             case NoNumero n: return new Valor(n.Valor, Unidade.Numero);
+            case NoMedida m: return new Valor(m.Mm, Unidade.Distancia);
             case NoRef r: return resolver(r.Nome);
             case NoNegativo u:
             {

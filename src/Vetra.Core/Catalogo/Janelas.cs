@@ -121,6 +121,20 @@ public static class Janelas
     /// <summary>Folha (caixilho) com vidro ou lâminas, divisões, fecho e símbolo de abertura.</summary>
     internal static void Folha(ReceitaBuilder b, string nome, RetXZ r, string y0, TipoFolha tipo, Dobradica dob, TipoFolha simbolo, string? vis)
     {
+        if (tipo is TipoFolha.Giro or TipoFolha.OsciloBatente)
+        {
+            // janela de abrir: caixilho detalhado quando fechado; aberto para dentro no ângulo "Abertura"
+            AberturaFolha.Garantir(b);
+            using (b.SomenteSe(AberturaFolha.Fechada)) FolhaDetalhada(b, nome, r, y0, tipo, dob, simbolo, vis);
+            var (xh, xt) = dob == Dobradica.Esquerda ? (r.X0, r.X1) : (r.X1, r.X0);
+            AberturaFolha.FolhaAberta(b, nome + " aberta", xh, xt, y0, "Folha_Prof", true, r.Z0, r.Z1, "Material_Vidro", vis);
+            return;
+        }
+        FolhaDetalhada(b, nome, r, y0, tipo, dob, simbolo, vis);
+    }
+
+    private static void FolhaDetalhada(ReceitaBuilder b, string nome, RetXZ r, string y0, TipoFolha tipo, Dobradica dob, TipoFolha simbolo, string? vis)
+    {
         var y1 = b.Y(y0, "Folha_Prof");
         var ri = b.AnelXZ(nome, r, "Folha_Perfil", y0, y1, Est(SubcategoriaVetra.Folha, "Material_Folha", vis));
         if (tipo == TipoFolha.Veneziana)
@@ -137,35 +151,38 @@ public static class Janelas
     internal static void Fecho(ReceitaBuilder b, string nome, RetXZ r, string y0, TipoFolha tipo, Dobradica dob, string? vis)
     {
         if (tipo is TipoFolha.Fixo or TipoFolha.Veneziana) return;
-        var est = Est(SubcategoriaVetra.Ferragem, "Material_Ferragem", E(vis, "Fechos"), fino: true);
-        var y = (b.Y(y0, "-Puxador_Projecao"), y0);
+        var v = E(vis, "Fechos");
+        var perfil = b.Tem("Folha_Perfil") ? "Folha_Perfil / 2" : "25mm";
         switch (tipo)
         {
             case TipoFolha.MaximAr:
-            case TipoFolha.Basculante:
             case TipoFolha.PivoHorizontal:
+            case TipoFolha.Basculante:
             {
+                // manopla deitada no centro da travessa (inferior no maxim-ar, superior no basculante)
                 var xm = b.Meio(Eixo.X, r.X0, r.X1);
-                var zb = tipo == TipoFolha.Basculante ? b.Z(r.Z1, "-Folha_Perfil / 2 - Puxador_Secao / 2") : b.Z(r.Z0, "Folha_Perfil / 2 - Puxador_Secao / 2");
-                b.Caixa(nome + " fecho", Eixo.Y, (b.X(xm, "-Puxador_Comprimento / 2"), b.X(xm, "Puxador_Comprimento / 2")), y, (zb, b.Z(zb, "Puxador_Secao")), est);
+                var z = tipo == TipoFolha.Basculante ? b.Z(r.Z1, Neg(perfil)) : b.Z(r.Z0, perfil);
+                Ferragens.Manopla(b, nome + " manopla", xm, z, y0, -1, true, v);
                 break;
             }
             case TipoFolha.Guilhotina:
             {
                 var xm = b.Meio(Eixo.X, r.X0, r.X1);
-                var zb = b.Z(r.Z1, "-Folha_Perfil / 2 - Puxador_Secao / 2");
-                b.Caixa(nome + " fecho", Eixo.Y, (b.X(xm, "-Puxador_Comprimento / 2"), b.X(xm, "Puxador_Comprimento / 2")), y, (zb, b.Z(zb, "Puxador_Secao")), est);
+                Ferragens.FechoConcha(b, nome + " fecho", xm, b.Z(r.Z1, Neg(perfil)), y0, -1, v);
+                break;
+            }
+            case TipoFolha.Correr:
+            {
+                // fecho concha no montante de encontro, a meia altura
+                var (xl, s) = dob == Dobradica.Esquerda ? (r.X1, "-") : (r.X0, "");
+                Ferragens.FechoConcha(b, nome + " fecho", b.X(xl, s + "(" + perfil + ")"), b.Meio(Eixo.Z, r.Z0, r.Z1), y0, -1, v);
                 break;
             }
             default:
             {
-                // giro, oscilo, correr, pivô vertical: fecho vertical no lado oposto à dobradiça
+                // giro, oscilo-batente e pivô vertical: manopla (cremona) no montante oposto à dobradiça
                 var (xl, s) = dob == Dobradica.Esquerda ? (r.X1, "-") : (r.X0, "");
-                var xa = b.X(xl, s + "(Folha_Perfil / 2 - Puxador_Secao / 2)");
-                var xb = b.X(xa, s + "Puxador_Secao");
-                var zm = b.Meio(Eixo.Z, r.Z0, r.Z1);
-                var xs = s == "-" ? (xb, xa) : (xa, xb);
-                b.Caixa(nome + " fecho", Eixo.Y, xs, y, (b.Z(zm, "-Puxador_Comprimento / 2"), b.Z(zm, "Puxador_Comprimento / 2")), est);
+                Ferragens.Manopla(b, nome + " manopla", b.X(xl, s + "(" + perfil + ")"), b.Meio(Eixo.Z, r.Z0, r.Z1), y0, -1, false, v);
                 break;
             }
         }

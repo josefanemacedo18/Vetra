@@ -25,6 +25,8 @@ public sealed class EspecificacaoFamilia
     public List<TipoFamilia>? Tipos { get; set; }
     /// <summary>Esquadria personalizada (criador de esquadrias); quando presente, substitui a receita do catálogo.</summary>
     public Esquadrias.GradeEsquadria? Grade { get; set; }
+    /// <summary>Parâmetros construtivos que o usuário quer continuar editando na família (fora do conjunto essencial).</summary>
+    public List<string>? Editaveis { get; set; }
 
     private static readonly JsonSerializerOptions Opcoes = new()
     {

@@ -210,6 +210,75 @@ public sealed class GradeEsquadria
         no.Abertura = AberturaCelula.Fixo;
     }
 
+    /// <summary>
+    /// Acrescenta uma célula com o mesmo conteúdo ao lado (<see cref="DivisaoGrade.Colunas"/>) ou acima/abaixo
+    /// (<see cref="DivisaoGrade.Linhas"/>) da célula. Folhas de giro vizinhas ficam espelhadas (par de folhas) e,
+    /// num grupo de correr, a nova folha também corre. Retorna o caminho da nova célula.
+    /// </summary>
+    public int[] Inserir(IReadOnlyList<int> caminho, DivisaoGrade direcao, bool depois)
+    {
+        if (direcao == DivisaoGrade.Nenhuma) throw new ArgumentException("Escolha colunas ou linhas.");
+        var no = No(caminho);
+        if (!no.EhCelula) throw new InvalidOperationException("Selecione uma célula (não um grupo).");
+        var pai = Pai(caminho);
+        var nova = new NoGrade();
+        nova.CopiarConteudo(no);
+        nova.Medida = null;
+        nova.Rotulo = null;
+        if (direcao == DivisaoGrade.Colunas) nova.Abertura = Espelhar(no.Abertura, depois);
+        if (pai != null && pai.Divisao == direcao)
+        {
+            if (!pai.Correr && nova.Abertura is AberturaCelula.Correr or AberturaCelula.PortaCorrer) nova.Abertura = AberturaCelula.Fixo;
+            if (pai.Correr) nova.Abertura = Tipo == TipoEsquadria.Porta ? AberturaCelula.PortaCorrer : AberturaCelula.Correr;
+            nova.Peso = no.Medida == null ? no.Peso : Math.Max(1, (int)Math.Round(LayoutGrade.Calcular(this).Medida(caminho) / 10));
+            var i = caminho[^1] + (depois ? 1 : 0);
+            pai.Filhos.Insert(i, nova);
+            Normalizar(pai);
+            return caminho.Take(caminho.Count - 1).Append(i).ToArray();
+        }
+        var antiga = new NoGrade();
+        antiga.CopiarConteudo(no);
+        antiga.Medida = null;
+        if (nova.Abertura is AberturaCelula.Correr or AberturaCelula.PortaCorrer) nova.Abertura = AberturaCelula.Fixo;
+        if (antiga.Abertura is AberturaCelula.Correr or AberturaCelula.PortaCorrer) antiga.Abertura = AberturaCelula.Fixo;
+        no.Divisao = direcao;
+        no.Correr = false;
+        no.Filhos = depois ? new List<NoGrade> { antiga, nova } : new List<NoGrade> { nova, antiga };
+        no.Abertura = AberturaCelula.Fixo;
+        return caminho.Append(depois ? 1 : 0).ToArray();
+    }
+
+    /// <summary>Folha de giro ao lado de outra abre para o lado oposto (par de folhas com encontro no meio).</summary>
+    private static AberturaCelula Espelhar(AberturaCelula a, bool depois) => a switch
+    {
+        AberturaCelula.GiroEsquerda when depois => AberturaCelula.GiroDireita,
+        AberturaCelula.GiroDireita when !depois => AberturaCelula.GiroEsquerda,
+        AberturaCelula.PortaGiroEsquerda when depois => AberturaCelula.PortaGiroDireita,
+        AberturaCelula.PortaGiroDireita when !depois => AberturaCelula.PortaGiroEsquerda,
+        _ => a,
+    };
+
+    /// <summary>Transforma a célula em <paramref name="folhas"/> folhas de correr (2 a 6); com 4 ou mais, as das pontas ficam fixas.</summary>
+    public void FolhasDeCorrer(IReadOnlyList<int> caminho, int folhas)
+    {
+        if (folhas < 2 || folhas > 6) throw new ArgumentOutOfRangeException(nameof(folhas), "De 2 a 6 folhas.");
+        var no = No(caminho);
+        if (!no.EhCelula) throw new InvalidOperationException("Selecione uma célula (não um grupo).");
+        var movel = Tipo == TipoEsquadria.Porta ? AberturaCelula.PortaCorrer : AberturaCelula.Correr;
+        var filhos = Enumerable.Range(0, folhas).Select(i =>
+        {
+            var c = new NoGrade();
+            c.CopiarConteudo(no);
+            c.Rotulo = null;
+            c.Abertura = folhas >= 4 && (i == 0 || i == folhas - 1) ? AberturaCelula.Fixo : movel;
+            return c;
+        }).ToList();
+        no.Divisao = DivisaoGrade.Colunas;
+        no.Correr = true;
+        no.Filhos = filhos;
+        no.Abertura = AberturaCelula.Fixo;
+    }
+
     /// <summary>Remove a célula; as irmãs ocupam o espaço. Se sobrar só uma, o grupo vira essa célula.</summary>
     public void Remover(IReadOnlyList<int> caminho)
     {

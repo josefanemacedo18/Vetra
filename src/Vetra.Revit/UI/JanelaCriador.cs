@@ -89,6 +89,7 @@ public sealed class JanelaCriador : Window
     private readonly Image _previa = new() { Height = 180, Stretch = Stretch.Uniform };
     private readonly DispatcherTimer _atraso = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private readonly ComboBox _modelos = new() { Width = 280 };
+    private readonly TextBox _quantidade = new() { Width = 36, Text = "3", VerticalContentAlignment = VerticalAlignment.Center, ToolTip = "Quantidade de folhas, colunas ou linhas" };
     private readonly TextBox _pasta = new() { MinWidth = 320 };
     private readonly CheckBox _carregar = new() { Content = "Carregar no projeto", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
@@ -205,6 +206,22 @@ public sealed class JanelaCriador : Window
         ferramentas.Children.Add(Botao("Copiar preenchimento para todas", (_, _) => CopiarParaTodas()));
         DockPanel.SetDock(ferramentas, Dock.Top);
         centro.Children.Add(ferramentas);
+
+        // folhas: acrescentar ao lado/acima, várias folhas de correr e divisão em N partes
+        var folhas = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
+        folhas.Children.Add(new TextBlock { Text = "Folhas:", FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+        folhas.Children.Add(Botao("+ à esquerda", (_, _) => InserirFolha(DivisaoGrade.Colunas, false)));
+        folhas.Children.Add(Botao("+ à direita", (_, _) => InserirFolha(DivisaoGrade.Colunas, true)));
+        folhas.Children.Add(Botao("+ faixa acima", (_, _) => InserirFolha(DivisaoGrade.Linhas, true)));
+        folhas.Children.Add(Botao("+ faixa abaixo", (_, _) => InserirFolha(DivisaoGrade.Linhas, false)));
+        folhas.Children.Add(new TextBlock { Text = "   N =", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 4, 0) });
+        folhas.Children.Add(_quantidade);
+        folhas.Children.Add(Botao("folhas de correr", (_, _) => FolhasDeCorrer(Quantidade(2, 6))));
+        folhas.Children.Add(Botao("colunas", (_, _) => Dividir(DivisaoGrade.Colunas, Quantidade(2, 12))));
+        folhas.Children.Add(Botao("linhas", (_, _) => Dividir(DivisaoGrade.Linhas, Quantidade(2, 12))));
+        folhas.Children.Add(Botao("Galeria de modelos...", (_, _) => AbrirGaleria()));
+        DockPanel.SetDock(folhas, Dock.Top);
+        centro.Children.Add(folhas);
         var dica = new TextBlock
         {
             Text = "Clique numa célula para selecionar (Ctrl para várias). Arraste as divisórias para mudar as medidas. Delete remove a célula; Ctrl+Z / Ctrl+Y desfazem e refazem.",
@@ -255,6 +272,20 @@ public sealed class JanelaCriador : Window
         _canvas.MouseLeftButtonDown += CanvasMouseDown;
         _canvas.MouseMove += CanvasMouseMove;
         _canvas.MouseLeftButtonUp += CanvasMouseUp;
+        _canvas.MouseRightButtonDown += (o, e) =>
+        {
+            // clique direito seleciona a célula sob o mouse (se ainda não estiver selecionada) e abre o menu
+            var pt = e.GetPosition(_canvas);
+            var cel = _layout.Localizar(MX(pt.X), MZ(pt.Y));
+            if (cel != null && !_selecao.Any(c => c.SequenceEqual(cel)))
+            {
+                _selecao.Clear();
+                _selecao.Add(cel);
+                CarregarCelula();
+                Desenhar();
+            }
+        };
+        _canvas.ContextMenu = MenuCelula();
         PreviewKeyDown += Tecla;
 
         PreencherModelos();
@@ -391,6 +422,129 @@ public sealed class JanelaCriador : Window
         if (_selecao.Count == 0) { Avisar("Selecione uma célula no desenho."); return; }
         var alvos = _selecao.OrderByDescending(c => string.Join(".", c.Select(i => i.ToString("000")))).ToList();
         Alterar(() => { foreach (var c in alvos) _g.Dividir(c, d, partes); }, true);
+    }
+
+    private int Quantidade(int min, int max)
+    {
+        var n = int.TryParse(_quantidade.Text.Trim(), out var v) ? v : min;
+        n = Math.Clamp(n, min, max);
+        _quantidade.Text = n.ToString(CultureInfo.InvariantCulture);
+        return n;
+    }
+
+    /// <summary>Acrescenta uma folha/faixa igual à célula selecionada, ao lado ou acima/abaixo, e seleciona a nova.</summary>
+    private void InserirFolha(DivisaoGrade d, bool depois)
+    {
+        if (_selecao.Count == 0) { Avisar("Selecione uma célula no desenho."); return; }
+        var c = _selecao[0];
+        int[]? nova = null;
+        Alterar(() => nova = _g.Inserir(c, d, depois), true);
+        if (nova != null && CaminhoValido(nova))
+        {
+            _selecao.Add(nova);
+            CarregarCelula();
+            Desenhar();
+        }
+    }
+
+    private void FolhasDeCorrer(int n)
+    {
+        if (_selecao.Count == 0) { Avisar("Selecione uma célula no desenho."); return; }
+        var c = _selecao[0];
+        Alterar(() => _g.FolhasDeCorrer(c, n), true);
+    }
+
+    /// <summary>Menu do clique direito no desenho: divisões, folhas e aberturas mais usadas.</summary>
+    private ContextMenu MenuCelula()
+    {
+        var m = new ContextMenu();
+        MenuItem Item(string texto, Action acao)
+        {
+            var i = new MenuItem { Header = texto };
+            i.Click += (_, _) => acao();
+            return i;
+        }
+        m.Items.Add(Item("+ Folha à esquerda", () => InserirFolha(DivisaoGrade.Colunas, false)));
+        m.Items.Add(Item("+ Folha à direita", () => InserirFolha(DivisaoGrade.Colunas, true)));
+        m.Items.Add(Item("+ Faixa acima (bandeira)", () => InserirFolha(DivisaoGrade.Linhas, true)));
+        m.Items.Add(Item("+ Faixa abaixo", () => InserirFolha(DivisaoGrade.Linhas, false)));
+        m.Items.Add(new Separator());
+        var correr = new MenuItem { Header = "Folhas de correr" };
+        for (var n = 2; n <= 6; n++)
+        {
+            var k = n;
+            correr.Items.Add(Item($"{k} folhas", () => FolhasDeCorrer(k)));
+        }
+        m.Items.Add(correr);
+        var dividir = new MenuItem { Header = "Dividir" };
+        for (var n = 2; n <= 6; n++)
+        {
+            var k = n;
+            dividir.Items.Add(Item($"{k} colunas", () => Dividir(DivisaoGrade.Colunas, k)));
+        }
+        for (var n = 2; n <= 4; n++)
+        {
+            var k = n;
+            dividir.Items.Add(Item($"{k} linhas", () => Dividir(DivisaoGrade.Linhas, k)));
+        }
+        m.Items.Add(dividir);
+        var abertura = new MenuItem { Header = "Abertura" };
+        foreach (var a in Enum.GetValues<AberturaCelula>())
+        {
+            var x = a;
+            abertura.Items.Add(Item(GradeEsquadria.NomeAbertura(x), () => NasCelulas(c => c.Abertura = x)));
+        }
+        m.Items.Add(abertura);
+        var preench = new MenuItem { Header = "Preenchimento" };
+        foreach (var p in Enum.GetValues<PreenchimentoCelula>())
+        {
+            var x = p;
+            preench.Items.Add(Item(GradeEsquadria.NomePreenchimento(x), () => NasCelulas(c => c.Preenchimento = x)));
+        }
+        m.Items.Add(preench);
+        m.Items.Add(new Separator());
+        m.Items.Add(Item("Mesclar grupo", () => NaSelecao(c => _g.Mesclar(c), true)));
+        m.Items.Add(Item("Igualar medidas", () => NaSelecao(c => _g.Igualar(c), false)));
+        m.Items.Add(Item("Remover célula", () => NaSelecao(c => _g.Remover(c), true)));
+        return m;
+    }
+
+    /// <summary>Galeria visual: modelos prontos e da biblioteca, com miniatura; clique para começar dele.</summary>
+    private void AbrirGaleria()
+    {
+        var janela = new Window
+        {
+            Title = "Galeria de esquadrias", Width = 1180, Height = 760, Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        };
+        var painel = new WrapPanel { Margin = new Thickness(8) };
+        var itens = _biblioteca.Listar().Select(i => (Nome: "★ " + i.Nome, i.Grade))
+            .Concat(ModelosGrade.Modelos.Select(m => (Nome: m.Grade.Nome.Replace("Vetra ", ""), m.Grade)));
+        foreach (var (nome, grade) in itens)
+        {
+            Image img;
+            try
+            {
+                var r = Vetra.Core.Catalogo.CatalogoVetra.Finalizar(ConstrutorGrade.ParaReceita(grade));
+                img = new Image { Source = PreVisualizacao.Criar(Vetra.Core.Visualizacao.Miniatura.Gerar(r), 260, 130), Width = 260, Height = 130 };
+            }
+            catch
+            {
+                continue;
+            }
+            var cartao = new StackPanel { Width = 270 };
+            cartao.Children.Add(img);
+            cartao.Children.Add(new TextBlock { Text = nome, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 2, 4, 4) });
+            var botao = new Button { Content = cartao, Margin = new Thickness(4), Padding = new Thickness(2), Background = Brushes.White };
+            var escolhida = grade;
+            botao.Click += (_, _) =>
+            {
+                Substituir(escolhida.Copiar());
+                janela.Close();
+            };
+            painel.Children.Add(botao);
+        }
+        janela.Content = new ScrollViewer { Content = painel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        janela.ShowDialog();
     }
 
     private void NaSelecao(Action<int[]> acao, bool limpar)

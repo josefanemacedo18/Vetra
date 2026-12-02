@@ -47,7 +47,7 @@ public static class Traducao
         ["Laminas_Cortina"] = "Curtain_Slats", ["Laminas_Exaustao"] = "Exhaust_Louvers", ["Laminas_Folha"] = "Leaf_Louvers", ["Laminas_Vidro"] = "Glass_Louvers",
         ["Largura"] = "Width", ["Largura_2"] = "Width_2", ["Largura_Central"] = "Center_Width", ["Lateral_Largura"] = "Sidelight_Width",
         ["Lateral_Vidro"] = "Sidelight_Glazed", ["Linhas"] = "Rows", ["Luva"] = "Sleeve", ["Luva_Espessura"] = "Sleeve_Thickness",
-        ["Macaneta_Altura"] = "Handle_Height", ["Marco_Face"] = "Frame_Face", ["Marco_Prof"] = "Frame_Profile_Depth", ["Material_Bancada"] = "Material_Counter",
+        ["Macaneta_Altura"] = "Handle_Height", ["Modelo_Macaneta"] = "Handle_Model", ["Abertura"] = "Opening_Angle", ["Folha_Fechada"] = "Leaf_Closed", ["Abertura_Seno"] = "Opening_Sine", ["Abertura_Cosseno"] = "Opening_Cosine", ["Marco_Face"] = "Frame_Face", ["Marco_Prof"] = "Frame_Profile_Depth", ["Material_Bancada"] = "Material_Counter",
         ["Material_Base"] = "Material_Base", ["Material_Batente"] = "Material_Frame", ["Material_Borda"] = "Material_Curb", ["Material_Brise"] = "Material_Sunshade",
         ["Material_Caixilho"] = "Material_Sash", ["Material_Cobertura"] = "Material_Roof", ["Material_Contramarco"] = "Material_Subframe",
         ["Material_Estrutura"] = "Material_Structure", ["Material_Ferragem"] = "Material_Hardware", ["Material_Folha"] = "Material_Leaf", ["Material_Fundo"] = "Material_Backpan",

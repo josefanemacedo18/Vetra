@@ -3,7 +3,7 @@
 > Gerada por `dotnet run --project tools/GerarDoc`. Elevação vista do lado interno e planta em corte (portas a 1,20 m, janelas a meia altura).
 > Claraboias e vãos em laje: vista lateral e planta de topo. Linhas tracejadas vermelhas: recortes (vazios) e símbolos de abertura.
 
-## Portas (127)
+## Portas (131)
 
 | | |
 |---|---|
@@ -70,9 +70,11 @@
 | <img src="miniaturas/GRD-POR-06.svg" width="420" alt="Vetra Porta-Janela de Correr com Bandeira"><br>**Porta-Janela de Correr com Bandeira** `GRD-POR-06` | <img src="miniaturas/GRD-POR-07.svg" width="420" alt="Vetra Porta de Correr 4 Folhas com Fixos"><br>**Porta de Correr 4 Folhas com Fixos** `GRD-POR-07` |
 | <img src="miniaturas/GRD-POR-08.svg" width="420" alt="Vetra Porta Vaivém de Vidro"><br>**Porta Vaivém de Vidro** `GRD-POR-08` | <img src="miniaturas/GRD-POR-09.svg" width="420" alt="Vetra Porta Francesa com Pinázios e Bandeira"><br>**Porta Francesa com Pinázios e Bandeira** `GRD-POR-09` |
 | <img src="miniaturas/GRD-POR-10.svg" width="420" alt="Vetra Porta com Laterais de Treliça"><br>**Porta com Laterais de Treliça** `GRD-POR-10` | <img src="miniaturas/GRD-POR-11.svg" width="420" alt="Vetra Porta Ripada Horizontal"><br>**Porta Ripada Horizontal** `GRD-POR-11` |
-| <img src="miniaturas/GRD-POR-12.svg" width="420" alt="Vetra Porta de Ferro com Grade e Vidro"><br>**Porta de Ferro com Grade e Vidro** `GRD-POR-12` |  |
+| <img src="miniaturas/GRD-POR-12.svg" width="420" alt="Vetra Porta de Ferro com Grade e Vidro"><br>**Porta de Ferro com Grade e Vidro** `GRD-POR-12` | <img src="miniaturas/GRD-POR-13.svg" width="420" alt="Vetra Porta de 6 Almofadas"><br>**Porta de 6 Almofadas** `GRD-POR-13` |
+| <img src="miniaturas/GRD-POR-14.svg" width="420" alt="Vetra Porta de 4 Almofadas Horizontais"><br>**Porta de 4 Almofadas Horizontais** `GRD-POR-14` | <img src="miniaturas/GRD-POR-15.svg" width="420" alt="Vetra Porta Dupla Colonial com Bandeira"><br>**Porta Dupla Colonial com Bandeira** `GRD-POR-15` |
+| <img src="miniaturas/GRD-POR-16.svg" width="420" alt="Vetra Porta de Correr 4 Folhas com Bandeira"><br>**Porta de Correr 4 Folhas com Bandeira** `GRD-POR-16` |  |
 
-## Janelas (90)
+## Janelas (92)
 
 | | |
 |---|---|
@@ -120,7 +122,8 @@
 | <img src="miniaturas/GRD-JAN-07.svg" width="420" alt="Vetra Janela de Correr com Veneziana Lateral"><br>**Janela de Correr com Veneziana Lateral** `GRD-JAN-07` | <img src="miniaturas/GRD-JAN-08.svg" width="420" alt="Vetra Janela Oscilo-Batente com Fixo"><br>**Janela Oscilo-Batente com Fixo** `GRD-JAN-08` |
 | <img src="miniaturas/GRD-JAN-09.svg" width="420" alt="Vetra Janela Pivotante entre Fixos"><br>**Janela Pivotante entre Fixos** `GRD-JAN-09` | <img src="miniaturas/GRD-JAN-10.svg" width="420" alt="Vetra Janela de Banheiro Basculante sobre Fixo"><br>**Janela de Banheiro Basculante sobre Fixo** `GRD-JAN-10` |
 | <img src="miniaturas/GRD-JAN-11.svg" width="420" alt="Vetra Janela Mosaico de Vidros"><br>**Janela Mosaico de Vidros** `GRD-JAN-11` | <img src="miniaturas/GRD-JAN-12.svg" width="420" alt="Vetra Janela com Treliça e Giro"><br>**Janela com Treliça e Giro** `GRD-JAN-12` |
-| <img src="miniaturas/GRD-JAN-13.svg" width="420" alt="Vetra Janela Gradeada com Maxim-Ar"><br>**Janela Gradeada com Maxim-Ar** `GRD-JAN-13` | <img src="miniaturas/GRD-JAN-14.svg" width="420" alt="Vetra Vitrine com Bandeira Basculante"><br>**Vitrine com Bandeira Basculante** `GRD-JAN-14` |
+| <img src="miniaturas/GRD-JAN-13.svg" width="420" alt="Vetra Janela Gradeada com Maxim-Ar"><br>**Janela Gradeada com Maxim-Ar** `GRD-JAN-13` | <img src="miniaturas/GRD-JAN-15.svg" width="420" alt="Vetra Janela de Correr 4 Folhas com Bandeira"><br>**Janela de Correr 4 Folhas com Bandeira** `GRD-JAN-15` |
+| <img src="miniaturas/GRD-JAN-16.svg" width="420" alt="Vetra Janela Colonial de Abrir com Pinázios"><br>**Janela Colonial de Abrir com Pinázios** `GRD-JAN-16` | <img src="miniaturas/GRD-JAN-14.svg" width="420" alt="Vetra Vitrine com Bandeira Basculante"><br>**Vitrine com Bandeira Basculante** `GRD-JAN-14` |
 
 ## Claraboias (36)
 

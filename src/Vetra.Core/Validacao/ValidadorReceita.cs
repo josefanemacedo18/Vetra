@@ -146,7 +146,7 @@ public static partial class ValidadorReceita
         // ---------------- avaliação por tipo
         var sinais = new Dictionary<string, int>();
         var areas = new Dictionary<string, int>();
-        foreach (var t in r.Tipos)
+        foreach (var t in Cenarios(r))
         {
             AvaliacaoReceita a;
             try { a = AvaliacaoReceita.Avaliar(r, t); }
@@ -154,6 +154,26 @@ public static partial class ValidadorReceita
             erros.AddRange(ValidarTipo(r, t, a, sinais, areas));
         }
         return erros;
+    }
+
+    /// <summary>
+    /// Tipos da receita e, para ângulos de instância (ex.: abertura da folha), cada tipo com o ângulo no mínimo,
+    /// no meio e no máximo — o usuário muda esses valores no projeto, então as cotas precisam valer em toda a faixa.
+    /// </summary>
+    public static IEnumerable<TipoFamilia> Cenarios(Receita r)
+    {
+        var angulos = r.Parametros.Where(p => p.Instancia && p.Tipo == TipoParametro.Angulo && p.Formula == null && p.Minimo != null && p.Maximo != null).ToList();
+        foreach (var t in r.Tipos)
+        {
+            yield return t;
+            foreach (var p in angulos)
+            foreach (var v in new[] { p.Minimo!.Value, (p.Minimo.Value + p.Maximo!.Value) / 2, p.Maximo.Value })
+            {
+                var c = new TipoFamilia { Nome = $"{t.Nome} ({p.Nome} {v:0})", Valores = new Dictionary<string, double>(t.Valores, StringComparer.Ordinal) };
+                c.Valores[p.Nome] = v;
+                yield return c;
+            }
+        }
     }
 
     private static IEnumerable<Contorno> Contornos(Forma f) => f switch

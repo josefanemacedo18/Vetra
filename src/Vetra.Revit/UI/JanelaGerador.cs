@@ -42,6 +42,15 @@ public sealed class JanelaGerador : Window
     private readonly CheckBox _carregar = new() { Content = "Carregar no projeto", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
     private readonly DispatcherTimer _atraso = new() { Interval = TimeSpan.FromMilliseconds(350) };
+    private readonly StackPanel _formulario = new() { Margin = new Thickness(2, 0, 2, 0) };
+    private readonly CheckBox _completa = new()
+    {
+        Content = "Família completa", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0),
+        ToolTip = "Mantém todos os parâmetros construtivos (espessuras, perfis, ferragens...) editáveis no Revit. A geração fica bem mais lenta.",
+    };
+    private readonly ComboBox _tipoMedidas = new() { Width = 220 };
+    private readonly List<(Parametro P, TextBox Caixa)> _camposMedida = new();
+    private bool _sincronizando;
 
     private readonly ConfiguracaoVetra _cfg;
     private Receita? _receita;
@@ -63,6 +72,7 @@ public sealed class JanelaGerador : Window
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         _pasta.Text = cfg.PastaSaida;
         _carregar.IsChecked = cfg.CarregarNoProjeto;
+        _completa.IsChecked = cfg.FamiliaCompleta;
         _atraso.Tick += (_, _) => { _atraso.Stop(); AtualizarPrevia(); };
 
         var raiz = new Grid { Margin = new Thickness(12) };
@@ -118,7 +128,15 @@ public sealed class JanelaGerador : Window
         linhaNome.Children.Add(_nome);
         info.Children.Add(linhaNome);
         cabecalho.Children.Add(info);
-        var moldura = new Border { BorderBrush = Brushes.LightGray, BorderThickness = new Thickness(1), Child = _previa, Background = Brushes.White };
+        var legenda = new TextBlock
+        {
+            Text = "Símbolos: as linhas se encontram no lado das dobradiças (giro), em cima (maxim-ar) ou embaixo (basculante); seta = correr.",
+            FontSize = 11, Foreground = Brushes.DimGray, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 2, 6, 4),
+        };
+        var previaComLegenda = new StackPanel();
+        previaComLegenda.Children.Add(_previa);
+        previaComLegenda.Children.Add(legenda);
+        var moldura = new Border { BorderBrush = Brushes.LightGray, BorderThickness = new Thickness(1), Child = previaComLegenda, Background = Brushes.White };
         Grid.SetColumn(moldura, 1);
         cabecalho.Children.Add(moldura);
         DockPanel.SetDock(cabecalho, Dock.Top);
@@ -130,6 +148,7 @@ public sealed class JanelaGerador : Window
         linhaPasta.Children.Add(_pasta);
         linhaPasta.Children.Add(Botao("...", (_, _) => EscolherPasta(), 32));
         linhaPasta.Children.Add(_carregar);
+        linhaPasta.Children.Add(_completa);
         rodape.Children.Add(linhaPasta);
         var botoes = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0) };
         botoes.Children.Add(Botao("Personalizar no criador...", (_, _) => AbrirCriador()));
@@ -142,9 +161,29 @@ public sealed class JanelaGerador : Window
         dir.Children.Add(rodape);
 
         var abas = new TabControl { Margin = new Thickness(0, 8, 0, 0) };
-        abas.Items.Add(new TabItem { Header = "Parâmetros", Content = _gradeParams });
+        // aba simples: medidas, desenho, peças e materiais; todos os parâmetros ficam em "Avançado"
+        _gradeParams.MaxHeight = 420;
+        var avancado = new Expander
+        {
+            Header = "Avançado: todos os parâmetros (marque \"Editável no Revit\" para manter uma medida construtiva na família)",
+            Content = _gradeParams, IsExpanded = false, Margin = new Thickness(0, 12, 0, 0),
+        };
+        var conteudo = new StackPanel();
+        conteudo.Children.Add(_formulario);
+        conteudo.Children.Add(avancado);
+        abas.Items.Add(new TabItem { Header = "Opções", Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = conteudo, Padding = new Thickness(4) } });
+        _gradeParams.CellEditEnding += (_, _) => Dispatcher.BeginInvoke(new Action(SincronizarFormulario), DispatcherPriority.Background);
+        _gradeTipos.CellEditEnding += (_, _) => Dispatcher.BeginInvoke(new Action(SincronizarFormulario), DispatcherPriority.Background);
+        _gradeTipos.SelectionChanged += (_, _) => { if (!_sincronizando && _gradeTipos.SelectedIndex >= 0) _tipoMedidas.SelectedIndex = _gradeTipos.SelectedIndex; };
+        _tipoMedidas.SelectionChanged += (_, _) =>
+        {
+            if (_sincronizando || _tipoMedidas.SelectedIndex < 0) return;
+            _gradeTipos.SelectedIndex = _tipoMedidas.SelectedIndex;
+            SincronizarFormulario();
+        };
         var painelTipos = new DockPanel();
         var botoesTipos = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
+        botoesTipos.Children.Add(Botao("Tamanhos comuns", (_, _) => TamanhosComuns()));
         botoesTipos.Children.Add(Botao("Adicionar tipo", (_, _) => AdicionarTipo()));
         botoesTipos.Children.Add(Botao("Remover tipo", (_, _) => RemoverTipo()));
         botoesTipos.Children.Add(Botao("Importar CSV", (_, _) => ImportarCsv()));
@@ -311,11 +350,27 @@ public sealed class JanelaGerador : Window
         _descricao.Text = $"{CatalogoVetra.NomeCategoria(item.Item.Categoria)} › {_receita.Grupo}\n{_receita.Descricao}\n" +
                           $"Movimento: {f.Movimento}{(f.Folhas > 0 ? $" · {f.Folhas} folha(s)" : "")} · {f.Material}\n" +
                           $"Indicado para: {string.Join(", ", f.Usos)}\n" +
-                          $"{_receita.Formas.Count} formas · {_receita.Planos.Count} planos de referência · {_receita.Parametros.Count} parâmetros";
+                          ResumoFamilia(_receita);
         _nome.Text = _receita.Nome;
         MontarTabelas(_receita);
         _status.Text = "";
         AtualizarPrevia();
+    }
+
+    /// <summary>Tamanho da família que será gerada (simplificada, a não ser que "Família completa" esteja marcada).</summary>
+    private string ResumoFamilia(Receita r)
+    {
+        if (_completa.IsChecked == true) return $"Família completa: {r.Parametros.Count} parâmetros · {r.Formas.Count} formas · {r.Planos.Count} planos";
+        try
+        {
+            var s = Vetra.Core.Construcao.Simplificador.Simplificar(r);
+            var visiveis = s.Parametros.Count(p => p.Grupo != GrupoParametro.Interno);
+            return $"Família gerada: {visiveis} parâmetros · {s.Formas.Count} formas · {s.Planos.Count} planos (o modelo completo tem {r.Parametros.Count} parâmetros)";
+        }
+        catch
+        {
+            return $"{r.Parametros.Count} parâmetros · {r.Formas.Count} formas";
+        }
     }
 
     private void AtualizarPrevia()
@@ -371,9 +426,14 @@ public sealed class JanelaGerador : Window
     private void MontarTabelas(Receita r)
     {
         _tabParams = new DataTable();
-        foreach (var c in new[] { "Parâmetro", "Valor", "Unidade", "Grupo", "Descrição" }) _tabParams.Columns.Add(c);
+        foreach (var c in new[] { "Parâmetro", "Valor", "Unidade", "Grupo" }) _tabParams.Columns.Add(c);
+        _tabParams.Columns.Add(ColunaEditavel, typeof(bool));
+        _tabParams.Columns.Add("Descrição");
+        var sobrescritos = r.Tipos.SelectMany(t => t.Valores.Keys).ToHashSet();
+        var op = new Vetra.Core.Construcao.OpcoesSimplificacao();
         foreach (var p in r.Parametros.Where(p => p.PodeEditar && p.Grupo != GrupoParametro.Interno))
-            _tabParams.Rows.Add(p.Nome, ValorTexto(p), Unidade(p.Tipo), Grupo(p.Grupo), p.Descricao ?? "");
+            _tabParams.Rows.Add(p.Nome, ValorTexto(p), Unidade(p.Tipo), Grupo(p.Grupo),
+                Vetra.Core.Construcao.Simplificador.Essencial(p, op, sobrescritos), p.Descricao ?? "");
         _gradeParams.ItemsSource = _tabParams.DefaultView;
 
         var colunas = r.Parametros.Where(p => p.ColunaDeTipo && p.PodeEditar).Select(p => p.Nome)
@@ -390,6 +450,205 @@ public sealed class JanelaGerador : Window
             _tabTipos.Rows.Add(linha);
         }
         _gradeTipos.ItemsSource = _tabTipos.DefaultView;
+        MontarFormulario(r);
+    }
+
+    private const string ColunaEditavel = "Editável no Revit";
+
+    // ------------------------------------------------------------------ formulário simples
+
+    private DataRow? LinhaParametro(string nome) =>
+        _tabParams?.Rows.Cast<DataRow>().FirstOrDefault(l => l.RowState != DataRowState.Deleted && (string)l["Parâmetro"] == nome);
+
+    private List<DataRow> LinhasTipo() =>
+        _tabTipos?.Rows.Cast<DataRow>().Where(l => l.RowState != DataRowState.Deleted).ToList() ?? new List<DataRow>();
+
+    /// <summary>Medida: vai para o tipo escolhido quando é coluna da tabela de tipos; senão, para o valor padrão.</summary>
+    private void MudarMedida(string nome, string valor)
+    {
+        if (_sincronizando) return;
+        var tipos = LinhasTipo();
+        var i = Math.Max(0, _tipoMedidas.SelectedIndex);
+        if (_tabTipos != null && _tabTipos.Columns.Contains(nome) && i < tipos.Count) tipos[i][nome] = valor;
+        else if (LinhaParametro(nome) is { } l) l["Valor"] = valor;
+        _atraso.Stop();
+        _atraso.Start();
+    }
+
+    private void MudarParametro(string nome, string valor)
+    {
+        if (_sincronizando || LinhaParametro(nome) is not { } l) return;
+        l["Valor"] = valor;
+        _atraso.Stop();
+        _atraso.Start();
+    }
+
+    private static FrameworkElement Campo(string rotulo, FrameworkElement controle, string? ajuda = null)
+    {
+        var p = new StackPanel { Margin = new Thickness(0, 0, 16, 8), ToolTip = ajuda };
+        p.Children.Add(new TextBlock { Text = rotulo, Foreground = Brushes.DimGray, Margin = new Thickness(0, 0, 0, 2) });
+        p.Children.Add(controle);
+        return p;
+    }
+
+    private void Secao(string titulo, string? dica = null)
+    {
+        _formulario.Children.Add(new TextBlock
+        {
+            Text = titulo, FontWeight = FontWeights.SemiBold, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(31, 78, 121)),
+            Margin = new Thickness(0, 10, 0, 2),
+        });
+        if (dica != null) _formulario.Children.Add(new TextBlock { Text = dica, Foreground = Brushes.Gray, FontSize = 11, Margin = new Thickness(0, 0, 0, 6), TextWrapping = TextWrapping.Wrap });
+    }
+
+    /// <summary>Tela simples: só o que se escolhe ao gerar (medidas, desenho, peças e materiais).</summary>
+    private void MontarFormulario(Receita r)
+    {
+        _sincronizando = true;
+        try
+        {
+            _formulario.Children.Clear();
+            _camposMedida.Clear();
+            var ess = Essenciais.Classificar(r);
+
+            Secao("Medidas", "Valem para o tipo escolhido; a família é gerada com todos os tipos da aba Tipos.");
+            var medidas = new WrapPanel();
+            _tipoMedidas.ItemsSource = LinhasTipo().Select(l => l["Nome"]?.ToString() ?? "").ToList();
+            _tipoMedidas.SelectedIndex = Math.Max(0, _gradeTipos.SelectedIndex);
+            medidas.Children.Add(Campo("Tipo", _tipoMedidas));
+            foreach (var p in ess.Dimensoes)
+            {
+                var caixa = new TextBox { Width = 90 };
+                caixa.TextChanged += (_, _) => MudarMedida(p.Nome, caixa.Text);
+                _camposMedida.Add((p, caixa));
+                medidas.Children.Add(Campo($"{Essenciais.Rotulo(p.Nome)} ({Unidade(p.Tipo)})", caixa, p.Descricao));
+            }
+            _formulario.Children.Add(medidas);
+            var tamanhos = Essenciais.TamanhosComuns(r);
+            if (tamanhos.Count > 0 && r.Parametro("Largura") != null && r.Parametro("Altura") != null)
+            {
+                var linha = new WrapPanel { Margin = new Thickness(0, 0, 0, 4) };
+                linha.Children.Add(new TextBlock { Text = "Tamanhos comuns:", Foreground = Brushes.DimGray, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+                foreach (var (w, h) in tamanhos)
+                {
+                    var b = new Button { Content = $"{w / _cfg.FatorUnidade:0.##} x {h / _cfg.FatorUnidade:0.##}", Margin = new Thickness(0, 0, 4, 4), Padding = new Thickness(8, 2, 8, 2) };
+                    b.Click += (_, _) =>
+                    {
+                        var p = r.Parametro("Largura")!;
+                        MudarMedida("Largura", Formatar(p, w));
+                        MudarMedida("Altura", Formatar(r.Parametro("Altura")!, h));
+                        SincronizarFormulario();
+                    };
+                    linha.Children.Add(b);
+                }
+                _formulario.Children.Add(linha);
+            }
+
+            if (ess.Escolhas.Count > 0)
+            {
+                Secao("Desenho");
+                var w = new WrapPanel();
+                foreach (var (p, ops) in ess.Escolhas)
+                {
+                    var cb = new ComboBox { Width = 220, ItemsSource = ops.Select(o => o.Rotulo).ToList() };
+                    var atual = int.TryParse(LinhaParametro(p.Nome)?["Valor"]?.ToString(), out var v) ? v : (int)p.Padrao;
+                    cb.SelectedIndex = ops.FindIndex(o => o.Valor == atual);
+                    cb.SelectionChanged += (_, _) => { if (cb.SelectedIndex >= 0) MudarParametro(p.Nome, ops[cb.SelectedIndex].Valor.ToString(CultureInfo.InvariantCulture)); };
+                    w.Children.Add(Campo(Essenciais.Rotulo(p.Nome), cb, p.Descricao));
+                }
+                _formulario.Children.Add(w);
+            }
+
+            if (ess.Pecas.Count > 0)
+            {
+                Secao("Peças incluídas", "Desmarcadas não são geradas (a família fica mais leve).");
+                var w = new WrapPanel();
+                foreach (var p in ess.Pecas)
+                {
+                    var marcado = (LinhaParametro(p.Nome)?["Valor"]?.ToString() ?? "") == "Sim";
+                    var c = new CheckBox { Content = Essenciais.Rotulo(p.Nome), IsChecked = marcado, Margin = new Thickness(0, 0, 18, 6), ToolTip = p.Descricao };
+                    c.Checked += (_, _) => MudarParametro(p.Nome, "Sim");
+                    c.Unchecked += (_, _) => MudarParametro(p.Nome, "Não");
+                    w.Children.Add(c);
+                }
+                _formulario.Children.Add(w);
+            }
+
+            if (ess.Materiais.Count > 0)
+            {
+                Secao("Materiais", "Nome do material no projeto (criado se não existir).");
+                var w = new WrapPanel();
+                foreach (var p in ess.Materiais)
+                {
+                    var t = new TextBox { Width = 200, Text = LinhaParametro(p.Nome)?["Valor"]?.ToString() ?? "" };
+                    t.TextChanged += (_, _) => MudarParametro(p.Nome, t.Text);
+                    w.Children.Add(Campo(Essenciais.Rotulo(p.Nome.Replace("Material_", "")), t));
+                }
+                _formulario.Children.Add(w);
+            }
+        }
+        finally
+        {
+            _sincronizando = false;
+        }
+        SincronizarFormulario();
+    }
+
+    /// <summary>Atualiza as caixas de medida com o tipo escolhido (depois de editar as tabelas ou trocar de tipo).</summary>
+    private void SincronizarFormulario()
+    {
+        if (_receita == null) return;
+        _sincronizando = true;
+        try
+        {
+            var tipos = LinhasTipo();
+            var nomes = tipos.Select(l => l["Nome"]?.ToString() ?? "").ToList();
+            var i = Math.Max(0, Math.Min(_tipoMedidas.SelectedIndex, nomes.Count - 1));
+            if (!(_tipoMedidas.ItemsSource is List<string> atuais && atuais.SequenceEqual(nomes)))
+            {
+                _tipoMedidas.ItemsSource = nomes;
+                _tipoMedidas.SelectedIndex = i;
+            }
+            foreach (var (p, caixa) in _camposMedida)
+            {
+                var texto = _tabTipos != null && _tabTipos.Columns.Contains(p.Nome) && i < tipos.Count
+                    ? tipos[i][p.Nome]?.ToString()
+                    : LinhaParametro(p.Nome)?["Valor"]?.ToString();
+                if (caixa.Text != texto) caixa.Text = texto ?? "";
+            }
+        }
+        finally
+        {
+            _sincronizando = false;
+        }
+    }
+
+    /// <summary>Substitui os tipos pelos tamanhos comuns de mercado da categoria.</summary>
+    private void TamanhosComuns()
+    {
+        if (_receita == null || _tabTipos == null) return;
+        var tamanhos = Essenciais.TamanhosComuns(_receita);
+        if (tamanhos.Count == 0 || !_tabTipos.Columns.Contains("Largura") || !_tabTipos.Columns.Contains("Altura"))
+        {
+            _status.Foreground = Brushes.DimGray;
+            _status.Text = "Não há tamanhos comuns definidos para este modelo.";
+            return;
+        }
+        var modelo = LinhasTipo().FirstOrDefault()?.ItemArray;
+        foreach (var l in LinhasTipo()) l.Delete();
+        foreach (var (w, h) in tamanhos)
+        {
+            var linha = _tabTipos.NewRow();
+            if (modelo != null) linha.ItemArray = (object?[])modelo.Clone();
+            linha["Nome"] = $"{w:0000} x {h:0000}";
+            linha["Largura"] = Formatar(_receita.Parametro("Largura")!, w);
+            linha["Altura"] = Formatar(_receita.Parametro("Altura")!, h);
+            _tabTipos.Rows.Add(linha);
+        }
+        _tipoMedidas.SelectedIndex = 0;
+        SincronizarFormulario();
+        _atraso.Stop();
+        _atraso.Start();
     }
 
     private void Preencher(EspecificacaoFamilia e)
@@ -399,6 +658,8 @@ public sealed class JanelaGerador : Window
         _receita = r;
         _nome.Text = r.Nome;
         MontarTabelas(r);
+        foreach (var n in e.Editaveis ?? new List<string>())
+            if (LinhaParametro(n) is { } l) l[ColunaEditavel] = true;
         AtualizarPrevia();
     }
 
@@ -446,6 +707,16 @@ public sealed class JanelaGerador : Window
             }
             else erros.Add($"Valor inválido para {nome}: '{s}'.");
         }
+        var editaveis = new List<string>();
+        var sobrescritos = original.Tipos.SelectMany(t => t.Valores.Keys).ToHashSet();
+        var opcoes = new Vetra.Core.Construcao.OpcoesSimplificacao();
+        foreach (DataRow linha in _tabParams.Rows)
+        {
+            var nome = (string)linha["Parâmetro"];
+            if (linha[ColunaEditavel] is true && original.Parametro(nome) is { } p && !Vetra.Core.Construcao.Simplificador.Essencial(p, opcoes, sobrescritos))
+                editaveis.Add(nome);
+        }
+        e.Editaveis = editaveis.Count > 0 ? editaveis : null;
         e.Tipos = new List<TipoFamilia>();
         foreach (DataRow linha in _tabTipos.Rows)
         {
@@ -524,6 +795,11 @@ public sealed class JanelaGerador : Window
     private void Gerar()
     {
         if (!Validar(false)) return;
+        if (_cfg.FamiliaCompleta != (_completa.IsChecked == true))
+        {
+            _cfg.FamiliaCompleta = _completa.IsChecked == true;
+            try { _cfg.Salvar(); } catch { /* a opção vale para esta geração mesmo sem salvar */ }
+        }
         var erros = new List<string>();
         Resultado = Especificacao(erros);
         if (string.IsNullOrWhiteSpace(PastaSaida))
