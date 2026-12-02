@@ -13,7 +13,7 @@ using Vetra.Core.Visualizacao;
 namespace Vetra.Revit.UI;
 
 /// <summary>Escolha da esquadria que vai substituir os painéis selecionados da parede cortina.</summary>
-public sealed class JanelaCortina : Window
+public sealed class JanelaCortina : JanelaVetra
 {
     public sealed record Opcao(string Texto, EspecificacaoFamilia Spec)
     {

@@ -23,7 +23,7 @@ namespace Vetra.Revit.UI;
 /// Criador de esquadrias: desenho da grade em elevação, células com abertura e preenchimento escolhidos por clique,
 /// divisões e mesclagens, divisórias arrastáveis, prévia real da família e validação contínua.
 /// </summary>
-public sealed class JanelaCriador : Window
+public sealed class JanelaCriador : JanelaVetra
 {
     private static readonly string[] MateriaisSugeridos =
     {

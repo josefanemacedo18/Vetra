@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.4.1
+
+### Correções
+- Clicar numa família do catálogo no gerador mostrava "O elemento especificado já é o filho lógico de outro elemento" e o Revit fechava. O seletor de tipo da aba Opções era reaproveitado a cada troca de família sem sair do formulário anterior; agora ele é desconectado antes.
+- Proteção nas janelas do Vetra: um erro inesperado na interface passa a ser mostrado numa mensagem (e salvo em `%AppData%\Vetra\erros.log`) em vez de chegar ao Revit e encerrar o programa.
+
 ## 1.4.0
 
 ### Parâmetros simples

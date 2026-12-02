@@ -11,7 +11,7 @@ using Vetra.Core.Modelo;
 namespace Vetra.Revit.UI;
 
 /// <summary>Exibe um relatório de texto com opção de copiar e abrir a pasta das famílias.</summary>
-public sealed class JanelaRelatorio : Window
+public sealed class JanelaRelatorio : JanelaVetra
 {
     public JanelaRelatorio(string titulo, string texto, string? pasta)
     {
@@ -43,7 +43,7 @@ public sealed class JanelaRelatorio : Window
 }
 
 /// <summary>Janela não modal de progresso para gerações em lote.</summary>
-public sealed class JanelaProgresso : Window
+public sealed class JanelaProgresso : JanelaVetra
 {
     private readonly ProgressBar _barra = new() { Height = 18, Minimum = 0 };
     private readonly TextBlock _texto = new() { Margin = new Thickness(0, 0, 0, 8), TextWrapping = TextWrapping.Wrap };
@@ -76,7 +76,7 @@ public sealed class JanelaProgresso : Window
 }
 
 /// <summary>Configuração de pastas e templates.</summary>
-public sealed class JanelaConfiguracao : Window
+public sealed class JanelaConfiguracao : JanelaVetra
 {
     private readonly ConfiguracaoVetra _cfg;
     private readonly TextBox _templates = new() { MinWidth = 420 };

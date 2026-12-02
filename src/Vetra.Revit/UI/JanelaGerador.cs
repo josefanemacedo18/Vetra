@@ -16,7 +16,7 @@ using Vetra.Core.Visualizacao;
 namespace Vetra.Revit.UI;
 
 /// <summary>Janela principal: catálogo com filtros, pré-visualização, parâmetros, tabela de tipos e geração.</summary>
-public sealed class JanelaGerador : Window
+public sealed class JanelaGerador : JanelaVetra
 {
     private const string Todos = "(todos)";
 
@@ -352,8 +352,18 @@ public sealed class JanelaGerador : Window
                           $"Indicado para: {string.Join(", ", f.Usos)}\n" +
                           ResumoFamilia(_receita);
         _nome.Text = _receita.Nome;
-        MontarTabelas(_receita);
-        _status.Text = "";
+        try
+        {
+            MontarTabelas(_receita);
+            _status.Text = "";
+        }
+        catch (Exception ex)
+        {
+            // falha ao montar a tela de um modelo não pode derrubar a janela (nem o Revit)
+            JanelaVetra.Registrar(ex);
+            _status.Foreground = Brushes.Firebrick;
+            _status.Text = "Não foi possível montar as opções deste modelo: " + ex.Message;
+        }
         AtualizarPrevia();
     }
 
@@ -515,6 +525,9 @@ public sealed class JanelaGerador : Window
             var medidas = new WrapPanel();
             _tipoMedidas.ItemsSource = LinhasTipo().Select(l => l["Nome"]?.ToString() ?? "").ToList();
             _tipoMedidas.SelectedIndex = Math.Max(0, _gradeTipos.SelectedIndex);
+            // o seletor de tipo é o mesmo controle a cada família: sai do formulário anterior antes de entrar no novo
+            // (um controle WPF só pode ter um pai; sem isso a troca de família gerava erro)
+            if (_tipoMedidas.Parent is Panel anterior) anterior.Children.Remove(_tipoMedidas);
             medidas.Children.Add(Campo("Tipo", _tipoMedidas));
             foreach (var p in ess.Dimensoes)
             {
@@ -908,7 +921,7 @@ public sealed class JanelaGerador : Window
 }
 
 /// <summary>Lista simples para escolher um item.</summary>
-public sealed class JanelaEscolha : Window
+public sealed class JanelaEscolha : JanelaVetra
 {
     private readonly ListBox _lista = new();
     public string? Escolhido { get; private set; }
