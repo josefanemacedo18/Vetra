@@ -151,12 +151,12 @@ public static class GuardaCorpos
 
     // =================================================================== modelos
 
-    internal static ReceitaBuilder VidroPerfilU(bool inclinado)
+    internal static ReceitaBuilder VidroPerfilU(bool inclinado, string? id = null, string? nome = null, string? descricao = null)
     {
-        var b = Base(inclinado ? "GC-VID-INC" : "GC-VID-U", inclinado ? "Vetra Guarda-Corpo de Vidro para Escada" : "Vetra Guarda-Corpo de Vidro com Perfil U",
+        var b = Base(id ?? (inclinado ? "GC-VID-INC" : "GC-VID-U"), nome ?? (inclinado ? "Vetra Guarda-Corpo de Vidro para Escada" : "Vetra Guarda-Corpo de Vidro com Perfil U"),
             "Guarda-corpo de vidro",
-            inclinado ? "Vidro laminado em perfil U inclinado para escadas e rampas, com corrimão acompanhando o desnível."
-                : "Vidro laminado engastado em perfil U de alumínio na base, com corrimão de topo (sem montantes).", inclinado: inclinado);
+            descricao ?? (inclinado ? "Vidro laminado em perfil U inclinado para escadas e rampas, com corrimão acompanhando o desnível."
+                : "Vidro laminado engastado em perfil U de alumínio na base, com corrimão de topo (sem montantes)."), inclinado: inclinado);
         b.Comprimento("Perfil_U_Altura", 120, grupo: GrupoParametro.Construcao).Comprimento("Perfil_U_Largura", 70, grupo: GrupoParametro.Construcao)
          .Comprimento("Vidro_Espessura", 20, grupo: GrupoParametro.Construcao, descricao: "Vidro laminado (ex.: 10 + 10 mm).")
          .Comprimento("Vidro_Embutido", 80, grupo: GrupoParametro.Construcao, descricao: "Profundidade do vidro dentro do perfil.");
@@ -289,9 +289,9 @@ public static class GuardaCorpos
         return b;
     }
 
-    internal static ReceitaBuilder Barras(bool inclinado)
+    internal static ReceitaBuilder Barras(bool inclinado, string? id = null, string? nome = null)
     {
-        var b = Base(inclinado ? "GC-BAR-INC" : "GC-BAR-V", inclinado ? "Vetra Guarda-Corpo de Barras para Escada" : "Vetra Guarda-Corpo de Barras Verticais",
+        var b = Base(id ?? (inclinado ? "GC-BAR-INC" : "GC-BAR-V"), nome ?? (inclinado ? "Vetra Guarda-Corpo de Barras para Escada" : "Vetra Guarda-Corpo de Barras Verticais"),
             "Guarda-corpo de barras",
             inclinado ? "Barras verticais acompanhando a escada, com travessa inferior e corrimão inclinados."
                 : "Barras verticais (tubos ou quadrados) entre montantes, travessa inferior e corrimão; vão livre conferido.", inclinado: inclinado);
@@ -519,6 +519,128 @@ public static class GuardaCorpos
         return b;
     }
 
+
+    // =================================================================== v1.5
+
+    /// <summary>Vidro entre montantes redondos de inox com pinças (duas por lado de cada vidro) e corrimão.</summary>
+    internal static ReceitaBuilder VidroPincas()
+    {
+        var b = Base("GC-VID-PIN", "Vetra Guarda-Corpo de Vidro com Pinças em Montantes Redondos", "Guarda-corpo de vidro",
+            "Montantes tubulares redondos de inox (Ø 42) com pinças que seguram os vidros, corrimão tubular contínuo.");
+        b.Comprimento("Vidro_Espessura", 10, grupo: GrupoParametro.Construcao).Comprimento("Vidro_Base", 100, grupo: GrupoParametro.Construcao);
+        b.Meta("Fixa", 0, "vidro", "pinças", "montante redondo", "inox", "tubular");
+        var q = Planos(b);
+        var zr = b.Z(q.ZT, "-Corrimao_Secao");
+        var estE = Est(SubcategoriaVetra.Estrutura, "Material_Estrutura");
+        var yv0 = b.Y("-Vidro_Espessura / 2");
+        var yv1 = b.Y("Vidro_Espessura / 2");
+        var zv0 = b.Z("Vidro_Base");
+        var zv1 = b.Z(zr, "-Vidro_Base");
+        for (var i = 0; i <= 7; i++)
+        {
+            // montante i (0 = início, 7 = posição do último possível); o final fica sempre na ponta
+            var vis = i == 0 ? null : $"Postes_Intermediarios + 1 > {i}";
+            var xc = i == 0 ? b.X(q.XE, "21mm") : b.X(q.XE, Canonica($"Comprimento * {i} / (Postes_Intermediarios + 1)"));
+            if (i > 0 && i < 7)
+                Ferragens.Cilindro(b, $"Montante {i}", Eixo.Z, xc, Receita.OrigemY, 21, Z0, zr, Est(SubcategoriaVetra.Estrutura, "Material_Estrutura", vis));
+            else if (i == 0)
+                Ferragens.Cilindro(b, "Montante inicial", Eixo.Z, xc, Receita.OrigemY, 21, Z0, zr, estE);
+        }
+        Ferragens.Cilindro(b, "Montante final", Eixo.Z, b.X(q.XD, "-21mm"), Receita.OrigemY, 21, Z0, zr, estE);
+        for (var i = 1; i <= 7; i++)
+        {
+            var vis = $"Postes_Intermediarios + 1 > {i - 1}";
+            var xa = b.X(q.XE, Vao(i - 1, "40mm"));
+            var xb = b.X(q.XE, Vao(i, "-40mm"));
+            b.Caixa($"Vidro {i}", Eixo.Y, (xa, xb), (yv0, yv1), (zv0, zv1), Est(SubcategoriaVetra.Vidro, "Material_Vidro", vis));
+            // pinças: 2 em cada lado do vidro
+            foreach (var (lado, x0, x1) in new[] { ("e", b.X(xa, "-20mm"), b.X(xa, "25mm")), ("d", b.X(xb, "-25mm"), b.X(xb, "20mm")) })
+            foreach (var (k, z) in new[] { (1, b.Z(zv0, "150mm")), (2, b.Z(zv1, "-210mm")) })
+                b.Caixa($"Pinça {i}{lado}{k}", Eixo.Y, (x0, x1), (b.Y("-20mm"), b.Y("20mm")), (z, b.Z(z, "60mm")),
+                    Est(SubcategoriaVetra.Ferragem, "Material_Estrutura", vis, fino: true));
+        }
+        // corrimão tubular Ø 50
+        b.SimNao("Corrimao", true, "Corrimão no topo.");
+        Ferragens.Cilindro(b, "Corrimão", Eixo.X, Receita.OrigemY, b.Z(q.ZT, "-25mm"), 25, q.XE, q.XD, Est(SubcategoriaVetra.Estrutura, "Material_Corrimao", "Corrimao"));
+        b.TipoMedidas().TipoMedidas(("Altura", 1200));
+        return b;
+    }
+
+    /// <summary>Parapeito maciço: mureta de alvenaria cheia com rufo (pingadeira) ou concreto aparente com chanfro.</summary>
+    internal static ReceitaBuilder Macico(bool concreto)
+    {
+        var b = Base(concreto ? "GC-CON" : "GC-ALV", concreto ? "Vetra Guarda-Corpo de Concreto Aparente com Chanfro" : "Vetra Guarda-Corpo de Alvenaria com Rufo",
+            "Guarda-corpo de alvenaria",
+            concreto ? "Parapeito de concreto aparente com topo chanfrado para escoar a água (terraços, coberturas e passarelas)."
+                : "Mureta de alvenaria cheia até 1,10 m com rufo de pedra ou chapa e pingadeiras nas duas faces.");
+        b.Comprimento("Mureta_Largura", concreto ? 150 : 140, grupo: GrupoParametro.Construcao, min: 60)
+         .Material("Material_Mureta", concreto ? "Concreto aparente" : "Alvenaria revestida");
+        b.Meta("Fixa", 0, concreto ? "concreto aparente" : "alvenaria", "parapeito", "platibanda", "terraço", "cobertura");
+        var q = Planos(b);
+        var y0 = b.Y("-Mureta_Largura / 2");
+        var y1 = b.Y("Mureta_Largura / 2");
+        var est = Est(SubcategoriaVetra.Estrutura, "Material_Mureta");
+        if (concreto)
+        {
+            var zc = b.Z(q.ZT, "-40mm");
+            var yc = b.Y(y1, "-40mm");
+            b.Extrusao("Parapeito", Eixo.X, q.XE, q.XD, Contorno.Poligono((y0, Z0), (y1, Z0), (y1, zc), (yc, q.ZT), (y0, q.ZT)), est);
+        }
+        else
+        {
+            b.Material("Material_Rufo", "Granito");
+            var zr = b.Z(q.ZT, "-30mm");
+            b.Caixa("Mureta", Eixo.X, (q.XE, q.XD), (y0, y1), (Z0, zr), est);
+            var estR = Est(SubcategoriaVetra.Peitoril, "Material_Rufo");
+            b.Caixa("Rufo", Eixo.X, (b.X(q.XE, "-20mm"), b.X(q.XD, "20mm")), (b.Y(y0, "-30mm"), b.Y(y1, "30mm")), (zr, q.ZT), estR);
+            foreach (var (lado, ya, yb) in new[] { ("interna", b.Y(y0, "-30mm"), b.Y(y0, "-22mm")), ("externa", b.Y(y1, "22mm"), b.Y(y1, "30mm")) })
+                b.Caixa($"Pingadeira {lado}", Eixo.X, (q.XE, q.XD), (ya, yb), (b.Z(zr, "-10mm"), zr), Est(SubcategoriaVetra.Peitoril, "Material_Rufo", fino: true));
+        }
+        b.TipoMedidas().TipoMedidas(("Altura", 1200));
+        return b;
+    }
+
+    /// <summary>Elementos horizontais (ripas de madeira) ou verticais finos (cabos) entre montantes e corrimão.</summary>
+    internal static ReceitaBuilder RipadoHorizontal()
+    {
+        var b = Base("GC-RIP-H", "Vetra Guarda-Corpo Ripado Horizontal", "Guarda-corpo de madeira",
+            "Ripas horizontais de madeira entre montantes e corrimão (deques, varandas e escadas contemporâneas).");
+        b.Comprimento("Ripa_Altura", 90, grupo: GrupoParametro.Construcao).Comprimento("Ripa_Espessura", 25, grupo: GrupoParametro.Construcao)
+         .Comprimento("Ripa_Passo", 150, grupo: GrupoParametro.Construcao, descricao: "Distância entre eixos das ripas (vão livre = passo − altura).")
+         .Inteiro("Ripas", 6, 1, 20, "Ripas (calculado pelo passo).", formula: "roundup((Altura - Corrimao_Secao) / Ripa_Passo) - 1")
+         .PadraoTexto("Material_Preenchimento", "Madeira cumaru").PadraoTexto("Material_Estrutura", "Aço pintado preto").PadraoTexto("Material_Corrimao", "Madeira cumaru");
+        b.Meta("Fixa", 0, "ripado", "ripas horizontais", "madeira", "deque");
+        var q = Planos(b);
+        var zr = b.Z(q.ZT, "-Corrimao_Secao");
+        Postes(b, q, zr);
+        Horizontais(b, "Ripa", q.XE, q.XD, Z0, zr, b.Y("Poste_Secao / 2"), b.Y("Poste_Secao / 2 + Ripa_Espessura"), "Ripas", 20, "Ripa_Altura", "Material_Preenchimento");
+        Corrimao(b, q);
+        b.TipoMedidas().TipoMedidas(("Altura", 1200));
+        return b;
+    }
+
+    internal static ReceitaBuilder CabosVerticais()
+    {
+        var b = Base("GC-CAB-V", "Vetra Guarda-Corpo de Cabos de Aço Verticais", "Guarda-corpo de cabos",
+            "Cabos de aço inox verticais tensionados entre travessas, quase transparente e sem elementos escaláveis.");
+        b.Comprimento("Cabo_Diametro", 6, grupo: GrupoParametro.Construcao).Comprimento("Cabo_Passo", 100, grupo: GrupoParametro.Construcao)
+         .Inteiro("Cabos", 29, 1, 70, "Cabos (calculado pelo passo).", formula: "roundup(Comprimento / Cabo_Passo) - 1")
+         .Comprimento("Travessa_Altura", 80, grupo: GrupoParametro.Construcao)
+         .PadraoTexto("Material_Preenchimento", "Cabo de aço inox");
+        b.Meta("Fixa", 0, "cabos verticais", "cabo de aço", "inox", "transparente");
+        b.Usos(Res, Hot, Com);
+        var q = Planos(b);
+        var zr = b.Z(q.ZT, "-Corrimao_Secao");
+        Postes(b, q, zr);
+        var zt0 = b.Z("Travessa_Altura");
+        var zt1 = b.Z(zt0, "30mm");
+        b.Caixa("Travessa inferior", Eixo.X, (q.XE, q.XD), (b.Y("-15mm"), b.Y("15mm")), (zt0, zt1), Est(SubcategoriaVetra.Estrutura, "Material_Estrutura"));
+        Verticais(b, "Cabo", q.XE, q.XD, zt1, zr, b.Y("-Cabo_Diametro / 2"), b.Y("Cabo_Diametro / 2"), "Cabos", 70, "Cabo_Diametro", "Material_Preenchimento");
+        Corrimao(b, q);
+        b.TipoMedidas().TipoMedidas(("Altura", 1200));
+        return b;
+    }
+
     public static IEnumerable<Receita> Todas()
     {
         yield return VidroPerfilU(false).Cobre("6. Guarda-corpos e corrimãos", "6.1 Guarda-corpos de vidro", "Vidro com perfil U e corrimão").Construir();
@@ -544,5 +666,26 @@ public static class GuardaCorpos
         yield return FerroForjado().Cobre("Ferro forjado com arabescos").Construir();
         yield return Mureta().Usos(Res, Com, Hot, Ins).Cobre("Mureta com gradil").Construir();
         yield return CorrimaoParede().Cobre("6.4 Corrimãos", "Corrimão duplo de parede (acessibilidade)").Construir();
+        // v1.5
+        yield return VidroPerfilU(false, "GC-VID-MAD", "Vetra Guarda-Corpo de Vidro com Corrimão de Madeira",
+                "Vidro laminado em perfil U com corrimão largo de madeira (toque quente em varandas e escadas).")
+            .Padrao("Corrimao_Largura", 70).Padrao("Corrimao_Secao", 45).PadraoTexto("Material_Corrimao", "Madeira cumaru")
+            .Meta("Fixa", 0, "vidro", "corrimão de madeira", "perfil U").Cobre("Vidro com corrimão de madeira").Construir();
+        yield return VidroPincas().Cobre("Vidro com pinças em montantes redondos").Construir();
+        yield return PainelQuadro("GC-CHE", "Vetra Guarda-Corpo de Chapa Expandida", "Guarda-corpo de barras, cabos e telas",
+                "Quadros com chapa expandida (malha losangular) entre montantes: industrial, escadas metálicas e mezaninos.", "Chapa expandida")
+            .Meta("Fixa", 0, "chapa expandida", "malha", "industrial", "mezanino").Usos(Ind, Com, Corp, Ins, Res).Cobre("Chapa expandida").Construir();
+        yield return PainelQuadro("GC-POL", "Vetra Guarda-Corpo de Policarbonato", "Guarda-corpo de barras, cabos e telas",
+                "Quadros de alumínio com chapa de policarbonato (leve, translúcido, resistente a impacto).", "Policarbonato")
+            .PadraoTexto("Material_Estrutura", "Alumínio branco").PadraoTexto("Material_Corrimao", "Alumínio branco")
+            .Meta("Fixa", 0, "policarbonato", "alumínio", "translúcido", "piscina").Usos(Res, Com, Edu, Hot).Cobre("Policarbonato com estrutura de alumínio").Construir();
+        yield return CabosVerticais().Cobre("Cabos de aço verticais").Construir();
+        yield return Barras(false, "GC-PVC", "Vetra Guarda-Corpo de PVC com Balaústres Quadrados")
+            .Padrao("Barra_Secao", 40).Padrao("Barra_Passo", 140).Padrao("Poste_Secao", 100).Padrao("Corrimao_Largura", 90).Padrao("Corrimao_Secao", 50)
+            .PadraoTexto("Material_Preenchimento", "PVC branco").PadraoTexto("Material_Estrutura", "PVC branco").PadraoTexto("Material_Corrimao", "PVC branco")
+            .Meta("Fixa", 0, "PVC", "balaústres", "deque", "piscina").Cobre("PVC com balaústres quadrados").Construir();
+        yield return RipadoHorizontal().Cobre("Ripado horizontal de madeira").Construir();
+        yield return Macico(false).Usos(Res, Com, Hot, Ins, Edu).Cobre("Mureta de alvenaria cheia com rufo").Construir();
+        yield return Macico(true).Usos(Res, Com, Corp, Ins, Edu, Ind).Cobre("Concreto aparente com chanfro").Construir();
     }
 }

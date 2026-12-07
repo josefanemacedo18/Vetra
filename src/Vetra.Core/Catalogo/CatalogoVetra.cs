@@ -27,7 +27,7 @@ public sealed record ItemCatalogo(string Id, CategoriaVetra Categoria, Categoria
 /// <summary>Registro de todas as receitas do Vetra.</summary>
 public static class CatalogoVetra
 {
-    public const string Versao = "1.4.2";
+    public const string Versao = "1.5.0";
 
     private static readonly Lazy<Dictionary<string, Receita>> _prototipos = new(() => Todas().ToDictionary(r => r.Id, StringComparer.Ordinal));
     private static readonly Lazy<IReadOnlyList<ItemCatalogo>> _itens = new(() => _prototipos.Value.Values.Select(Resumir).ToList());
@@ -37,7 +37,7 @@ public static class CatalogoVetra
 
     /// <summary>Componentes de parede cortina são agrupados juntos, qualquer que seja a categoria Revit.</summary>
     public static CategoriaVetra CategoriaDoCatalogo(Receita r) =>
-        r.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina ? CategoriaVetra.Cortina : r.Categoria;
+        r.Categoria != CategoriaVetra.Vao && r.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina ? CategoriaVetra.Cortina : r.Categoria;
 
     /// <summary>Gera (novas instâncias de) todas as receitas.</summary>
     public static IEnumerable<Receita> Todas() =>
@@ -45,7 +45,7 @@ public static class CatalogoVetra
             .Concat(Janelas.Todas()).Concat(Ampliacao.Janelas_()).Concat(Imoveis.Janelas_())
             .Concat(Claraboias.Todas()).Concat(Ampliacao.Claraboias_()).Concat(Imoveis.Claraboias_())
             .Concat(Cortina.Todas()).Concat(Ampliacao.Cortina_()).Concat(Imoveis.Cortina_())
-            .Concat(Vaos.Todas()).Concat(Imoveis.Vaos_())
+            .Concat(Vaos.Todas()).Concat(VaosCortina.Todas()).Concat(Imoveis.Vaos_())
             .Concat(Portoes.Todas())
             .Concat(GuardaCorpos.Todas())
             .Concat(Esquadrias.ModelosGrade.Todas())

@@ -64,6 +64,17 @@ public sealed class GeradorFamilia
                 else log.Aviso("Simplificação recusada pela validação; gerando a família completa: " + errosS[0]);
             }
             Etapa("receita");
+
+            // cache: mesma especificação, versão e opções de geração = o arquivo já gerado serve
+            var destino = Path.Combine(pastaSaida, Texto.NomeArquivo(receita.Nome) + ".rfa");
+            var chave = ChaveCache(spec);
+            if (_cfg.UsarCache && ArquivoEmCache(destino, chave))
+            {
+                log.Arquivo = destino;
+                log.DoCache = true;
+                log.Info("Família sem mudanças desde a última geração: arquivo reaproveitado (instantâneo).");
+                return log;
+            }
             var template = ResolvedorTemplate.Resolver(_cfg, _app.FamilyTemplatePath, receita.Modelo);
             log.Info($"Template: {template}");
             fam = _app.NewFamilyDocument(template) ?? throw new InvalidOperationException("O Revit não criou o documento de família.");
@@ -92,6 +103,7 @@ public sealed class GeradorFamilia
             var caminho = Path.Combine(pastaSaida, Texto.NomeArquivo(receita.Nome) + ".rfa");
             fam.SaveAs(caminho, new SaveAsOptions { OverwriteExistingFile = true, MaximumBackups = 1 });
             Etapa("gravação");
+            if (log.Erros.Count == 0) GravarCache(caminho, chave);
             log.Arquivo = caminho;
             ApagarBackups(caminho);
         }
@@ -105,6 +117,36 @@ public sealed class GeradorFamilia
             log.Duracao = relogio.Elapsed;
         }
         return log;
+    }
+
+    /// <summary>Impressão digital do que define o arquivo: especificação, versão do Vetra e opções de geração.</summary>
+    private string ChaveCache(EspecificacaoFamilia spec)
+    {
+        var texto = string.Join("|", spec.ParaJson(), Vetra.Core.Catalogo.CatalogoVetra.Versao, _cfg.FamiliaCompleta, _cfg.DadosCompletos,
+            _cfg.Idioma, _cfg.Prefixo, _cfg.ParametrosCompartilhados, _cfg.TestarTipos);
+        using var sha = System.Security.Cryptography.SHA256.Create();
+        return Convert.ToHexString(sha.ComputeHash(Encoding.UTF8.GetBytes(texto)));
+    }
+
+    private static string ArquivoCache(string rfa) => rfa + ".vetra";
+
+    private static bool ArquivoEmCache(string rfa, string chave)
+    {
+        try
+        {
+            return File.Exists(rfa) && File.Exists(ArquivoCache(rfa)) && File.ReadAllText(ArquivoCache(rfa)).Trim() == chave
+                   && File.GetLastWriteTimeUtc(ArquivoCache(rfa)) >= File.GetLastWriteTimeUtc(rfa).AddSeconds(-5);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static void GravarCache(string rfa, string chave)
+    {
+        try { File.WriteAllText(ArquivoCache(rfa), chave); }
+        catch { /* cache é opcional */ }
     }
 
     private ParametrosCompartilhados? CriarCompartilhados(RegistroGeracao log)

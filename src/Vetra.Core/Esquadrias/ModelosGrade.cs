@@ -34,6 +34,20 @@ public static class ModelosGrade
         return g;
     }
 
+    /// <summary>Perfis pretos finos (estética minimalista/industrial).</summary>
+    private static GradeEsquadria Preto(GradeEsquadria g, bool fino = true)
+    {
+        g.MaterialMarco = "Alumínio preto";
+        g.MaterialFolha = "Alumínio preto";
+        if (fino)
+        {
+            g.Marco = 35;
+            g.Montante = 35;
+            g.Perfil = 30;
+        }
+        return g;
+    }
+
     private static GradeEsquadria EmMadeira(GradeEsquadria g)
     {
         g.MaterialMarco = Madeira;
@@ -97,6 +111,15 @@ public static class ModelosGrade
             Linhas(Correr(C(Fixo), C(AberturaCelula.Correr), C(AberturaCelula.Correr), C(Fixo)), Colunas(C(Basculante), C(Basculante)).Mm(400))), (2400, 1400)));
         Jn("GRD-JAN-16", T(EmMadeira(J("Janela Colonial de Abrir com Pinázios", 1200, 1200,
             Colunas(C(GiroEsquerda).Div(1, 2), C(GiroDireita).Div(1, 2)))), (1000, 1200)));
+        Jn("GRD-JAN-17", T(Preto(J("Janela Minimalista de Correr com Perfil Fino", 2000, 1200,
+            Correr(C(AberturaCelula.Correr), C(AberturaCelula.Correr)))), (1500, 1200), (2400, 1400)));
+        Jn("GRD-JAN-18", T(Preto(J("Janela Industrial com Basculante Central", 1500, 1200,
+            Colunas(C().Div(1, 2), C(Basculante).Div(0, 2), C().Div(1, 2)))), (1200, 1000)));
+        Jn("GRD-JAN-19", T(J("Janela de Giro com Brise Ripado Lateral", 2000, 1400,
+            Colunas(C(GiroEsquerda), C(GiroDireita), C(Fixo, RipadoVertical).Mm(600))), (1800, 1400)));
+        Jn("GRD-JAN-20", T(J("Janela Pivotante Horizontal Grande", 1600, 1600, C(PivoHorizontal)), (1400, 1400)));
+        Jn("GRD-JAN-21", T(Preto(J("Janela Panorâmica com Maxim-Ar Inferior", 2400, 1600,
+            Linhas(Colunas(C(MaximAr), C(MaximAr), C(MaximAr)).Mm(500), C()), 600)), (3000, 1800)));
         Jn("GRD-JAN-14", T(J("Vitrine com Bandeira Basculante", 3000, 2400,
             Linhas(Colunas(C(), C(), C()), Colunas(C(Basculante), C(Basculante), C(Basculante)).Mm(500)), 400), (3600, 2600)));
 
@@ -132,6 +155,12 @@ public static class ModelosGrade
         Pt("GRD-POR-14", T(EmMadeira(P("Porta de 4 Almofadas Horizontais", 900, 2100, C(PortaGiroEsquerda, Almofadado).Div(0, 3))), (800, 2100)));
         Pt("GRD-POR-15", T(EmMadeira(P("Porta Dupla Colonial com Bandeira", 1600, 2500,
             Linhas(Colunas(C(PortaGiroEsquerda, Almofadado).Div(0, 2), C(PortaGiroDireita, Almofadado).Div(0, 2)), C().Div(3, 0).Mm(400)))), (1400, 2500)));
+        Pt("GRD-POR-17", T(Preto(P("Porta Minimalista de Alumínio Preto com Vidro", 900, 2400, C(PortaGiroEsquerda, Vidro))), (800, 2400), (900, 2700)));
+        Pt("GRD-POR-18", T(Preto(P("Porta Industrial com Pinázios", 900, 2200, C(PortaGiroEsquerda, Vidro).Div(1, 3))), (800, 2100)));
+        Pt("GRD-POR-19", T(Preto(P("Porta de Correr Industrial com Pinázios 2 Folhas", 1800, 2400,
+            Correr(C(PortaCorrer, Vidro).Div(1, 3), C(PortaCorrer, Vidro).Div(1, 3)))), (1600, 2200), (2400, 2600)));
+        Pt("GRD-POR-20", T(EmMadeira(P("Porta Pivotante Ripada Vertical", 1200, 2600, C(PortaPivotante, RipadoVertical))), (1000, 2400), (1400, 2800)));
+        Pt("GRD-POR-21", T(Preto(P("Porta de Vidro Canelado com Quadro Preto", 800, 2100, C(PortaGiroEsquerda, Vidro).Mat(Canelado))), (700, 2100), (900, 2100)));
         Pt("GRD-POR-16", T(P("Porta de Correr 4 Folhas com Bandeira", 3000, 2600,
             Linhas(Correr(C(Fixo), C(PortaCorrer), C(PortaCorrer), C(Fixo)), Colunas(C(Basculante), C(), C(Basculante)).Mm(400))), (2400, 2600)));
 

@@ -475,16 +475,21 @@ Categorias no Revit:
 
 ## 5. Vãos
 
-### 5.1 Vãos de passagem
+### 5.1 Vãos de passagem e de janela (parede cortina)
+Vãos desenhados com a ferramenta Parede: tipos de parede cortina que se embutem na parede hospedeira (sem grades nem montantes) e recortam a alvenaria; o painel Vetra acrescenta requadro, peitoril, soleira, guarnições, arcos ou preenchimentos. Um tipo por espessura de parede (11,5 · 14 · 15 · 19 · 25 cm).
+- Vão retangular simples
 - Passagem retangular
 - Passagem em arco pleno
 - Passagem em arco abatido
 - Passagem ogival
-
-### 5.2 Vãos de janela
 - Vão de janela retangular
 - Vão de janela em arco
 - Óculo (vão circular)
+- Vão com derrame (ombreiras chanfradas)
+- Vão com cantos arredondados
+- Vão com brise vertical
+- Vão com grade fixa
+- Vão com vidro fixo sem caixilho
 
 ### 5.3 Nichos
 - Nicho retangular
@@ -526,6 +531,8 @@ Famílias baseadas em face (assentam no piso, laje ou degrau), com comprimento d
 - Vidro entre montantes de inox com pinças
 - Vidro para escada (inclinado)
 - Vidro curvo
+- Vidro com corrimão de madeira
+- Vidro com pinças em montantes redondos
 
 ### 6.2 Guarda-corpos de barras, cabos e telas
 - Barras verticais
@@ -534,12 +541,19 @@ Famílias baseadas em face (assentam no piso, laje ou degrau), com comprimento d
 - Cabos de aço inox
 - Tela de aço inox ou expandida
 - Chapa perfurada ou cega
+- Chapa expandida
+- Policarbonato com estrutura de alumínio
+- Cabos de aço verticais
+- PVC com balaústres quadrados
 
 ### 6.3 Guarda-corpos de madeira, alvenaria e estilos
 - Ripado de madeira
 - Balaústres torneados
 - Ferro forjado com arabescos
 - Mureta com gradil
+- Ripado horizontal de madeira
+- Mureta de alvenaria cheia com rufo
+- Concreto aparente com chanfro
 
 ### 6.4 Corrimãos
 - Corrimão duplo de parede (acessibilidade)

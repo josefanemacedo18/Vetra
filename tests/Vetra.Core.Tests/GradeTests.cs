@@ -228,7 +228,7 @@ public class GradeTests
     [Fact]
     public void FamiliasDeCortinaTemMateriaisDeInstanciaEPainelOriginal()
     {
-        foreach (var r in CatalogoVetra.Todas().Where(r => r.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina))
+        foreach (var r in CatalogoVetra.Todas().Where(r => r.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina && r.Categoria != CategoriaVetra.Vao))
         {
             Assert.True(r.Parametro(Cortina.ParametroPainelOriginal) is { Instancia: true }, r.Id);
             Assert.All(r.Parametros.Where(p => p.Tipo == TipoParametro.Material), p => Assert.True(p.Instancia, $"{r.Id}: {p.Nome}"));

@@ -127,16 +127,29 @@ public static class Portas
     }
 
     /// <summary>Batente em U, travessa e bandeira (fixa ou basculante), soleira e guarnições.</summary>
-    internal static void Batente(ReceitaBuilder b, Quadro q, bool comBandeira = true)
+    internal static void Batente(ReceitaBuilder b, Quadro q, bool comBandeira = true, bool batedor = true)
     {
         b.Extrusao("Batente", Eixo.Y, q.YA, q.YB,
             Contorno.Poligono((q.XE, Z0), (q.XEi, Z0), (q.XEi, q.ZTi), (q.XDi, q.ZTi), (q.XDi, Z0), (q.XD, Z0), (q.XD, q.ZT), (q.XE, q.ZT)),
             Est(SubcategoriaVetra.Moldura, "Material_Batente"));
+        // batedor: rebaixo de 12 mm onde a folha encosta ao fechar (atrás da face da folha)
+        if (batedor) Batedor(b, q);
         if (comBandeira) Bandeira(b, q);
         b.CaixaXZ("Soleira", new RetXZ(q.XEi, q.XDi, Z0, b.Z("Soleira_Espessura")), q.YA, q.YB,
             Est(SubcategoriaVetra.Peitoril, "Material_Batente", "Soleira"));
         Guarnicoes(b, q.XEi, q.XDi, q.ZTi, q.YA, q.YB);
         b.Verga(q.XE, q.XD, q.ZT, q.YA, q.YB, null);
+    }
+
+    /// <summary>Batedor das portas de giro: rebaixo onde a folha encosta ao fechar.</summary>
+    internal static void Batedor(ReceitaBuilder b, Quadro q)
+    {
+        var xb0 = b.X(q.XEi, "12mm");
+        var xb1 = b.X(q.XDi, "-12mm");
+        var zb = b.Z(q.ZTi, "-12mm");
+        b.Extrusao("Batente batedor", Eixo.Y, q.YF1, b.Y(q.YF1, "15mm"),
+            Contorno.Poligono((q.XEi, Z0), (xb0, Z0), (xb0, zb), (xb1, zb), (xb1, Z0), (q.XDi, Z0), (q.XDi, q.ZTi), (q.XEi, q.ZTi)),
+            Est(SubcategoriaVetra.Moldura, "Material_Batente", "not(Bandeira)", fino: true));
     }
 
     internal static void Bandeira(ReceitaBuilder b, Quadro q)
@@ -160,6 +173,16 @@ public static class Portas
         var est = Est(SubcategoriaVetra.Guarnicao, "Material_Guarnicao", "Guarnicao");
         b.Extrusao("Guarnição face interna", Eixo.Y, b.Y(ya, "-Guarnicao_Espessura"), ya, Perfil(), est);
         b.Extrusao("Guarnição face externa", Eixo.Y, yb, b.Y(yb, "Guarnicao_Espessura"), Perfil(), est);
+        // moldura: degrau de 6 mm junto ao vão (perfil de guarnição moldurada), nível de detalhe alto
+        var xm0 = b.X(xi0, "-20mm");
+        var xm1 = b.X(xi1, "20mm");
+        var zm = b.Z(zi, "20mm");
+        Contorno Moldura() => Contorno.Poligono((xm0, Z0), (xi0, Z0), (xi0, zi), (xi1, zi), (xi1, Z0), (xm1, Z0), (xm1, zm), (xm0, zm));
+        var estM = Est(SubcategoriaVetra.Guarnicao, "Material_Guarnicao", "Guarnicao", fino: true);
+        var yi = b.Y(ya, "-Guarnicao_Espessura");
+        var ye = b.Y(yb, "Guarnicao_Espessura");
+        b.Extrusao("Guarnição moldura interna", Eixo.Y, b.Y(yi, "-6mm"), yi, Moldura(), estM);
+        b.Extrusao("Guarnição moldura externa", Eixo.Y, ye, b.Y(ye, "6mm"), Moldura(), estM);
     }
 
     // ================================================================== folha
@@ -189,7 +212,7 @@ public static class Portas
         // quadro para vidro, veneziana e palheta
         var visQuadro = extras ? "or(Tipo_Folha = 3, Tipo_Folha = 4, Tipo_Folha = 6)" : "or(Tipo_Folha = 3, Tipo_Folha = 4)";
         var ri = b.AnelXZ(nome + " quadro", r, "Montante_Folha", y0, y1, Est(SubcategoriaVetra.Folha, mat, V(visQuadro), ocultarPlanta));
-        b.Vidro(nome + " vidro", ri, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 4"), ocultarPlanta);
+        b.Vidro(nome + " vidro", ri, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 4"), ocultarPlanta, mat);
         b.Laminas(nome + " lâmina", ri, y0, y1, "Laminas_Folha", 15, "Lamina_Espessura", mat,
             V(extras ? "or(Tipo_Folha = 3, Tipo_Folha = 6)" : "Tipo_Folha = 3"), SubcategoriaVetra.Folha, ocultarPlanta);
 
@@ -215,7 +238,7 @@ public static class Portas
             var rmv = new RetXZ(b.X(r.X0, "Montante_Folha"), b.X(r.X1, "-Montante_Folha"), b.Z(zm2, "Montante_Folha / 2"), b.Z(r.Z1, "-Montante_Folha"));
             b.Extrusao(nome + " meio vidro", Eixo.Y, y0, y1, Contorno.Retangulo(r.X0, r.X1, r.Z0, r.Z1),
                 Est(SubcategoriaVetra.Folha, mat, V("Tipo_Folha = 9"), ocultarPlanta), Contorno.Retangulo(rmv.X0, rmv.X1, rmv.Z0, rmv.Z1));
-            b.Vidro(nome + " meio vidro vidro", rmv, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 9"), ocultarPlanta);
+            b.Vidro(nome + " meio vidro vidro", rmv, y0, "Folha_Espessura", "Vidro_Espessura", "Material_Vidro", V("Tipo_Folha = 9"), ocultarPlanta, mat);
         }
 
         // almofadas nas duas faces
@@ -414,7 +437,7 @@ public static class Portas
         if (n > 2) FolhasBasicas(b);
         ajustes?.Invoke(b);
         var q = Planos(b);
-        Batente(b, q);
+        Batente(b, q, batedor: false);
         b.CaixaXZ("Trilho inferior", new RetXZ(q.XEi, q.XDi, Z0, b.Z("Trilho_Altura")), q.YA, q.YB,
             Est(SubcategoriaVetra.Ferragem, "Material_Ferragem", "Trilho_Inferior"));
 
@@ -466,7 +489,7 @@ public static class Portas
         ajustes?.Invoke(b);
         var q = Planos(b);
         // revestimento do vão (batente fino) sem bandeira
-        Batente(b, q, comBandeira: false);
+        Batente(b, q, comBandeira: false, batedor: false);
 
         var yf1 = b.Y(q.YA, "-Folga_Parede");
         var yf0 = b.Y(yf1, "-Folha_Espessura");
@@ -582,7 +605,7 @@ public static class Portas
          .Padrao("Dobradicas", 0).Padrao("Folha_Espessura", 25);
         b.Cobre("1.4 Porta sanfonada (dobrável / bifold)", "2, 4, 6 ou mais painéis", "Abertura para um lado ou para os dois lados");
         var q = Planos(b);
-        Batente(b, q);
+        Batente(b, q, batedor: false);
         var d = b.Dist(q.XL0, q.XL1);
         var yz = b.Y(q.YF0, "-Sanfona_Profundidade");
         for (var i = 1; i <= 8; i++)

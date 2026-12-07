@@ -111,7 +111,7 @@ public class ImoveisTests
     public void CatalogoDaVersao12TemAsNovasFamilias()
     {
         Assert.True(Todas.Count >= 257, $"Catálogo com {Todas.Count} famílias.");
-        foreach (var id in new[] { "POR-PTA-AUT", "POR-PTA-CAN", "POR-MUR-CNJ", "POR-ACE", "POR-HOS-RX", "POR-DOC", "POR-SHO", "JAN-GUI-BLI", "CLA-ABO", "COR-PNL-BIPV", "VAO-COB" })
+        foreach (var id in new[] { "POR-PTA-AUT", "POR-PTA-CAN", "POR-MUR-CNJ", "POR-ACE", "POR-HOS-RX", "POR-DOC", "POR-SHO", "JAN-GUI-BLI", "CLA-ABO", "COR-PNL-BIPV", "VAO-CT-COB" })
             Assert.Contains(Todas, r => r.Id == id);
     }
 

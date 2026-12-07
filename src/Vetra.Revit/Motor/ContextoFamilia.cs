@@ -95,6 +95,8 @@ internal sealed class ContextoFamilia
         {
             (CategoriaVetra.Vao, ModeloFamilia.Porta) => BuiltInCategory.OST_Doors,
             (CategoriaVetra.Vao, ModeloFamilia.Janela) => BuiltInCategory.OST_Windows,
+            // vãos desenhados como parede cortina: painel de parede cortina (não é porta nem janela)
+            (CategoriaVetra.Vao, ModeloFamilia.PainelCortina) => BuiltInCategory.OST_CurtainWallPanels,
             (CategoriaVetra.Vao, _) => BuiltInCategory.OST_GenericModel,
             (CategoriaVetra.Porta, _) => BuiltInCategory.OST_Doors,
             (CategoriaVetra.Janela, _) => BuiltInCategory.OST_Windows,

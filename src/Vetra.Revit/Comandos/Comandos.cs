@@ -28,6 +28,7 @@ internal static class Execucao
         var projeto = app.ActiveUIDocument?.Document;
         var podeCarregar = carregar && projeto != null && !projeto.IsFamilyDocument && !projeto.IsReadOnly;
         var registros = new List<RegistroGeracao>();
+        var carregadas = new List<Family>();
         JanelaProgresso? progresso = null;
         if (specs.Count > 1)
         {
@@ -42,7 +43,20 @@ internal static class Execucao
                 if (progresso?.Cancelado == true) break;
                 progresso?.Atualizar(i, $"({i + 1}/{specs.Count}) {specs[i].NomeFamilia ?? specs[i].ReceitaId}");
                 var log = gerador.Gerar(specs[i], pasta);
-                if (podeCarregar && log.Arquivo != null) GeradorFamilia.Carregar(projeto!, log.Arquivo, log);
+                if (podeCarregar && log.Arquivo != null)
+                {
+                    var familia = GeradorFamilia.Carregar(projeto!, log.Arquivo, log);
+                    if (familia != null) carregadas.Add(familia);
+                    // vãos de parede cortina: já cria os tipos de parede que usam o painel
+                    if (familia != null && TiposVao.EhVaoCortina(specs[i].Aplicar()))
+                    {
+                        var avisos = new List<string>();
+                        List<Autodesk.Revit.DB.WallType> tipos = new();
+                        ColetorFalhas.Executar(projeto!, "tipos de vão", false, () => tipos = TiposVao.Criar(projeto!, familia, avisos.Add), out _);
+                        foreach (var t in tipos) log.Info($"Tipo de parede cortina pronto: {t.Name} (desenhe com a ferramenta Parede).");
+                        foreach (var a in avisos) log.Aviso(a);
+                    }
+                }
                 registros.Add(log);
             }
         }
@@ -57,9 +71,42 @@ internal static class Execucao
             File.WriteAllText(Path.Combine(pasta, $"Vetra - relatório {DateTime.Now:yyyyMMdd-HHmmss}.txt"), rel);
         }
         catch { /* relatório em arquivo é opcional */ }
+        // uma família gerada sem erros: vai direto para a colocação no projeto (o relatório fica salvo na pasta)
+        var unica = specs.Count == 1 && carregadas.Count == 1 && registros.All(r => r.Sucesso) ? carregadas[0] : null;
+        if (unica != null && cfg.PosicionarAoGerar && Posicionavel(unica, specs[0]) && app.ActiveUIDocument is { } uidoc)
+        {
+            var simbolo = unica.GetFamilySymbolIds().Select(projeto!.GetElement).OfType<FamilySymbol>().FirstOrDefault();
+            if (simbolo != null)
+            {
+                try
+                {
+                    uidoc.PromptForFamilyInstancePlacement(simbolo);
+                    return;
+                }
+                catch (Autodesk.Revit.Exceptions.OperationCanceledException)
+                {
+                    return; // Esc: o usuário terminou de colocar
+                }
+                catch (Exception ex)
+                {
+                    rel += Environment.NewLine + "Colocação automática indisponível: " + ex.Message;
+                }
+            }
+        }
         var janela = new JanelaRelatorio("Vetra — resultado da geração", rel, pasta);
         Dono(janela, app);
         janela.ShowDialog();
+    }
+
+    /// <summary>Famílias que se colocam com um clique (painéis e esquadrias de parede cortina entram pela parede cortina).</summary>
+    private static bool Posicionavel(Family f, EspecificacaoFamilia spec)
+    {
+        ModeloFamilia modelo;
+        try { modelo = spec.Aplicar().Modelo; }
+        catch { return false; }
+        var c = f.FamilyCategory?.BuiltInCategory;
+        return modelo is ModeloFamilia.Porta or ModeloFamilia.Janela or ModeloFamilia.BaseadaEmFace or ModeloFamilia.BaseadaEmParede
+            && c is BuiltInCategory.OST_Doors or BuiltInCategory.OST_Windows or BuiltInCategory.OST_GenericModel;
     }
 
     public static Element? Selecionado(UIDocument uidoc)

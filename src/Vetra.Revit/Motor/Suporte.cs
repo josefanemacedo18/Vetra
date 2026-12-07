@@ -31,6 +31,8 @@ public sealed class RegistroGeracao
     public int Simbolos;
     public int Tipos, TiposComFalha;
     public bool Sucesso => Erros.Count == 0 && Arquivo != null;
+    /// <summary>Arquivo reaproveitado de uma geração anterior idêntica.</summary>
+    public bool DoCache { get; set; }
     public TimeSpan Duracao { get; set; }
 
     public void Info(string m) => Mensagens.Add(m);
@@ -40,8 +42,15 @@ public sealed class RegistroGeracao
     public string Resumo()
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"■ {Familia} — {(Sucesso ? "gerada" : "com erros")} em {Duracao.TotalSeconds:0.0} s");
+        sb.AppendLine(DoCache
+            ? $"■ {Familia} — sem mudanças, arquivo reaproveitado"
+            : $"■ {Familia} — {(Sucesso ? "gerada" : "com erros")} em {Duracao.TotalSeconds:0.0} s");
         if (Arquivo != null) sb.AppendLine($"  Arquivo: {Arquivo}");
+        if (DoCache)
+        {
+            foreach (var m in Mensagens.Skip(1)) sb.AppendLine("  " + m);
+            return sb.ToString();
+        }
         sb.AppendLine($"  Planos de referência: {Planos} ({PlanosRotulados} com cota paramétrica, {PlanosDoModelo} do template)");
         sb.AppendLine($"  Formas: {Formas} ({FormasComRestricoes} travadas nos planos, {FormasSemRestricoes} sem travamento, {FormasFalhas} falharam)");
         sb.AppendLine($"  Travamentos: {Travamentos} aplicados, {TravamentosFalhos} não aplicados");

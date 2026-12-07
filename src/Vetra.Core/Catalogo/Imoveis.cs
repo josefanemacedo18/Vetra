@@ -1053,7 +1053,8 @@ public static class Imoveis
                 Est(SubcategoriaVetra.Acessorio, "Material_Suporte", "Dreno"));
             b.Verga(xe, xd, zt, ya, yb, Z0);
             b.TipoMedidas().TipoMedidas(("Largura", 700), ("Altura", 450)).TipoMedidas(("Largura", 520), ("Altura", 360));
-            yield return b.Usos(Res, Com, Corp, Hot, Edu).Cobre("5.7 Vãos de serviço e de fachada de muro", "Vão para ar-condicionado com suporte e dreno").Construir();
+            yield return b.Usos(Res, Com, Corp, Hot, Edu).Cobre("5.7 Vãos de serviço e de fachada de muro", "Vão para ar-condicionado com suporte e dreno",
+                "5.6 Verga e contraverga", "Verga sobre o vão (transpasse paramétrico)", "Contraverga sob o vão").Construir();
         }
         // portinhola de inspeção
         {
@@ -1166,29 +1167,7 @@ public static class Imoveis
             b.TipoMedidas().TipoMedidas(("Largura", 180), ("Altura", 250)).TipoMedidas(("Largura", 350), ("Altura", 500));
             yield return b.Usos(Res).Cobre("Portinhola pet (aba vaivém)").Construir();
         }
-        // cobogó
-        {
-            var b = Vaos.Base("VAO-COB", "Vetra Vão com Cobogó", "Vão de parede",
-                "Vão preenchido com cobogós (elemento vazado): ventilação e luz com privacidade; colunas e linhas paramétricas.", ModeloFamilia.Janela, 1200, 1200);
-            b.Inteiro("Cobogo_Colunas", 6, 2, 12, "Colunas de cobogós.").Inteiro("Cobogo_Linhas", 6, 2, 12, "Linhas de cobogós.")
-             .Comprimento("Cobogo_Nervura", 30, grupo: GrupoParametro.Construcao, descricao: "Espessura das nervuras entre os furos.")
-             .Comprimento("Cobogo_Profundidade", 100, grupo: GrupoParametro.Construcao).Material("Material_Cobogo", "Cerâmica esmaltada")
-             .Padrao("Peitoril", 300).PadraoTexto("Uso", "Ventilação");
-            b.Meta("Vão (sem folha)", 0, "cobogó", "elemento vazado", "combogó", "ventilação", "brise de alvenaria");
-            var xe = b.X("-Largura / 2");
-            var xd = b.X("Largura / 2");
-            var zt = b.Z("Altura");
-            var yc0 = b.Y("-Cobogo_Profundidade / 2");
-            var yc1 = b.Y("Cobogo_Profundidade / 2");
-            var est = Est(SubcategoriaVetra.Painel, "Material_Cobogo");
-            var ri = b.AnelXZ("Moldura do cobogó", new RetXZ(xe, xd, Z0, zt), "Cobogo_Nervura", yc0, yc1, est);
-            b.Barras("Nervura vertical", ri, yc0, yc1, "Cobogo_Colunas - 1", 11, "Cobogo_Nervura", "Material_Cobogo", null);
-            b.Laminas("Nervura horizontal", ri, yc0, yc1, "Cobogo_Linhas - 1", 11, "Cobogo_Nervura", "Material_Cobogo", null, SubcategoriaVetra.Painel);
-            b.Verga(xe, xd, zt, b.Y("-Parede_Espessura / 2"), b.Y("Parede_Espessura / 2"), Z0);
-            b.TipoMedidas().TipoMedidas(("Largura", 2000), ("Altura", 1000), ("Cobogo_Colunas", 10), ("Cobogo_Linhas", 5))
-             .TipoMedidas(("Largura", 600), ("Altura", 2400), ("Cobogo_Colunas", 3), ("Cobogo_Linhas", 12));
-            yield return b.Usos(Res, Com, Ind, Edu, Ins, His).Cobre("Vão com cobogó (elemento vazado)").Construir();
-        }
+        // o vão com cobogó passou a ser vão de parede cortina (VAO-CT-COB)
     }
 
 }

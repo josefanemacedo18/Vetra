@@ -24,6 +24,10 @@ public sealed class ConfiguracaoVetra
     public bool FamiliaCompleta { get; set; }
     /// <summary>Mantém todos os dados BIM (URL, código do fabricante, fator solar...).</summary>
     public bool DadosCompletos { get; set; }
+    /// <summary>Reaproveita o .rfa quando a especificação não mudou desde a última geração.</summary>
+    public bool UsarCache { get; set; } = true;
+    /// <summary>Depois de gerar uma única família, já inicia a colocação no projeto.</summary>
+    public bool PosicionarAoGerar { get; set; } = true;
     /// <summary>Versão do arquivo de configuração (para migrar padrões antigos).</summary>
     public int VersaoConfig { get; set; }
     /// <summary>Arquivo .rft escolhido manualmente para cada modelo (sobrepõe a busca automática).</summary>

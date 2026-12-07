@@ -46,8 +46,11 @@ public sealed class App : IExternalApplication
             "Volta esquadrias aplicadas na parede cortina para o painel original.");
 
         var vaos = app.CreateRibbonPanel(Aba, "Vãos");
-        Adicionar(vaos, asm, "Vaos", "Vãos", typeof(Comandos.CmdVaos), Icones.Tipo.Vao,
-            "Vãos sem folha: passagens (retangular, arco pleno, arco abatido, ogival), vãos de janela, óculo, nichos, passa-prato, grelha de ventilação, passagens de duto e tubulação, vãos em laje.");
+        Adicionar(vaos, asm, "VaoParede", "Vão na\nparede", typeof(Comandos.CmdVaoParede), Icones.Tipo.Vao,
+            "Cria tipos de PAREDE CORTINA que recortam a parede (como o tipo \"Abertura\"): passagens e vãos de janela retangulares, em arco pleno, abatido e ogival, " +
+            "óculo, derrame, cantos arredondados, nichos, passa-prato, cobogó, brise, grade, veneziana e vidro fixo, com requadro, peitoril, soleira e guarnições. Desenhe com a ferramenta Parede.");
+        Adicionar(vaos, asm, "Vaos", "Vãos de\ninstalação", typeof(Comandos.CmdVaos), Icones.Tipo.Shaft,
+            "Passagens de duto e tubulação, vãos em laje, forro e telhado, vão de ar-condicionado, portinholas e caixas embutidas.");
         Adicionar(vaos, asm, "Shaft", "Shaft", typeof(Comandos.CmdShaft), Icones.Tipo.Shaft,
             "Cria um shaft nativo (retangular ou circular) atravessando lajes, forros e telhados entre dois níveis.");
 
@@ -66,6 +69,10 @@ public sealed class App : IExternalApplication
             "Testa todos os tipos da família selecionada (flexão) e confere a especificação.");
         Adicionar(ferramentas, asm, "Relatorio", "Relatório\nde tipos", typeof(Comandos.CmdRelatorio), Icones.Tipo.Relatorio,
             "Lista todas as famílias e tipos Vetra do projeto (CSV).");
+        Adicionar(ferramentas, asm, "Atualizar", "Atualizar\nfamílias", typeof(Comandos.CmdAtualizarFamilias), Icones.Tipo.Restaurar,
+            "Regenera todas as famílias Vetra do projeto com a versão instalada (a partir da especificação gravada em cada uma) e recarrega no lugar.");
+        Adicionar(ferramentas, asm, "Numerar", "Numerar", typeof(Comandos.CmdNumerar), Icones.Tipo.Relatorio,
+            "Numera as marcas de portas e janelas: sequência única (P01, J01), por pavimento (P1.01) ou por tipo (P1, J1).");
         Adicionar(ferramentas, asm, "Tabelas", "Tabelas", typeof(Comandos.CmdTabelas), Icones.Tipo.Tabelas,
             "Cria quadros de portas, janelas/claraboias, vãos e painéis com os parâmetros Vetra (abertura, folhas, materiais, fogo, acústica, classificação).");
 

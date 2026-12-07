@@ -141,7 +141,7 @@ public static class Janelas
             b.Laminas(nome + " lâmina", ri, y0, y1, "Laminas", 30, "Lamina_Espessura", "Material_Folha", vis, SubcategoriaVetra.Folha);
         else
         {
-            b.Vidro(nome + " vidro", ri, y0, "Folha_Prof", "Vidro_Espessura", "Material_Vidro", vis);
+            b.Vidro(nome + " vidro", ri, y0, "Folha_Prof", "Vidro_Espessura", "Material_Vidro", vis, materialBaguete: "Material_Folha");
             b.Divisoes(nome + " divisão", ri, y0, y1, "Barra_Largura", "Divisoes_V", "Divisoes_H", 5, "Material_Folha", vis);
         }
         Fecho(b, nome, r, y0, tipo, dob, vis);

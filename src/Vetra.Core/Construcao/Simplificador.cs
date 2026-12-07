@@ -28,7 +28,7 @@ public static class Simplificador
     /// <summary>Opções de visibilidade que continuam como parâmetro sim/não na família simplificada.</summary>
     public static readonly IReadOnlySet<string> VisibilidadeEssencial = new HashSet<string>(StringComparer.Ordinal)
     {
-        "Guarnicao", "Soleira", "Peitoril_Externo",
+        "Guarnicao", "Soleira", "Peitoril_Externo", "Requadro", "Peitoril_Pedra",
     };
 
     /// <summary>Dados pouco usados que saem da família simplificada (os textos vão para os parâmetros nativos do Revit).</summary>

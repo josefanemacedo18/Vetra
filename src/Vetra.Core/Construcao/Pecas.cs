@@ -36,11 +36,14 @@ public static class Pecas
 
     /// <summary>Vidro centrado entre <paramref name="y0"/> e o plano a <paramref name="profundidade"/> dele.</summary>
     public static void Vidro(this ReceitaBuilder b, string nome, RetXZ r, string y0, string profundidade, string espessura, string material, string? vis,
-        bool ocultarPlanta = false)
+        bool ocultarPlanta = false, string? materialBaguete = null)
     {
         var yv0 = b.Y(y0, Div(Sub(profundidade, espessura), "2"));
         var yv1 = b.Y(yv0, espessura);
         b.CaixaXZ(nome, r, yv0, yv1, Est(SubcategoriaVetra.Vidro, material, vis, ocultarPlanta));
+        // baguete: moldura fina de 12 mm que prende o vidro pelo lado interno (nível de detalhe alto)
+        if (materialBaguete != null)
+            b.AnelXZ(nome + " baguete", r, "12mm", y0, yv0, Est(SubcategoriaVetra.Folha, materialBaguete, vis, ocultarPlanta, fino: true));
     }
 
     /// <summary>Barras de divisão de vidro (montantes e travessas), com quantidade paramétrica.</summary>

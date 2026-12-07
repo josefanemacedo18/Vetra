@@ -85,6 +85,8 @@ public sealed class JanelaConfiguracao : JanelaVetra
     private readonly CheckBox _testar = new() { Content = "Testar todos os tipos (flexionar) antes de salvar (mais lento)" };
     private readonly CheckBox _completa = new() { Content = "Família completa: todos os parâmetros construtivos editáveis no Revit (geração mais lenta)" };
     private readonly CheckBox _dados = new() { Content = "Dados BIM completos (URL, código do fabricante, fator solar, usos indicados)" };
+    private readonly CheckBox _cache = new() { Content = "Reaproveitar famílias sem mudanças (cache: gerar de novo é instantâneo)" };
+    private readonly CheckBox _posicionar = new() { Content = "Depois de gerar uma família, já começar a colocá-la no projeto" };
     private readonly CheckBox _compartilhados = new() { Content = "Criar dados, materiais e identificação como parâmetros compartilhados (para tabelas e etiquetas)" };
     private readonly ComboBox _idioma = new() { Width = 160 };
     private readonly TextBox _prefixo = new() { Width = 100 };
@@ -104,6 +106,8 @@ public sealed class JanelaConfiguracao : JanelaVetra
         _testar.IsChecked = cfg.TestarTipos;
         _completa.IsChecked = cfg.FamiliaCompleta;
         _dados.IsChecked = cfg.DadosCompletos;
+        _cache.IsChecked = cfg.UsarCache;
+        _posicionar.IsChecked = cfg.PosicionarAoGerar;
         _compartilhados.IsChecked = cfg.ParametrosCompartilhados;
         _idioma.Items.Add("Português");
         _idioma.Items.Add("English");
@@ -120,6 +124,8 @@ public sealed class JanelaConfiguracao : JanelaVetra
         p.Children.Add(_testar);
         p.Children.Add(_completa);
         p.Children.Add(_dados);
+        p.Children.Add(_cache);
+        p.Children.Add(_posicionar);
         p.Children.Add(_compartilhados);
         var linha = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
         linha.Children.Add(new TextBlock { Text = "Nomes dos parâmetros:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
@@ -193,6 +199,8 @@ public sealed class JanelaConfiguracao : JanelaVetra
         _cfg.TestarTipos = _testar.IsChecked == true;
         _cfg.FamiliaCompleta = _completa.IsChecked == true;
         _cfg.DadosCompletos = _dados.IsChecked == true;
+        _cfg.UsarCache = _cache.IsChecked == true;
+        _cfg.PosicionarAoGerar = _posicionar.IsChecked == true;
         _cfg.ParametrosCompartilhados = _compartilhados.IsChecked == true;
         _cfg.Idioma = _idioma.SelectedIndex == 1 ? Vetra.Core.IdiomaParametros.Ingles : Vetra.Core.IdiomaParametros.Portugues;
         _cfg.Prefixo = new string(_prefixo.Text.Trim().Where(c => char.IsLetterOrDigit(c) || c == '_').ToArray());

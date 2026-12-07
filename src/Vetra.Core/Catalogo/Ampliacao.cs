@@ -39,7 +39,7 @@ public static class Ampliacao
         }
         b.Meta("Dobrável (camarão)", folhas, "camarão", "bifold", "dobrável", "lambril", "palheta");
         var q = Portas.Planos(b);
-        Portas.Batente(b, q);
+        Portas.Batente(b, q, batedor: false);
         var bordas = new List<string> { q.XL0 };
         for (var k = 1; k < folhas; k++) bordas.Add(b.Fracao(Eixo.X, q.XL0, q.XL1, k, folhas));
         bordas.Add(q.XL1);

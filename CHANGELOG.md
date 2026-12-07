@@ -1,5 +1,33 @@
 # Histórico de versões
 
+## 1.5.0
+
+### Vãos como parede cortina
+- Os vãos de passagem, de janela, óculo, nichos, passa-prato, grelha e cobogó deixaram de ser famílias de porta ou janela (que entravam nas tabelas de esquadrias). Agora são **tipos de parede cortina** que se embutem na parede e a recortam, desenhados com a ferramenta Parede, como o tipo "Abertura".
+- Comando **Vão na parede**: escolha os modelos e as espessuras de parede. O Vetra gera o painel, cria os tipos "Vetra Vão - ..." (embutir automaticamente, sem grades, sem montantes) e abre a ferramenta Parede com o primeiro tipo.
+- 18 modelos de vão: retangular; passagem com guarnição e soleira; janela com peitoril e pingadeira; arco pleno, abatido e ogival; janela em arco; óculo; derrame (ombreiras chanfradas); cantos arredondados; nicho retangular e em arco com prateleiras; passa-prato com bancada; cobogó modulado; brise vertical; grade fixa; veneziana de ventilação; vidro fixo sem caixilho.
+- Requadro, peitoril e soleira continuam como opções sim/não no tipo do painel.
+- Os vãos de instalação (duto, tubulação, laje, ar-condicionado, portinholas) continuam como antes, no botão **Vãos de instalação**.
+
+### Catálogo (327 → 352 famílias)
+- **Guarda-corpos (+9)**: vidro com corrimão de madeira, vidro com pinças em montantes redondos, chapa expandida, policarbonato, cabos de aço verticais, PVC com balaústres, ripado horizontal, alvenaria com rufo e pingadeiras, concreto aparente com chanfro.
+- **Criador (+10 modelos)**: porta minimalista de alumínio preto, porta industrial com pinázios, porta de correr industrial de 2 folhas, porta pivotante ripada, porta de vidro canelado com quadro preto, janela de correr de perfil fino, janela industrial com basculante central, janela de giro com brise lateral, pivotante horizontal grande e panorâmica com maxim-ar.
+
+### Modelagem mais refinada (nível de detalhe alto)
+- Batedor (rebaixo) no batente das portas de giro, onde a folha encosta.
+- Guarnição moldurada com degrau junto ao vão.
+- Baguetes em volta dos vidros das janelas e das portas de vidro.
+
+### Ferramentas
+- **Cache de geração**: gerar de novo uma família sem mudanças reaproveita o arquivo na hora (vale para Gerar catálogo e Atualizar famílias).
+- **Colocar ao gerar**: depois de gerar uma família, o Revit já entra no modo de colocação (pode desligar em Configurar).
+- **Atualizar famílias**: regenera todas as famílias Vetra do projeto com a versão instalada e recarrega no lugar.
+- **Numerar**: marcas de portas e janelas em sequência, por pavimento ou por tipo.
+- Configurar ganhou as opções de cache e de colocação automática.
+
+### Observação
+- Famílias de vão das versões anteriores (VAO-PAS-*, VAO-PAR-*, VAO-NIC-*, VAO-PPR, VAO-VEN, VAO-COB) continuam funcionando no projeto, mas não são mais editáveis nem atualizáveis pelo Vetra; troque-as pelos novos vãos de parede cortina.
+
 ## 1.4.2
 
 ### Instalador
