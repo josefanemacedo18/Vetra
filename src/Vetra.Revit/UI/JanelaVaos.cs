@@ -25,7 +25,12 @@ public sealed class JanelaVaos : JanelaVetra
     {
         Content = "Com requadro (revestimento das faces do vão). Desmarcado: recorte puro, só a parede aparece.", IsChecked = false, Margin = new Thickness(0, 4, 0, 0),
     };
-    private readonly CheckBox _desenhar = new() { Content = "Abrir a ferramenta Parede com o primeiro tipo ao terminar", IsChecked = true, Margin = new Thickness(0, 4, 0, 0) };
+    private readonly CheckBox _desenhar = new() { Content = "Abrir a ferramenta Parede com o tipo de recorte ao terminar", IsChecked = true, Margin = new Thickness(0, 4, 0, 0) };
+    private readonly CheckBox _recorte = new()
+    {
+        Content = "Criar o tipo de recorte puro \"Vetra Vão - Recorte\" (painel vazio). Para arco, óculo, empena, losango etc.: desenhe com ele e use Formato do vão.",
+        IsChecked = true, Margin = new Thickness(0, 0, 0, 8), FontWeight = FontWeights.SemiBold,
+    };
     private readonly TextBlock _status = new() { Foreground = Brushes.Firebrick, TextWrapping = TextWrapping.Wrap };
 
     public List<string> Modelos { get; } = new();
@@ -34,6 +39,7 @@ public sealed class JanelaVaos : JanelaVetra
     public string MaterialParede => _matParede.Text.Trim();
     public bool Requadro => _requadro.IsChecked == true;
     public bool Desenhar => _desenhar.IsChecked == true;
+    public bool Recorte => _recorte.IsChecked == true;
 
     private sealed record Item(Receita Receita)
     {
@@ -72,7 +78,7 @@ public sealed class JanelaVaos : JanelaVetra
         raiz.Children.Add(rodape);
 
         var esq = new DockPanel { Width = 330, Margin = new Thickness(0, 0, 12, 0) };
-        var rotulo = new TextBlock { Text = "Modelos de vão (Ctrl para vários):", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) };
+        var rotulo = new TextBlock { Text = "Painéis de vão retangular (Ctrl para vários; nenhum = só o recorte):", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4), TextWrapping = TextWrapping.Wrap };
         DockPanel.SetDock(rotulo, Dock.Top);
         esq.Children.Add(rotulo);
         esq.Children.Add(_lista);
@@ -80,6 +86,8 @@ public sealed class JanelaVaos : JanelaVetra
         raiz.Children.Add(esq);
 
         var dir = new StackPanel();
+        dir.Children.Add(_recorte);
+        dir.Children.Add(new TextBlock { Text = "Painéis para vãos retangulares (opcional):", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 4) });
         dir.Children.Add(new Border { BorderBrush = Brushes.LightGray, BorderThickness = new Thickness(1), Background = Brushes.White, Child = _previa });
         dir.Children.Add(_descricao);
         dir.Children.Add(new TextBlock { Text = "Espessuras de parede (um tipo para cada):", FontWeight = FontWeights.SemiBold });
@@ -119,14 +127,19 @@ public sealed class JanelaVaos : JanelaVetra
 
         foreach (var r in VaosCortina.Todas()) _lista.Items.Add(new Item(r));
         _lista.SelectionChanged += (_, _) => Mostrar();
-        if (_lista.Items.Count > 0) _lista.SelectedIndex = 0;
+        _lista.SelectedIndex = -1;
+        Mostrar(VaosCortina.Todas().First());
     }
 
     private void Mostrar()
     {
-        if (_lista.SelectedItem is not Item it) return;
-        _descricao.Text = it.Receita.Descricao;
-        try { _previa.Source = PreVisualizacao.Criar(Miniatura.Gerar(it.Receita), 700, 300); }
+        if (_lista.SelectedItem is Item it) Mostrar(it.Receita);
+    }
+
+    private void Mostrar(Receita r)
+    {
+        _descricao.Text = r.Descricao;
+        try { _previa.Source = PreVisualizacao.Criar(Miniatura.Gerar(r), 700, 300); }
         catch { _previa.Source = null; }
     }
 
@@ -146,8 +159,8 @@ public sealed class JanelaVaos : JanelaVetra
                 return;
             }
         }
-        if (Modelos.Count == 0) { _status.Text = "Escolha ao menos um modelo de vão."; return; }
-        if (Espessuras.Count == 0) { _status.Text = "Escolha ao menos uma espessura de parede."; return; }
+        if (Modelos.Count == 0 && !Recorte) { _status.Text = "Marque o recorte puro ou escolha ao menos um painel de vão."; return; }
+        if (Modelos.Count > 0 && Espessuras.Count == 0) { _status.Text = "Escolha ao menos uma espessura de parede."; return; }
         DialogResult = true;
     }
 }

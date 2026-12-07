@@ -15,7 +15,7 @@ Cada família gerada é um `.rfa` nativo, criado a partir do template oficial da
 
 ## Catálogo
 
-**355 famílias** na versão 1.5, para todo tipo de imóvel (residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional, segurança e estilos históricos), cobrindo 100% dos itens de [`docs/catalogo.md`](docs/catalogo.md). Veja a **[galeria com a miniatura de cada família](docs/galeria.md)** e o índice detalhado em [`docs/receitas.md`](docs/receitas.md).
+**345 famílias** na versão 1.5, para todo tipo de imóvel (residencial, comercial e varejo, corporativo, industrial e logística, saúde, educacional, hotelaria, institucional, segurança e estilos históricos), cobrindo 100% dos itens de [`docs/catalogo.md`](docs/catalogo.md). Veja a **[galeria com a miniatura de cada família](docs/galeria.md)** e o índice detalhado em [`docs/receitas.md`](docs/receitas.md).
 
 | Grupo | Famílias | Exemplos |
 |---|---|---|
@@ -23,7 +23,7 @@ Cada família gerada é um `.rfa` nativo, criado a partir do template oficial da
 | Janelas | 97 | fixa, panorâmica, vitrine, corta-fogo, correr 2/3/4/6, guilhotina, giro, maxim-ar (1, 2, 3 e sobreposta), basculante, fixa com basculante, vitrô, pivotante, oscilo-batente, venezianas, dobrável, canto, piso a teto, bay window 30°/45°/90°, bow window, arco pleno, arco abatido, redonda, rosácea, oval, trapezoidal, triangular, ogiva, lanceta, sobrancelha, meia-lua, sextavada, palladiana, clerestório, emergência, integrada com persiana, envidraçamento de sacada, segurança; fita contínua, basculante industrial, veneziana industrial, guichê blindado com passa-documentos, sala de aula, limitador de abertura, persiana entre vidros, acústica, cela, colonial de guilhotina e de giro, treliça (rótula); 21 janelas montadas no criador (tripartida, fita, leque, mosaico, treliça, gradeada, correr de 4 folhas, colonial, minimalista de perfil fino, industrial, brise lateral, panorâmica...) |
 | Claraboias | 36 | fixa, estrutural, basculantes (3 eixos), pivotante, projetante, deslizante, janela de telhado, modular, linear, lanternas, coberturas de átrio (2 e 4 águas), monitor de galpão, domos (circular, elíptico, poligonal, base quadrada), piramidais, shed, tubular, de piso, escotilha, exaustor de fumaça (SHEV), com persiana/brise, fachada inclinada, abóbada zenital contínua |
 | Parede cortina | 30 | painéis de vidro, cego, spandrel, shadow box, com divisões, veneziana, com brise, structural glazing, pele de vidro com tampas, fotovoltaico (BIPV) e muxarabi; janelas maxim-ar, correr, giro, fixa, basculante e oscilo-batente; portas 1 e 2 folhas, de correr, pivotante e automática; divisórias ripadas e de vidro canelado, mosaico, treliça, janela projetante, porta com bandeira e de correr para cortina |
-| Vãos | 30 | **vãos de parede cortina** (desenhados com a ferramenta Parede, recortam a alvenaria; recorte puro, com a parede devolvida nos cantos dos formatos especiais): retangular, topo inclinado, empena, losango, passagem com guarnição e soleira, janela com peitoril e pingadeira, arco pleno, abatido e ogival, janela em arco, óculo, derrame, cantos arredondados, nichos retangular e em arco com prateleiras, passa-prato com bancada, cobogó, brise vertical, grade fixa, veneziana de ventilação e vidro fixo sem caixilho; passagens de duto e de tubulação; vãos retangular e circular em laje/forro/telhado; ar-condicionado; portinhola de inspeção; caixa de correspondência; nicho de medidores; portinhola pet; **shaft multipavimento** (comando) |
+| Vãos | 20 | **vãos de parede cortina** (desenhados com a ferramenta Parede, recortam a alvenaria): recorte puro com **formato pelo perfil** (arco pleno, abatido, ogival, três centros, meia-lua, óculo, topo inclinado, empena, trapézio, losango, hexágono, octógono, cantos arredondados — comando Formato do vão), passagem com guarnição e soleira, janela com peitoril e pingadeira, derrame, nicho com prateleiras, passa-prato com bancada, cobogó, brise vertical, grade fixa, veneziana de ventilação e vidro fixo sem caixilho; passagens de duto e de tubulação; vãos retangular e circular em laje/forro/telhado; ar-condicionado; portinhola de inspeção; caixa de correspondência; nicho de medidores; portinhola pet; **shaft multipavimento** (comando) |
 | Guarda-corpos | 26 | vidro com perfil U, spigots, fixação lateral, montantes de inox, pinças em montantes redondos, corrimão de madeira, escada e curvo; barras verticais (reto e escada), tubos horizontais, cabos de aço horizontais e verticais, tela, chapa perfurada, chapa expandida, policarbonato, PVC, ripado vertical e horizontal, balaústres torneados, ferro forjado, mureta com gradil, alvenaria com rufo, concreto aparente e corrimão duplo de parede |
 
 Variações como lado, sentido de abertura, bandeira, tipo de folha (lisa, visor, veneziada, vidro, almofadada, palheta, lambril, ripada, meio vidro), divisões de vidro, grade, tela, peitoril, guarnição, soleira, verga e contraverga, guarda-corpo, barra antipânico, mola aérea, motor e sensor são **parâmetros da família**, não arquivos separados. Na v1.2 entram também preenchimento de portão (barras, chapa cega, lambril, gradil, ripado), postigo, pilares de muro, chapa de proteção contra impacto e bate-maca.
@@ -48,9 +48,11 @@ A família gerada é paramétrica como as do catálogo: cada divisória é um pl
 
 ### Vãos na parede (parede cortina)
 
-**Vetra › Vãos › Vão na parede** cria **tipos de parede cortina** que se embutem na parede hospedeira e a recortam, como o tipo "Abertura" usado nos escritórios. Os tipos não têm grades nem montantes; um painel Vetra ocupa o vão. Por padrão é **recorte puro**: no retangular não há nada, e nos formatos especiais o painel só devolve a parede nos cantos, com a espessura e o material da parede selecionada (arcos pleno, abatido e ogival, óculo, topo inclinado, empena, losango, derrame, cantos arredondados). Requadro, peitoril com pingadeira, soleira e guarnições são opcionais, assim como fundo de nicho com prateleiras, bancada de passa-prato ou preenchimentos (cobogó, brise, grade, veneziana, vidro fixo). Há um tipo por espessura de parede (11,5 · 14 · 15 · 19 · 25 cm ou outra).
+**Vetra › Vãos › Vão na parede** cria **tipos de parede cortina** que se embutem na parede hospedeira e a recortam, como o tipo "Abertura" usado nos escritórios: sem grades, sem montantes e com o painel **Vazio** do sistema (tipo "Vetra Vão - Recorte"). Opcionalmente cria também tipos com painéis Vetra para vãos retangulares: requadro, peitoril com pingadeira, soleira, guarnições, derrame, nicho com prateleiras, bancada de passa-prato ou preenchimentos (cobogó, brise, grade, veneziana, vidro fixo), um tipo por espessura de parede.
 
-Para usar: **Arquitetura › Parede**, escolha o tipo "Vetra Vão - ..." e desenhe sobre a parede. O comprimento é a largura do vão, a **Altura desconectada** é a altura e o **Deslocamento da base** é o peitoril. O vão acompanha as setas, as propriedades e o Editar perfil. O painel é da categoria Painéis de parede cortina, então não entra nas tabelas de portas e janelas.
+**Vetra › Vãos › Formato do vão** dá o formato ao recorte: selecione os vãos desenhados e escolha arco pleno, abatido, ogival, de três centros, meia-lua, óculo, topo inclinado, empena, trapézio, losango, hexágono, octógono ou cantos arredondados (com prévia no tamanho real). O Vetra troca o **perfil de elevação** da parede cortina pelo contorno do formato e o Revit recorta a parede hospedeira igual. Funciona também nas suas próprias paredes cortina de abertura. Se mudar o comprimento ou a altura do vão, aplique o formato de novo.
+
+Para usar: **Arquitetura › Parede**, tipo "Vetra Vão - Recorte", desenhe sobre a parede (comprimento = largura do vão, **Altura desconectada** = altura, **Deslocamento da base** = peitoril); depois selecione e use **Formato do vão**.
 
 ### Esquadrias na parede cortina
 
@@ -138,8 +140,8 @@ dotnet test tests/Vetra.Core.Tests
 
 Outros comandos:
 
-- **Gerar catálogo**: gera as 355 famílias de uma vez (as que não mudaram desde a última vez vêm do cache, na hora).
-- **Vão na parede**: tipos de parede cortina que recortam a parede (ver acima).
+- **Gerar catálogo**: gera as 345 famílias de uma vez (as que não mudaram desde a última vez vêm do cache, na hora).
+- **Vão na parede** e **Formato do vão**: tipos de parede cortina que recortam a parede e formato do recorte pelo perfil (ver acima).
 - **Atualizar famílias**: regenera todas as famílias Vetra do projeto com a versão instalada, a partir da especificação gravada em cada uma, e recarrega no lugar.
 - **Numerar**: marcas de portas e janelas em sequência (P01, J01), por pavimento (P1.01) ou por tipo (P1, J1).
 - **Criar esquadria**: criador de esquadrias personalizadas (ver acima).
@@ -174,9 +176,9 @@ Antes de chegar ao Revit, o validador do núcleo avalia todas as fórmulas em to
 
 | Item | Situação |
 |---|---|
-| Núcleo (fórmulas, 355 receitas, simplificador, ferragens, ângulo de abertura, símbolos, vãos de parede cortina, validação, JSON/CSV, miniaturas, traduções, criador de esquadrias) | 1907 testes automatizados passando, incluindo a equivalência geométrica das 355 famílias simplificadas, a auditoria dos símbolos e 400 esquadrias geradas ao acaso no criador |
+| Núcleo (fórmulas, 345 receitas, formatos de vão, simplificador, ferragens, ângulo de abertura, símbolos, vãos de parede cortina, validação, JSON/CSV, miniaturas, traduções, criador de esquadrias) | 1918 testes automatizados passando, incluindo os contornos dos 14 formatos de vão, a equivalência geométrica das 345 famílias simplificadas, a auditoria dos símbolos e 400 esquadrias geradas ao acaso no criador |
 | Cobertura do `docs/catalogo.md` (seções 1 a 5) | 100%, verificada por teste |
-| Miniaturas das 355 famílias | geradas e conferidas visualmente (ver galeria) |
+| Miniaturas das 345 famílias | geradas e conferidas visualmente (ver galeria) |
 | Add-in contra a API do Revit 2027 | compila sem erros e sem avisos (`net10.0-windows`) |
 | Execução dentro do Revit | **ainda não testada** (o ambiente de desenvolvimento não tem Revit) |
 
@@ -194,7 +196,7 @@ Pontos a conferir no primeiro teste no Revit 2027:
 4. **Formas com arcos e inclinações** (janelas especiais, domos, pirâmides, shed): o travamento de arestas e as cotas de raio são feitos por melhor esforço. Verifique no relatório quais formas ficaram sem travamento.
 5. **Recortes com vazio** (formas especiais, porta embutida, claraboias): o motor liga o vazio ao hospedeiro. Se não conseguir, mantém a abertura retangular do template e avisa.
 6. **Desempenho**: a família simplificada tem em média 69 planos e 22 formas (na 1.3 eram 111 e 52; a 1.5 acrescentou ferragens, batedor, baguetes e molduras no nível de detalhe alto), criados em lotes. Gerar de novo a mesma família vem do cache, sem abrir o Revit de famílias. O relatório traz o tempo de cada etapa.
-13. **Vãos de parede cortina**: o tipo é duplicado de uma parede cortina do projeto (ligando "Embutir automaticamente", sem grades e sem montantes). Se o projeto não tiver nenhuma parede cortina, copie uma de um projeto de template arquitetônico. Confira no primeiro uso que o vão recorta a parede e que o requadro fica nas faces (use o tipo com a espessura da parede).
+13. **Vãos de parede cortina**: o tipo é duplicado de uma parede cortina do projeto (ligando "Embutir automaticamente", sem grades e sem montantes) e usa o painel Vazio do sistema. Se o projeto não tiver parede cortina ou o painel Vazio, copie-os de um projeto de template arquitetônico (ou use o seu tipo "Abertura"). **Formato do vão** edita o perfil da parede cortina pela API de esboço (SketchEditScope); confira no primeiro uso que o recorte acompanha o formato.
 12. **Ferragens redondas e folha aberta**: os cilindros das ferragens são travados pelas arestas, sem cota de raio; a folha aberta gira por planos com fórmulas de seno e cosseno do parâmetro **Abertura**. Confira no primeiro teste que mudar a largura leva a maçaneta junto e que mudar a Abertura gira a folha.
 7. **Famílias baseadas em parede** (nichos e passagem de tubulação) e **vãos em laje**: confira se o recorte acompanha a face e a espessura da parede (o parâmetro de instância `Parede_Espessura` posiciona o nicho).
 8. **Esquadria na cortina**: a troca usa a mesma operação do seletor de tipos do Revit (trocar o tipo do painel por um tipo de porta ou janela de parede cortina). Confira no primeiro uso que a esquadria assumiu o tamanho da célula e aparece na tabela.

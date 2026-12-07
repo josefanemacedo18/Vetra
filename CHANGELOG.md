@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.5.2
+
+### Vãos com formato de verdade
+- No teste, o vão "em arco" saiu retangular: o recorte da parede cortina é sempre o retângulo dela, e os painéis que deveriam devolver a parede nos cantos não apareceram.
+- Nova abordagem: o **perfil de elevação** da parede cortina embutida recebe o contorno do formato e o Revit recorta a parede hospedeira igual. É o comportamento documentado da parede cortina embutida e funciona com o painel Vazio do sistema, sem geometria de família.
+- Comando **Formato do vão**: arco pleno, arco abatido, ogival, três centros (asa de cesto), meia-lua, óculo, topo inclinado, empena, trapézio, losango, hexágono, octógono e cantos arredondados, com prévia no tamanho real e opções (flecha, empena, desnível, raio, cantos de baixo). Funciona nos vãos Vetra e em qualquer parede cortina embutida, como o tipo "Abertura". Para mudar o tamanho, reaplique o formato.
+- **Vão na parede** passa a criar o tipo "Vetra Vão - Recorte" (painel vazio) e a abrir a ferramenta Parede com ele. Os painéis com cantos devolvidos (arcos, óculo, cantos arredondados, topo inclinado, empena, losango, nicho em arco) saíram do catálogo; os painéis de vão retangular (requadro, peitoril, soleira, guarnições, derrame, nicho, passa-prato, cobogó, brise, grade, veneziana, vidro fixo) continuam.
+- Se o tipo de uma parede cortina tiver vidro ou outro painel, Formato do vão a troca para o tipo de recorte (opcional).
+
 ## 1.5.1
 
 ### Vãos de parede cortina corrigidos (recorte de verdade)

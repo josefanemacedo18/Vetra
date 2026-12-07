@@ -1,7 +1,7 @@
 <Project>
   <!-- Versão única do Vetra: plugin, núcleo e instalador. Mantenha igual a CatalogoVetra.Versao (conferido por teste). -->
   <PropertyGroup>
-    <Version>1.5.1</Version>
+    <Version>1.5.2</Version>
     <Company>Vetra</Company>
     <Product>Vetra para Revit</Product>
   </PropertyGroup>

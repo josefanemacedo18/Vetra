@@ -27,7 +27,7 @@ public sealed record ItemCatalogo(string Id, CategoriaVetra Categoria, Categoria
 /// <summary>Registro de todas as receitas do Vetra.</summary>
 public static class CatalogoVetra
 {
-    public const string Versao = "1.5.1";
+    public const string Versao = "1.5.2";
 
     private static readonly Lazy<Dictionary<string, Receita>> _prototipos = new(() => Todas().ToDictionary(r => r.Id, StringComparer.Ordinal));
     private static readonly Lazy<IReadOnlyList<ItemCatalogo>> _itens = new(() => _prototipos.Value.Values.Select(Resumir).ToList());

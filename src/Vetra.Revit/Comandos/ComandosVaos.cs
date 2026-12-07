@@ -46,6 +46,9 @@ public sealed class CmdVaoParede : IExternalCommand
             var registros = new List<RegistroGeracao>();
             var tipos = new List<WallType>();
             var avisos = new List<string>();
+            WallType? recorte = null;
+            if (janela.Recorte)
+                ColetorFalhas.Executar(doc, "tipo de recorte", false, () => recorte = TiposVao.CriarRecorte(doc, avisos.Add), out _);
             foreach (var id in janela.Modelos)
             {
                 var spec = Especificacao(id, janela);
@@ -59,6 +62,12 @@ public sealed class CmdVaoParede : IExternalCommand
             }
 
             var sb = new StringBuilder();
+            if (recorte != null)
+            {
+                sb.AppendLine($"Tipo de recorte puro: {recorte.Name}" + (PerfilVao.PainelVazio(doc, recorte) ? " (painel vazio)." : " — ATENÇÃO: sem painel vazio, veja os avisos."));
+                sb.AppendLine("Para arco, óculo, empena, losango e outros formatos: desenhe o vão com esse tipo, selecione e use Vetra › Formato do vão.");
+                sb.AppendLine();
+            }
             if (tipos.Count > 0)
             {
                 sb.AppendLine($"Tipos de parede cortina criados ou atualizados ({tipos.Count}):");
@@ -79,12 +88,13 @@ public sealed class CmdVaoParede : IExternalCommand
             Execucao.Dono(rel, data.Application);
             rel.ShowDialog();
 
-            if (janela.Desenhar && tipos.Count > 0)
+            var desenhar = recorte ?? tipos.FirstOrDefault();
+            if (janela.Desenhar && desenhar != null)
             {
-                try { uidoc.PostRequestForElementTypePlacement(tipos[0]); }
+                try { uidoc.PostRequestForElementTypePlacement(desenhar); }
                 catch { /* o usuário escolhe a ferramenta Parede manualmente */ }
             }
-            return tipos.Count > 0 ? Result.Succeeded : Result.Failed;
+            return tipos.Count > 0 || recorte != null ? Result.Succeeded : Result.Failed;
         }
         catch (Exception ex)
         {
@@ -121,5 +131,90 @@ public sealed class CmdVaoParede : IExternalCommand
         spec.Tipos = j.Espessuras.Distinct().OrderBy(e => e)
             .Select(e => new TipoFamilia { Nome = VaosCortina.NomeEspessura(e), Valores = { ["Parede_Espessura"] = e } }).ToList();
         return spec;
+    }
+}
+
+/// <summary>
+/// Formato do vão: aplica arco pleno, abatido, ogival, de três centros, meia-lua, óculo, topo inclinado, empena, trapézio,
+/// losango, hexágono, octógono ou cantos arredondados ao perfil das paredes cortina embutidas selecionadas.
+/// O Revit ajusta o recorte da parede hospedeira ao perfil. Funciona com os tipos Vetra e com qualquer parede cortina embutida.
+/// </summary>
+[Transaction(TransactionMode.Manual)]
+public sealed class CmdFormatoVao : IExternalCommand
+{
+    private sealed class FiltroCortina : Autodesk.Revit.UI.Selection.ISelectionFilter
+    {
+        public bool AllowElement(Element e) => e is Wall { WallType.Kind: WallKind.Curtain };
+        public bool AllowReference(Reference r, XYZ p) => false;
+    }
+
+    public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+    {
+        var uidoc = data.Application.ActiveUIDocument;
+        var doc = uidoc?.Document;
+        if (uidoc == null || doc == null || doc.IsFamilyDocument)
+        {
+            TaskDialog.Show("Vetra", "Abra um projeto.");
+            return Result.Cancelled;
+        }
+        try
+        {
+            var paredes = uidoc.Selection.GetElementIds().Select(doc.GetElement).OfType<Wall>().Where(w => w.WallType.Kind == WallKind.Curtain).ToList();
+            if (paredes.Count == 0)
+            {
+                try
+                {
+                    paredes = uidoc.Selection.PickObjects(Autodesk.Revit.UI.Selection.ObjectType.Element, new FiltroCortina(),
+                            "Selecione os vãos (paredes cortina embutidas) e clique em Concluir")
+                        .Select(r => doc.GetElement(r)).OfType<Wall>().ToList();
+                }
+                catch (Autodesk.Revit.Exceptions.OperationCanceledException)
+                {
+                    return Result.Cancelled;
+                }
+            }
+            if (paredes.Count == 0)
+            {
+                TaskDialog.Show("Vetra", "Nenhuma parede cortina selecionada. Desenhe o vão com o tipo \"Vetra Vão - Recorte\" (ou o seu tipo \"Abertura\") e selecione-o.");
+                return Result.Cancelled;
+            }
+            var m0 = PerfilVao.Medidas(doc, paredes[0]);
+            var janela = new JanelaFormatoVao(paredes.Count, m0 == null ? 0 : Unidades.ParaMm(m0.Comprimento), m0 == null ? 0 : Unidades.ParaMm(m0.Altura));
+            Execucao.Dono(janela, data.Application);
+            if (janela.ShowDialog() != true) return Result.Cancelled;
+
+            var avisos = new List<string>();
+            if (janela.TrocarTipo && paredes.Any(w => !PerfilVao.PainelVazio(doc, w.WallType)))
+            {
+                ColetorFalhas.Executar(doc, "tipo de recorte", false, () =>
+                {
+                    var recorte = TiposVao.CriarRecorte(doc, avisos.Add);
+                    if (recorte == null || !PerfilVao.PainelVazio(doc, recorte)) return;
+                    foreach (var w in paredes.Where(w => !PerfilVao.PainelVazio(doc, w.WallType))) w.ChangeTypeId(recorte.Id);
+                }, out var ct);
+                avisos.AddRange(ct.Erros);
+            }
+
+            var certos = 0;
+            var falhas = new List<string>();
+            foreach (var w in paredes)
+            {
+                var erro = PerfilVao.Aplicar(doc, w, janela.Formato, janela.Opcoes);
+                if (erro == null) certos++;
+                else falhas.Add($"Parede {w.Id}: {erro}");
+            }
+            var sb = new StringBuilder();
+            sb.AppendLine($"{certos} de {paredes.Count} vão(s) com formato \"{FormatosVao.Nome(janela.Formato)}\".");
+            if (certos > 0) sb.AppendLine("O recorte na parede acompanha o contorno. Se mudar o comprimento ou a altura do vão, aplique o formato de novo.");
+            foreach (var f in falhas) sb.AppendLine("• " + f);
+            foreach (var a in avisos.Distinct()) sb.AppendLine("Aviso: " + a);
+            TaskDialog.Show("Vetra — formato do vão", sb.ToString());
+            return certos > 0 ? Result.Succeeded : Result.Failed;
+        }
+        catch (Exception ex)
+        {
+            JanelaVetra.Registrar(ex);
+            return Execucao.Erro("Formato do vão", ex, ref message);
+        }
     }
 }

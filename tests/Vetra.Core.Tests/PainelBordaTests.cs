@@ -43,7 +43,7 @@ public class PainelBordaTests
     [Fact]
     public void BordaDireitaFicaALarguraDaEsquerda()
     {
-        var a = Cortina.AncorarNaBorda(Simplificador.Simplificar(CatalogoVetra.Criar("VAO-CT-ARC")));
+        var a = Cortina.AncorarNaBorda(Simplificador.Simplificar(CatalogoVetra.Criar("VAO-CT-PAS")));
         Assert.Contains(a.Planos, p => p.Eixo == Eixo.X && p.Base == null && p.Deslocamento == "Largura");
     }
 }

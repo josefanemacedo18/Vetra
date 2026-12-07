@@ -137,96 +137,6 @@ public static class VaosCortina
         return Tipos(b);
     }
 
-    // =================================================================== arcos
-
-    internal enum Arco { Pleno, Abatido, Ogival }
-
-    /// <summary>Vão com topo em arco: os cantos de cima são preenchidos com o material da parede; requadro acompanha o arco.</summary>
-    private static Receita EmArco(string id, string nome, string descricao, Arco arco, bool passagem, double altura, params string[] cobre)
-    {
-        var b = Base(id, nome, descricao, altura);
-        if (arco == Arco.Abatido)
-            b.Comprimento("Flecha", 300, coluna: false, min: 50, descricao: "Altura do arco abatido.")
-             .Comprimento("Raio_Arco", 0, "(Largura ^ 2 / 4 + Flecha ^ 2) / (2 * Flecha)", GrupoParametro.Construcao);
-        var q = Planos(b);
-        var e = "Requadro_Espessura";
-        var (raio, zs, centroE, centroD) = arco switch
-        {
-            Arco.Pleno => ("Largura / 2", b.Z("Altura - Largura / 2"), (X0, "zs"), (X0, "zs")),
-            Arco.Abatido => ("Raio_Arco", b.Z("Altura - Flecha"), (X0, "zc"), (X0, "zc")),
-            _ => ("Largura", b.Z("Altura - Largura * sqrt(3) / 2"), ("xd", "zs"), ("xe", "zs")),
-        };
-        string P(string n) => n switch { "zs" => zs, "zc" => b.Z("Altura - Raio_Arco"), "xd" => q.Xd, "xe" => q.Xe, _ => n };
-        var cE = new Vertice(P(centroE.Item1), P(centroE.Item2));
-        var cD = new Vertice(P(centroD.Item1), P(centroD.Item2));
-        var topo = new Vertice(X0, q.Zt);
-
-        // cantos de alvenaria: lado reto, topo e arco
-        var esq = Contorno.Em(q.Xe, zs).Linha(q.Xe, q.Zt).Linha(X0, q.Zt);
-        b.ArcoPeloCentro(esq, topo, new Vertice(q.Xe, zs), cE, raio);
-        b.Extrusao("Arco canto esquerdo", Eixo.Y, q.Ya, q.Yb, esq.Fechar(), Parede());
-        var dir = Contorno.Em(X0, q.Zt).Linha(q.Xd, q.Zt).Linha(q.Xd, zs);
-        b.ArcoPeloCentro(dir, new Vertice(q.Xd, zs), topo, cD, raio);
-        b.Extrusao("Arco canto direito", Eixo.Y, q.Ya, q.Yb, dir.Fechar(), Parede());
-
-        // requadro do arco: faixa entre o arco externo e um arco concêntrico mais curto (raio − espessura)
-        var raioI = $"{raio} - {e}";
-        var (zsI, zTopoI) = arco switch
-        {
-            Arco.Pleno => (zs, b.Z(q.Zt, "-" + e)),
-            Arco.Abatido => (b.Z($"Altura - Raio_Arco + sqrt((Raio_Arco - {e}) ^ 2 - (Largura / 2 - {e}) ^ 2)"), b.Z(q.Zt, "-" + e)),
-            _ => (zs, b.Z($"Altura - Largura * sqrt(3) / 2 + sqrt((Largura - {e}) ^ 2 - Largura ^ 2 / 4)")),
-        };
-        var topoI = new Vertice(X0, zTopoI);
-        var faixaE = Contorno.Em(q.Xe, zs);
-        b.ArcoPeloCentro(faixaE, new Vertice(q.Xe, zs), topo, cE, raio);
-        faixaE.Linha(X0, zTopoI);
-        b.ArcoPeloCentro(faixaE, topoI, new Vertice(q.Xei, zsI), cE, raioI);
-        b.Extrusao("Requadro arco esquerdo", Eixo.Y, q.Ya, q.Yb, faixaE.Fechar(), Req());
-        var faixaD = Contorno.Em(X0, q.Zt);
-        b.ArcoPeloCentro(faixaD, topo, new Vertice(q.Xd, zs), cD, raio);
-        faixaD.Linha(q.Xdi, zsI);
-        b.ArcoPeloCentro(faixaD, new Vertice(q.Xdi, zsI), topoI, cD, raioI);
-        b.Extrusao("Requadro arco direito", Eixo.Y, q.Ya, q.Yb, faixaD.Fechar(), Req());
-
-        // ombreiras até o início do arco
-        b.Caixa("Requadro ombreira esquerda", Eixo.Y, (q.Xe, q.Xei), (q.Ya, q.Yb), (Z0, zs), Req());
-        b.Caixa("Requadro ombreira direita", Eixo.Y, (q.Xdi, q.Xd), (q.Ya, q.Yb), (Z0, zs), Req());
-        if (passagem) Soleira(b, q, false);
-        else
-        {
-            Peitoril(b, q, false);
-            b.Caixa("Requadro inferior", Eixo.Y, (q.Xei, q.Xdi), (q.Ya, q.Yb), (Z0, q.Z0i), Req("not(Peitoril_Pedra)"));
-        }
-        b.Meta("Vão (sem folha)", 0, passagem ? "passagem" : "janela", "arco", arco.ToString().ToLowerInvariant());
-        b.Cobre(cobre);
-        return Tipos(b);
-    }
-
-    // =================================================================== óculo
-
-    private static Receita Oculo()
-    {
-        var b = Base("VAO-CT-OCU", "Vetra Vão Circular (Óculo) em Parede Cortina",
-            "Óculo: a parede cortina recorta um quadrado e o painel devolve a alvenaria em volta do círculo. Desenhe com altura igual à largura.", 800);
-        b.Padrao("Largura", 800);
-        b.Comprimento("Oculo_Margem", 30, grupo: GrupoParametro.Construcao, min: 1, descricao: "Folga entre o círculo e o recorte quadrado.")
-         .Comprimento("Oculo_Raio", 0, "Largura / 2 - Oculo_Margem", GrupoParametro.Construcao);
-        var q = Planos(b);
-        var zc = b.Z("Altura / 2");
-        Contorno Circulo(string raio)
-        {
-            var u0 = b.X("-(" + raio + ")");
-            var u1 = b.X(raio);
-            return Contorno.Em(u0, zc).Arco(u1, zc, raio, LadoArco.Esquerda).Arco(u0, zc, raio, LadoArco.Esquerda);
-        }
-        b.Extrusao("Alvenaria em volta do óculo", Eixo.Y, q.Ya, q.Yb, Contorno.Retangulo(q.Xe, q.Xd, Z0, q.Zt), Parede(), Circulo("Oculo_Raio"));
-        b.Extrusao("Requadro do óculo", Eixo.Y, q.Ya, q.Yb, Circulo("Oculo_Raio"), Req(), Circulo("Oculo_Raio - Requadro_Espessura"));
-        b.Meta("Vão (sem folha)", 0, "óculo", "circular", "redondo");
-        b.Cobre("Óculo (vão circular)");
-        return Tipos(b);
-    }
-
     // =================================================================== derrame, cantos, nichos, bancada
 
     private static Receita Derrame()
@@ -243,71 +153,6 @@ public static class VaosCortina
         Peitoril(b, q, true);
         b.Meta("Vão (sem folha)", 0, "derrame", "chanfro", "histórico", "colonial");
         b.Cobre("Vão com derrame (ombreiras chanfradas)");
-        return Tipos(b);
-    }
-
-    private static Receita CantosArredondados()
-    {
-        var b = Base("VAO-CT-ARR", "Vetra Vão com Cantos Arredondados",
-            "Vão contemporâneo com os quatro cantos arredondados (raio paramétrico).", 1200);
-        b.Comprimento("Raio_Canto", 150, grupo: GrupoParametro.Construcao, min: 20, descricao: "Raio dos cantos.")
-         .SimNao("Cantos_Inferiores", true, "Arredonda também os cantos de baixo (desligue nas passagens).", grupo: GrupoParametro.Construcao);
-        var q = Planos(b);
-        void Canto(string nome, string xCanto, string zCanto, string sx, string sz, string? vis)
-        {
-            var xr = b.X(xCanto, sx + "Raio_Canto");
-            var zr = b.Z(zCanto, sz + "Raio_Canto");
-            var c = Contorno.Em(xCanto, zr).Linha(xCanto, zCanto).Linha(xr, zCanto);
-            b.ArcoPeloCentro(c, new Vertice(xr, zCanto), new Vertice(xCanto, zr), new Vertice(xr, zr), "Raio_Canto");
-            b.Extrusao(nome, Eixo.Y, q.Ya, q.Yb, c.Fechar(), Parede(vis));
-        }
-        Canto("Canto superior esquerdo", q.Xe, q.Zt, "", "-", null);
-        Canto("Canto superior direito", q.Xd, q.Zt, "-", "-", null);
-        Canto("Canto inferior esquerdo", q.Xe, Z0, "", "", "Cantos_Inferiores");
-        Canto("Canto inferior direito", q.Xd, Z0, "-", "", "Cantos_Inferiores");
-        b.Meta("Vão (sem folha)", 0, "cantos arredondados", "contemporâneo", "orgânico");
-        b.Cobre("Vão com cantos arredondados");
-        return Tipos(b);
-    }
-
-    /// <summary>Recorte poligonal: devolve a parede nos triângulos de canto (topo inclinado, empena, losango).</summary>
-    private static Receita Poligonal(string id, string nome, string descricao, string forma, double altura, params string[] cobre)
-    {
-        var b = Base(id, nome, descricao, altura);
-        var q = Planos(b);
-        void Tri(string n, (string, string) a, (string, string) c, (string, string) d) =>
-            b.Extrusao(n, Eixo.Y, q.Ya, q.Yb, Contorno.Poligono(a, c, d), Parede());
-        switch (forma)
-        {
-            case "inclinado":
-            {
-                b.Comprimento("Desnivel_Topo", 400, grupo: GrupoParametro.Construcao, min: 20, descricao: "Diferença de altura entre os dois lados do topo.");
-                var zs = b.Z("Altura - Desnivel_Topo");
-                Tri("Canto do topo inclinado", (q.Xe, zs), (q.Xe, q.Zt), (q.Xd, q.Zt));
-                b.Meta("Vão (sem folha)", 0, "topo inclinado", "trapézio", "água-furtada");
-                break;
-            }
-            case "empena":
-            {
-                b.Comprimento("Empena_Altura", 400, grupo: GrupoParametro.Construcao, min: 20, descricao: "Altura do triângulo do topo.");
-                var zs = b.Z("Altura - Empena_Altura");
-                Tri("Empena esquerda", (q.Xe, zs), (q.Xe, q.Zt), (X0, q.Zt));
-                Tri("Empena direita", (X0, q.Zt), (q.Xd, q.Zt), (q.Xd, zs));
-                b.Meta("Vão (sem folha)", 0, "empena", "triangular", "frontão", "pentagonal");
-                break;
-            }
-            default:
-            {
-                var zm = b.Z("Altura / 2");
-                Tri("Losango canto superior esquerdo", (q.Xe, zm), (q.Xe, q.Zt), (X0, q.Zt));
-                Tri("Losango canto superior direito", (X0, q.Zt), (q.Xd, q.Zt), (q.Xd, zm));
-                Tri("Losango canto inferior direito", (q.Xd, zm), (q.Xd, Z0), (X0, Z0));
-                Tri("Losango canto inferior esquerdo", (X0, Z0), (q.Xe, Z0), (q.Xe, zm));
-                b.Meta("Vão (sem folha)", 0, "losango", "diamante", "decorativo");
-                break;
-            }
-        }
-        b.Cobre(cobre);
         return Tipos(b);
     }
 
@@ -345,7 +190,7 @@ public static class VaosCortina
         }
         b.Meta("Vão (sem folha)", 0, "nicho", arco ? "arco" : "retangular", "prateleira");
         b.Cobre(arco ? "Nicho em arco" : "Nicho retangular");
-        if (!arco) b.Cobre("5.3 Nichos");
+        b.Cobre("5.3 Nichos");
         return Tipos(b);
     }
 
@@ -433,32 +278,18 @@ public static class VaosCortina
     public static IEnumerable<Receita> Todas()
     {
         yield return Retangular("VAO-CT-RET", "Vetra Vão Retangular (Parede Cortina)",
-            "Vão retangular com requadro; peitoril, soleira e guarnições opcionais. Serve para passagem, janela ou qualquer recorte.", false, false, false, 1200,
-            "5.1 Vãos de passagem e de janela (parede cortina)", "Vão retangular simples");
+            "Recorte retangular puro (requadro, peitoril, soleira e guarnições opcionais). Para outros formatos, use Formato do vão no recorte desenhado.",
+            false, false, false, 1200, "5.1 Vãos de passagem e de janela (parede cortina)", "Vão retangular simples",
+            "Recorte com formato pelo perfil da parede cortina (comando Formato do vão)");
         yield return Retangular("VAO-CT-PAS", "Vetra Vão de Passagem com Guarnição e Soleira",
             "Passagem sem folha com requadro, soleira de pedra e guarnições nas duas faces.", true, false, true, 2100, "Passagem retangular");
         yield return Retangular("VAO-CT-JAN", "Vetra Vão de Janela com Peitoril e Pingadeira",
             "Vão de janela com requadro e peitoril de pedra com pingadeira; receba a esquadria ou deixe aberto.", false, true, false, 1200,
             "Vão de janela retangular");
-        yield return EmArco("VAO-CT-ARC", "Vetra Vão de Passagem em Arco Pleno (Parede Cortina)", "Passagem com arco semicircular e requadro curvo.", Arco.Pleno, true, 2600,
-            "Passagem em arco pleno");
-        yield return EmArco("VAO-CT-ABA", "Vetra Vão de Passagem em Arco Abatido (Parede Cortina)", "Passagem com arco abatido (flecha paramétrica).", Arco.Abatido, true, 2400,
-            "Passagem em arco abatido");
-        yield return EmArco("VAO-CT-OGI", "Vetra Vão de Passagem Ogival (Parede Cortina)", "Passagem com arco ogival (gótico).", Arco.Ogival, true, 2900,
-            "Passagem ogival");
-        yield return EmArco("VAO-CT-JAR", "Vetra Vão de Janela em Arco (Parede Cortina)", "Vão de janela com arco pleno, requadro curvo e peitoril opcional.", Arco.Pleno, false, 1600,
-            "Vão de janela em arco");
-        yield return Oculo();
+        // arcos, óculo, cantos arredondados e polígonos: o recorte ganha o formato pelo perfil da parede cortina
+        // (comando Formato do vão), em vez de painéis que devolvem a parede nos cantos
         yield return Derrame();
-        yield return CantosArredondados();
-        yield return Poligonal("VAO-CT-INC", "Vetra Vão com Topo Inclinado", "Recorte com o topo inclinado (trapézio), comum sob escadas e em águas-furtadas.",
-            "inclinado", 1600, "Vão com topo inclinado");
-        yield return Poligonal("VAO-CT-EMP", "Vetra Vão em Empena (Topo Triangular)", "Recorte pentagonal com topo em empena (triangular).",
-            "empena", 1800, "Vão em empena (topo triangular)");
-        yield return Poligonal("VAO-CT-LOS", "Vetra Vão em Losango", "Recorte em losango (diamante), decorativo ou de ventilação.",
-            "losango", 800, "Vão em losango");
         yield return Nicho(false);
-        yield return Nicho(true);
         yield return PassaPrato();
         yield return Vazado("VAO-CT-COB", "Vetra Vão com Cobogó (Parede Cortina)", "Vão preenchido com blocos vazados (cobogó) modulados.", "cobogo",
             "Vão com cobogó (elemento vazado)");

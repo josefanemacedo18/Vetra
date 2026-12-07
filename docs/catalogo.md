@@ -476,27 +476,18 @@ Categorias no Revit:
 ## 5. Vãos
 
 ### 5.1 Vãos de passagem e de janela (parede cortina)
-Vãos desenhados com a ferramenta Parede: tipos de parede cortina que se embutem na parede hospedeira (sem grades nem montantes) e recortam a alvenaria. Por padrão é recorte puro: nos formatos especiais o painel Vetra só devolve a parede nos cantos (arcos, óculo, triângulos), com a espessura e o material da parede; requadro, peitoril, soleira e guarnições são opcionais. Um tipo por espessura de parede (11,5 · 14 · 15 · 19 · 25 cm).
+Vãos desenhados com a ferramenta Parede: tipos de parede cortina que se embutem na parede hospedeira (sem grades nem montantes) e recortam a alvenaria. O formato do recorte vem do perfil de elevação da própria parede cortina (comando Formato do vão): arco pleno, abatido, ogival, de três centros, meia-lua, óculo, topo inclinado, empena, trapézio, losango, hexágono, octógono e cantos arredondados. O recorte na parede acompanha o perfil. Painéis Vetra acrescentam, nos vãos retangulares, requadro, peitoril, soleira, guarnições ou preenchimentos.
 - Vão retangular simples
+- Recorte com formato pelo perfil da parede cortina (comando Formato do vão)
 - Passagem retangular
-- Passagem em arco pleno
-- Passagem em arco abatido
-- Passagem ogival
 - Vão de janela retangular
-- Vão de janela em arco
-- Óculo (vão circular)
 - Vão com derrame (ombreiras chanfradas)
-- Vão com cantos arredondados
-- Vão com topo inclinado
-- Vão em empena (topo triangular)
-- Vão em losango
 - Vão com brise vertical
 - Vão com grade fixa
 - Vão com vidro fixo sem caixilho
 
 ### 5.3 Nichos
 - Nicho retangular
-- Nicho em arco
 
 ### 5.4 Vãos de serviço e instalações
 - Passa-prato (vão de serviço com bancada)

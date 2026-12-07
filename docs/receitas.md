@@ -2,7 +2,7 @@
 
 > Arquivo gerado por `dotnet run --project tools/GerarDoc`. Não edite à mão.
 
-Versão do catálogo: **1.5.1** — **355 famílias paramétricas**.
+Versão do catálogo: **1.5.2** — **345 famílias paramétricas**.
 
 | Categoria | Famílias | Formas | Planos de referência | Tipos |
 |---|---|---|---|---|
@@ -10,19 +10,19 @@ Versão do catálogo: **1.5.1** — **355 famílias paramétricas**.
 | Janelas | 97 | 4589 | 12013 | 252 |
 | Claraboias | 36 | 471 | 1341 | 75 |
 | Parede cortina | 30 | 1472 | 3379 | 30 |
-| Vãos | 30 | 318 | 744 | 132 |
+| Vãos | 20 | 268 | 618 | 82 |
 | Guarda-corpos | 26 | 900 | 2306 | 52 |
 
 | Tipo de imóvel | Famílias indicadas |
 |---|---|
-| Residencial | 273 |
-| Comercial e varejo | 286 |
-| Corporativo | 226 |
-| Industrial e logística | 107 |
+| Residencial | 263 |
+| Comercial e varejo | 276 |
+| Corporativo | 216 |
+| Industrial e logística | 97 |
 | Saúde | 110 |
 | Educacional | 134 |
 | Hotelaria | 173 |
-| Institucional e público | 168 |
+| Institucional e público | 158 |
 | Segurança (bancos e prisional) | 12 |
 | Histórico e estilos | 29 |
 
@@ -3977,13 +3977,13 @@ Recorte em laje, forro ou telhado (baseado em face), com borda e guarda-corpo op
 
 ![Vetra Vão Retangular (Parede Cortina)](miniaturas/VAO-CT-RET.svg)
 
-Vão retangular com requadro; peitoril, soleira e guarnições opcionais. Serve para passagem, janela ou qualquer recorte.
+Recorte retangular puro (requadro, peitoril, soleira e guarnições opcionais). Para outros formatos, use Formato do vão no recorte desenhado.
 
 - Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 14 formas · 21 planos · 0 símbolos 2D
 - Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
 - Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
 - Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Peitoril_Pedra, Peitoril_Espessura, Peitoril_Projecao, Guarnicao, Guarnicao_Largura, Guarnicao_Espessura
-- Atende a: 5.1 Vãos de passagem e de janela (parede cortina); Vão retangular simples
+- Atende a: 5.1 Vãos de passagem e de janela (parede cortina); Vão retangular simples; Recorte com formato pelo perfil da parede cortina (comando Formato do vão)
 - Validação: ok em todos os tipos
 
 ### Vetra Vão de Passagem com Guarnição e Soleira (`VAO-CT-PAS`)
@@ -4012,71 +4012,6 @@ Vão de janela com requadro e peitoril de pedra com pingadeira; receba a esquadr
 - Atende a: Vão de janela retangular
 - Validação: ok em todos os tipos
 
-### Vetra Vão de Passagem em Arco Pleno (Parede Cortina) (`VAO-CT-ARC`)
-
-![Vetra Vão de Passagem em Arco Pleno (Parede Cortina)](miniaturas/VAO-CT-ARC.svg)
-
-Passagem com arco semicircular e requadro curvo.
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 7 formas · 11 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Soleira, Soleira_Espessura
-- Atende a: Passagem em arco pleno
-- Validação: ok em todos os tipos
-
-### Vetra Vão de Passagem em Arco Abatido (Parede Cortina) (`VAO-CT-ABA`)
-
-![Vetra Vão de Passagem em Arco Abatido (Parede Cortina)](miniaturas/VAO-CT-ABA.svg)
-
-Passagem com arco abatido (flecha paramétrica).
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 7 formas · 13 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Flecha, Soleira, Soleira_Espessura
-- Atende a: Passagem em arco abatido
-- Validação: ok em todos os tipos
-
-### Vetra Vão de Passagem Ogival (Parede Cortina) (`VAO-CT-OGI`)
-
-![Vetra Vão de Passagem Ogival (Parede Cortina)](miniaturas/VAO-CT-OGI.svg)
-
-Passagem com arco ogival (gótico).
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 7 formas · 12 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Soleira, Soleira_Espessura
-- Atende a: Passagem ogival
-- Validação: ok em todos os tipos
-
-### Vetra Vão de Janela em Arco (Parede Cortina) (`VAO-CT-JAR`)
-
-![Vetra Vão de Janela em Arco (Parede Cortina)](miniaturas/VAO-CT-JAR.svg)
-
-Vão de janela com arco pleno, requadro curvo e peitoril opcional.
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 9 formas · 16 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Peitoril_Pedra, Peitoril_Espessura, Peitoril_Projecao
-- Atende a: Vão de janela em arco
-- Validação: ok em todos os tipos
-
-### Vetra Vão Circular (Óculo) em Parede Cortina (`VAO-CT-OCU`)
-
-![Vetra Vão Circular (Óculo) em Parede Cortina](miniaturas/VAO-CT-OCU.svg)
-
-Óculo: a parede cortina recorta um quadrado e o painel devolve a alvenaria em volta do círculo. Desenhe com altura igual à largura.
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 2 formas · 14 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Oculo_Margem
-- Atende a: Óculo (vão circular)
-- Validação: ok em todos os tipos
-
 ### Vetra Vão com Derrame (Ombreiras Chanfradas) (`VAO-CT-DER`)
 
 ![Vetra Vão com Derrame (Ombreiras Chanfradas)](miniaturas/VAO-CT-DER.svg)
@@ -4090,58 +4025,6 @@ Ombreiras chanfradas (derrame): o vão abre mais na face interna, comum em pared
 - Atende a: Vão com derrame (ombreiras chanfradas)
 - Validação: ok em todos os tipos
 
-### Vetra Vão com Cantos Arredondados (`VAO-CT-ARR`)
-
-![Vetra Vão com Cantos Arredondados](miniaturas/VAO-CT-ARR.svg)
-
-Vão contemporâneo com os quatro cantos arredondados (raio paramétrico).
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 4 formas · 13 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Raio_Canto, Cantos_Inferiores
-- Atende a: Vão com cantos arredondados
-- Validação: ok em todos os tipos
-
-### Vetra Vão com Topo Inclinado (`VAO-CT-INC`)
-
-![Vetra Vão com Topo Inclinado](miniaturas/VAO-CT-INC.svg)
-
-Recorte com o topo inclinado (trapézio), comum sob escadas e em águas-furtadas.
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 1 formas · 10 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Desnivel_Topo
-- Atende a: Vão com topo inclinado
-- Validação: ok em todos os tipos
-
-### Vetra Vão em Empena (Topo Triangular) (`VAO-CT-EMP`)
-
-![Vetra Vão em Empena (Topo Triangular)](miniaturas/VAO-CT-EMP.svg)
-
-Recorte pentagonal com topo em empena (triangular).
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 2 formas · 10 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Empena_Altura
-- Atende a: Vão em empena (topo triangular)
-- Validação: ok em todos os tipos
-
-### Vetra Vão em Losango (`VAO-CT-LOS`)
-
-![Vetra Vão em Losango](miniaturas/VAO-CT-LOS.svg)
-
-Recorte em losango (diamante), decorativo ou de ventilação.
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 4 formas · 10 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura
-- Atende a: Vão em losango
-- Validação: ok em todos os tipos
-
 ### Vetra Nicho Retangular (Parede Cortina) (`VAO-CT-NIC`)
 
 ![Vetra Nicho Retangular (Parede Cortina)](miniaturas/VAO-CT-NIC.svg)
@@ -4153,19 +4036,6 @@ Nicho: a parede cortina recorta a parede e o painel devolve o fundo, com profund
 - Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
 - Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Nicho_Profundidade, Prateleiras
 - Atende a: Nicho retangular; 5.3 Nichos
-- Validação: ok em todos os tipos
-
-### Vetra Nicho em Arco (Parede Cortina) (`VAO-CT-NIA`)
-
-![Vetra Nicho em Arco (Parede Cortina)](miniaturas/VAO-CT-NIA.svg)
-
-Nicho: a parede cortina recorta a parede e o painel devolve o fundo, com profundidade e prateleiras paramétricas. Desenhe com o deslocamento da base na altura do nicho.
-
-- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 7 formas · 17 planos · 0 símbolos 2D
-- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
-- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
-- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Nicho_Profundidade, Prateleiras
-- Atende a: Nicho em arco
 - Validação: ok em todos os tipos
 
 ### Vetra Passa-Prato com Bancada (Parede Cortina) (`VAO-CT-PPR`)

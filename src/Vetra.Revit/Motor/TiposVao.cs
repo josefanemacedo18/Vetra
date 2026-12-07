@@ -70,7 +70,31 @@ public static class TiposVao
         return criados;
     }
 
-    private static void Configurar(WallType t, FamilySymbol painel, Action<string> aviso)
+    public const string NomeRecorte = Prefixo + "Recorte";
+
+    /// <summary>
+    /// Tipo de parede cortina de recorte puro: embute, sem grades, sem montantes e com o painel vazio do sistema.
+    /// É o tipo usado com Formato do vão (arcos, óculo, polígonos): o recorte na parede acompanha o perfil.
+    /// </summary>
+    public static WallType? CriarRecorte(Document doc, Action<string> aviso)
+    {
+        var existente = new FilteredElementCollector(doc).OfClass(typeof(WallType)).Cast<WallType>().FirstOrDefault(w => w.Name == NomeRecorte);
+        var base_ = existente ?? Base(doc);
+        if (base_ == null)
+        {
+            aviso("O projeto não tem nenhum tipo de parede cortina para servir de base. Copie uma parede cortina de um projeto de template arquitetônico e repita.");
+            return null;
+        }
+        var tipo = existente ?? (WallType)base_.Duplicate(NomeRecorte);
+        var vazio = PerfilVao.Vazio(doc);
+        if (vazio != null) ConfigurarPainel(tipo, vazio.Id, aviso);
+        else if (!PerfilVao.PainelVazio(doc, tipo))
+            aviso("O projeto não tem o painel \"Vazio\" (Empty) do sistema. Copie uma parede cortina que use esse painel de um projeto de template " +
+                  "arquitetônico (ou o seu tipo \"Abertura\") e repita; sem ele o recorte pode ficar com vidro.");
+        return tipo;
+    }
+
+    private static void ConfigurarPainel(WallType t, ElementId painel, Action<string> aviso)
     {
         void Int(BuiltInParameter bip, int v)
         {
@@ -84,12 +108,9 @@ public static class TiposVao
             if (p == null || p.IsReadOnly) return;
             try { p.Set(v); } catch (Exception ex) { aviso($"{t.Name}: {bip} — {ex.Message}"); }
         }
-        // recorta a parede hospedeira
         Int(BuiltInParameter.ALLOW_AUTO_EMBED, 1);
-        // sem grades: um único painel do tamanho da parede cortina desenhada
         Int(BuiltInParameter.SPACING_LAYOUT_VERT, 0);
         Int(BuiltInParameter.SPACING_LAYOUT_HORIZ, 0);
-        // sem montantes
         foreach (var bip in new[]
                  {
                      BuiltInParameter.AUTO_MULLION_INTERIOR_GRID1, BuiltInParameter.AUTO_MULLION_INTERIOR_GRID2,
@@ -97,10 +118,17 @@ public static class TiposVao
                      BuiltInParameter.AUTO_MULLION_BORDER1_GRID2, BuiltInParameter.AUTO_MULLION_BORDER2_GRID2,
                  })
             Id(bip, ElementId.InvalidElementId);
-        // painel Vetra do vão
-        Id(BuiltInParameter.AUTO_PANEL_WALL, painel.Id);
-        var comentario = t.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_COMMENTS);
-        if (comentario is { IsReadOnly: false })
-            comentario.Set("Vetra: desenhe com Parede sobre a parede hospedeira. Comprimento = largura do vão; altura desconectada = altura; deslocamento da base = peitoril.");
+        Id(BuiltInParameter.AUTO_PANEL_WALL, painel);
+        // confere se o painel ficou mesmo no tipo
+        if (t.get_Parameter(BuiltInParameter.AUTO_PANEL_WALL)?.AsElementId() != painel)
+            aviso($"{t.Name}: o Revit não aceitou o painel no tipo de parede cortina.");
+    }
+
+    private static void Configurar(WallType t, FamilySymbol painel, Action<string> aviso)
+    {
+        ConfigurarPainel(t, painel.Id, aviso);
+        var comentarioTipo = t.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_COMMENTS);
+        if (comentarioTipo is { IsReadOnly: false })
+            comentarioTipo.Set("Vetra: desenhe com Parede sobre a parede hospedeira. Comprimento = largura do vão; altura desconectada = altura; deslocamento da base = peitoril.");
     }
 }

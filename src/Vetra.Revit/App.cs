@@ -47,8 +47,11 @@ public sealed class App : IExternalApplication
 
         var vaos = app.CreateRibbonPanel(Aba, "Vãos");
         Adicionar(vaos, asm, "VaoParede", "Vão na\nparede", typeof(Comandos.CmdVaoParede), Icones.Tipo.Vao,
-            "Cria tipos de PAREDE CORTINA que recortam a parede (como o tipo \"Abertura\"): passagens e vãos de janela retangulares, em arco pleno, abatido e ogival, " +
-            "óculo, derrame, cantos arredondados, nichos, passa-prato, cobogó, brise, grade, veneziana e vidro fixo, com requadro, peitoril, soleira e guarnições. Desenhe com a ferramenta Parede.");
+            "Cria tipos de PAREDE CORTINA que recortam a parede (como o tipo \"Abertura\"): o recorte puro \"Vetra Vão - Recorte\" (use Formato do vão para arcos, óculo e polígonos) " +
+            "e vãos retangulares com requadro, peitoril, soleira, guarnições, derrame, nicho, passa-prato, cobogó, brise, grade, veneziana ou vidro fixo. Desenhe com a ferramenta Parede.");
+        Adicionar(vaos, asm, "FormatoVao", "Formato\ndo vão", typeof(Comandos.CmdFormatoVao), Icones.Tipo.Vao,
+            "Selecione vãos (paredes cortina embutidas) e dê o formato: arco pleno, abatido, ogival, três centros, meia-lua, óculo, topo inclinado, empena, " +
+            "trapézio, losango, hexágono, octógono ou cantos arredondados. O recorte na parede acompanha o contorno.");
         Adicionar(vaos, asm, "Vaos", "Vãos de\ninstalação", typeof(Comandos.CmdVaos), Icones.Tipo.Shaft,
             "Passagens de duto e tubulação, vãos em laje, forro e telhado, vão de ar-condicionado, portinholas e caixas embutidas.");
         Adicionar(vaos, asm, "Shaft", "Shaft", typeof(Comandos.CmdShaft), Icones.Tipo.Shaft,
