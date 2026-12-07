@@ -141,8 +141,18 @@ internal sealed class ContextoFamilia
 
     private void ResolverOrigens()
     {
-        // X: plano central esquerda/direita
-        _origens[CoreEixo.X] = OrigemPlano(CoreEixo.X, 0, 1, "Centro (Esq/Dir)");
+        // X: plano central esquerda/direita; nos painéis de parede cortina ancorados, a borda esquerda do template
+        // (o Revit move as bordas conforme a grade da cortina; o centro não acompanha necessariamente)
+        if (_r.OrigemXNaBorda && BordasDoPainel() is { } bordas)
+        {
+            _origens[CoreEixo.X] = new Origem(bordas.Esq, bordas.Esq.GetReference(), Coord(bordas.Esq.BubbleEnd, CoreEixo.X), 1);
+            _log.Info("Painel de parede cortina: geometria ancorada nas bordas do template.");
+        }
+        else
+        {
+            if (_r.OrigemXNaBorda) _log.Aviso("Bordas do painel não encontradas no template; usando o centro como origem.");
+            _origens[CoreEixo.X] = OrigemPlano(CoreEixo.X, 0, 1, "Centro (Esq/Dir)");
+        }
 
         // Y: centro da parede hospedeira (portas/janelas) com +Y voltado para o exterior
         var y = 0.0;
@@ -183,6 +193,53 @@ internal sealed class ContextoFamilia
             zBase = 0;
         }
         _origens[CoreEixo.Z] = OrigemPlano(CoreEixo.Z, zBase.Value, 1, "Base Vetra");
+    }
+
+    private sealed record Bordas(ReferencePlane Esq, ReferencePlane Dir, ReferencePlane Base, ReferencePlane Topo);
+
+    /// <summary>Planos de borda do template de painel (os mais externos à esquerda, à direita, embaixo e em cima).</summary>
+    private Bordas? BordasDoPainel()
+    {
+        if (_r.Modelo is not (ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina)) return null;
+        var xs = PlanosModelo(CoreEixo.X).Where(p => _preexistentes.Contains(p.Id)).OrderBy(p => Coord(p.BubbleEnd, CoreEixo.X)).ToList();
+        var zs = PlanosModelo(CoreEixo.Z).Where(p => _preexistentes.Contains(p.Id)).OrderBy(p => p.BubbleEnd.Z).ToList();
+        if (xs.Count < 2 || zs.Count < 2) return null;
+        var (esq, dir, bas, top) = (xs[0], xs[^1], zs[0], zs[^1]);
+        if (Coord(dir.BubbleEnd, CoreEixo.X) - Coord(esq.BubbleEnd, CoreEixo.X) < Mm(10) || top.BubbleEnd.Z - bas.BubbleEnd.Z < Mm(10)) return null;
+        return new Bordas(esq, dir, bas, top);
+    }
+
+    /// <summary>
+    /// Largura e Altura dos painéis de parede cortina viram parâmetros de relatório cotados entre as bordas do template:
+    /// assim refletem o tamanho real da célula da cortina e podem ser usados nas fórmulas (os planos de borda são do hospedeiro).
+    /// </summary>
+    private void VincularBordasDoPainel()
+    {
+        if (BordasDoPainel() is not { } b) return;
+        void Rotular(string nome, ReferencePlane a, ReferencePlane c, CoreEixo eixo)
+        {
+            if (!_params.TryGetValue(nome, out var fp)) return;
+            try
+            {
+                if (!fp.IsReporting) Fm.MakeReporting(fp);
+                var (vista, linha) = LinhaCota(eixo, Coord(a.BubbleEnd, eixo), Coord(c.BubbleEnd, eixo));
+                if (vista == null) throw new InvalidOperationException("sem vista para cotar as bordas");
+                var refs = new ReferenceArray();
+                refs.Append(a.GetReference());
+                refs.Append(c.GetReference());
+                var cota = _doc.FamilyCreate.NewDimension(vista, linha, refs);
+                cota.FamilyLabel = fp;
+                _relatorio.Add(nome);
+            }
+            catch (Exception ex)
+            {
+                _log.Aviso($"{nome} do painel não pôde virar parâmetro de relatório das bordas ({ex.Message}); a geometria pode não acompanhar o tamanho da célula.");
+            }
+        }
+        Rotular("Largura", b.Esq, b.Dir, CoreEixo.X);
+        Rotular("Altura", b.Base, b.Topo, CoreEixo.Z);
+        // os parâmetros de relatório passam a valer o tamanho atual do painel do template
+        _doc.Regenerate();
     }
 
     private Origem OrigemPlano(CoreEixo e, double pos, int sinal, string nomeNovo)
@@ -325,6 +382,9 @@ internal sealed class ContextoFamilia
                     catch (Exception ex) { _log.Aviso($"'{p.Nome}' não pôde virar parâmetro de instância: {ex.Message}"); }
                 }
             }
+
+            // painéis de parede cortina: largura e altura medidas nas bordas que a cortina controla
+            if (_r.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina) VincularBordasDoPainel();
 
             // metadados
             foreach (var (nome, valor) in new[] { ("Vetra_Receita", _r.Id), ("Vetra_Versao", Vetra.Core.Catalogo.CatalogoVetra.Versao) })

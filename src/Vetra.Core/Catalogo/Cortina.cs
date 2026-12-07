@@ -84,6 +84,53 @@ public static class Cortina
 
     public const string ParametroPainelOriginal = "Vetra_Painel_Original";
 
+    /// <summary>Plano no meio do painel (substitui a origem central quando a origem passa a ser a borda esquerda).</summary>
+    public const string PlanoCentroPainel = "Centro_Painel";
+
+    /// <summary>
+    /// Painéis de parede cortina: o Revit move os planos de borda do template (esquerda, direita, base, topo) conforme a
+    /// grade da cortina, mas não garante que o plano central fique no meio. Esta transformação mede todos os planos X a
+    /// partir da borda esquerda (posição + Largura / 2): a borda esquerda vira a origem, a direita fica a "Largura" dela e o
+    /// antigo centro vira o plano <see cref="PlanoCentroPainel"/>. A geometria fica presa às bordas que o Revit controla.
+    /// </summary>
+    public static Receita AncorarNaBorda(Receita original)
+    {
+        if (original.OrigemXNaBorda || original.Parametro("Largura") == null) return original;
+        var r = original.Clonar();
+        r.Planos.Clear();
+        r.Formas.Clear();
+        r.Simbolos.Clear();
+        var naBorda = new HashSet<string>(StringComparer.Ordinal);
+        var planos = new List<Plano>();
+        foreach (var p in original.Planos)
+        {
+            if (p.Eixo != Eixo.X || p.Base != null)
+            {
+                planos.Add(p);
+                continue;
+            }
+            var d = Expressoes.Expressao.Canonica($"({p.Deslocamento}) + Largura / 2");
+            if (d == "0") naBorda.Add(p.Nome);
+            else planos.Add(new Plano { Nome = p.Nome, Eixo = Eixo.X, Base = null, Deslocamento = d });
+        }
+        string M(string n) => n == Receita.OrigemX ? PlanoCentroPainel : naBorda.Contains(n) ? Receita.OrigemX : n;
+        // planos apoiados num plano que virou a borda passam a se apoiar na origem
+        planos = planos.Select(p => p.Base != null && naBorda.Contains(p.Base)
+            ? new Plano { Nome = p.Nome, Eixo = p.Eixo, Base = null, Deslocamento = p.Deslocamento }
+            : p).ToList();
+        r.Planos.Add(new Plano { Nome = PlanoCentroPainel, Eixo = Eixo.X, Base = null, Deslocamento = "Largura / 2" });
+        r.Planos.AddRange(planos);
+        foreach (var f in original.Formas) r.Formas.Add(Simplificador.Remapear(f, f.Estilo, M, x => x));
+        foreach (var s in original.Simbolos)
+            r.Simbolos.Add(new Simbolo { Nome = s.Nome, Vista = s.Vista, Visivel = s.Visivel, Linhas = Simplificador.Contornar(s.Linhas, M, x => x) });
+        // remove o plano central se nada o usa
+        var usados = r.Formas.SelectMany(Simplificador.PlanosDe).Concat(r.Simbolos.SelectMany(s => s.Linhas.Vertices().SelectMany(v => new[] { v.U, v.V })))
+            .Concat(r.Planos.Where(p => p.Base != null).Select(p => p.Base!)).ToHashSet(StringComparer.Ordinal);
+        if (!usados.Contains(PlanoCentroPainel)) r.Planos.RemoveAll(p => p.Nome == PlanoCentroPainel);
+        r.OrigemXNaBorda = true;
+        return r;
+    }
+
     /// <summary>
     /// Valida a receita no tamanho de uma célula de parede cortina; retorna o primeiro problema ou nulo se o modelo couber
     /// (medidas fixas maiores que a célula impediriam a família de regenerar).

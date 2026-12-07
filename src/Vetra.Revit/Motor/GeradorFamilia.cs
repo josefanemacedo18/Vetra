@@ -63,6 +63,14 @@ public sealed class GeradorFamilia
                 }
                 else log.Aviso("Simplificação recusada pela validação; gerando a família completa: " + errosS[0]);
             }
+            if (receita.Modelo is ModeloFamilia.PainelCortina or ModeloFamilia.PortaCortina)
+            {
+                // painéis de parede cortina: geometria medida a partir da borda esquerda (que o Revit move com a grade)
+                var ancorada = Vetra.Core.Catalogo.Cortina.AncorarNaBorda(receita);
+                var errosA = ValidadorReceita.Validar(ancorada);
+                if (errosA.Count == 0) receita = ancorada;
+                else log.Aviso("Ancoragem na borda do painel recusada pela validação: " + errosA[0]);
+            }
             Etapa("receita");
 
             // cache: mesma especificação, versão e opções de geração = o arquivo já gerado serve

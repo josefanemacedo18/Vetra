@@ -29,7 +29,7 @@ public static class VaosCortina
         b.Comprimento("Largura", 1000, embutido: Embutido.Largura, instancia: true, min: 100, descricao: "Largura do vão = comprimento da parede cortina desenhada.")
          .Comprimento("Altura", altura, embutido: Embutido.Altura, instancia: true, min: 100, descricao: "Altura do vão = altura da parede cortina desenhada.")
          .Comprimento("Parede_Espessura", 150, coluna: true, min: 50, max: 600, descricao: "Espessura da parede hospedeira (um tipo por espessura).")
-         .SimNao("Requadro", true, "Revestimento das faces do vão (reboco, gesso, pedra ou madeira).")
+         .SimNao("Requadro", false, "Revestimento das faces do vão (reboco, gesso, pedra ou madeira). Desligado: recorte puro na parede.")
          .Comprimento("Requadro_Espessura", 20, grupo: GrupoParametro.Construcao, min: 1)
          .Material("Material_Requadro", "Reboco")
          .Material("Material_Parede", "Alvenaria", "Preenchimento com o material da parede (arcos, derrames, fundos de nicho).")
@@ -192,7 +192,7 @@ public static class VaosCortina
         // ombreiras até o início do arco
         b.Caixa("Requadro ombreira esquerda", Eixo.Y, (q.Xe, q.Xei), (q.Ya, q.Yb), (Z0, zs), Req());
         b.Caixa("Requadro ombreira direita", Eixo.Y, (q.Xdi, q.Xd), (q.Ya, q.Yb), (Z0, zs), Req());
-        if (passagem) Soleira(b, q, true);
+        if (passagem) Soleira(b, q, false);
         else
         {
             Peitoril(b, q, false);
@@ -211,7 +211,7 @@ public static class VaosCortina
             "Óculo: a parede cortina recorta um quadrado e o painel devolve a alvenaria em volta do círculo. Desenhe com altura igual à largura.", 800);
         b.Padrao("Largura", 800);
         b.Comprimento("Oculo_Margem", 30, grupo: GrupoParametro.Construcao, min: 1, descricao: "Folga entre o círculo e o recorte quadrado.")
-         .Comprimento("Oculo_Raio", 0, "if(Largura < Altura, Largura, Altura) / 2 - Oculo_Margem", GrupoParametro.Construcao);
+         .Comprimento("Oculo_Raio", 0, "Largura / 2 - Oculo_Margem", GrupoParametro.Construcao);
         var q = Planos(b);
         var zc = b.Z("Altura / 2");
         Contorno Circulo(string raio)
@@ -267,6 +267,47 @@ public static class VaosCortina
         Canto("Canto inferior direito", q.Xd, Z0, "-", "", "Cantos_Inferiores");
         b.Meta("Vão (sem folha)", 0, "cantos arredondados", "contemporâneo", "orgânico");
         b.Cobre("Vão com cantos arredondados");
+        return Tipos(b);
+    }
+
+    /// <summary>Recorte poligonal: devolve a parede nos triângulos de canto (topo inclinado, empena, losango).</summary>
+    private static Receita Poligonal(string id, string nome, string descricao, string forma, double altura, params string[] cobre)
+    {
+        var b = Base(id, nome, descricao, altura);
+        var q = Planos(b);
+        void Tri(string n, (string, string) a, (string, string) c, (string, string) d) =>
+            b.Extrusao(n, Eixo.Y, q.Ya, q.Yb, Contorno.Poligono(a, c, d), Parede());
+        switch (forma)
+        {
+            case "inclinado":
+            {
+                b.Comprimento("Desnivel_Topo", 400, grupo: GrupoParametro.Construcao, min: 20, descricao: "Diferença de altura entre os dois lados do topo.");
+                var zs = b.Z("Altura - Desnivel_Topo");
+                Tri("Canto do topo inclinado", (q.Xe, zs), (q.Xe, q.Zt), (q.Xd, q.Zt));
+                b.Meta("Vão (sem folha)", 0, "topo inclinado", "trapézio", "água-furtada");
+                break;
+            }
+            case "empena":
+            {
+                b.Comprimento("Empena_Altura", 400, grupo: GrupoParametro.Construcao, min: 20, descricao: "Altura do triângulo do topo.");
+                var zs = b.Z("Altura - Empena_Altura");
+                Tri("Empena esquerda", (q.Xe, zs), (q.Xe, q.Zt), (X0, q.Zt));
+                Tri("Empena direita", (X0, q.Zt), (q.Xd, q.Zt), (q.Xd, zs));
+                b.Meta("Vão (sem folha)", 0, "empena", "triangular", "frontão", "pentagonal");
+                break;
+            }
+            default:
+            {
+                var zm = b.Z("Altura / 2");
+                Tri("Losango canto superior esquerdo", (q.Xe, zm), (q.Xe, q.Zt), (X0, q.Zt));
+                Tri("Losango canto superior direito", (X0, q.Zt), (q.Xd, q.Zt), (q.Xd, zm));
+                Tri("Losango canto inferior direito", (q.Xd, zm), (q.Xd, Z0), (X0, Z0));
+                Tri("Losango canto inferior esquerdo", (X0, Z0), (q.Xe, Z0), (q.Xe, zm));
+                b.Meta("Vão (sem folha)", 0, "losango", "diamante", "decorativo");
+                break;
+            }
+        }
+        b.Cobre(cobre);
         return Tipos(b);
     }
 
@@ -410,6 +451,12 @@ public static class VaosCortina
         yield return Oculo();
         yield return Derrame();
         yield return CantosArredondados();
+        yield return Poligonal("VAO-CT-INC", "Vetra Vão com Topo Inclinado", "Recorte com o topo inclinado (trapézio), comum sob escadas e em águas-furtadas.",
+            "inclinado", 1600, "Vão com topo inclinado");
+        yield return Poligonal("VAO-CT-EMP", "Vetra Vão em Empena (Topo Triangular)", "Recorte pentagonal com topo em empena (triangular).",
+            "empena", 1800, "Vão em empena (topo triangular)");
+        yield return Poligonal("VAO-CT-LOS", "Vetra Vão em Losango", "Recorte em losango (diamante), decorativo ou de ventilação.",
+            "losango", 800, "Vão em losango");
         yield return Nicho(false);
         yield return Nicho(true);
         yield return PassaPrato();

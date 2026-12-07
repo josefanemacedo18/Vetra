@@ -173,7 +173,7 @@
 | <img src="miniaturas/GRD-COR-01.svg" width="420" alt="Vetra Janela Projetante sobre Fixo para Cortina"><br>**Janela Projetante sobre Fixo para Cortina** `GRD-COR-01` | <img src="miniaturas/GRD-COR-02.svg" width="420" alt="Vetra Porta com Bandeira para Cortina"><br>**Porta com Bandeira para Cortina** `GRD-COR-02` |
 | <img src="miniaturas/GRD-COR-03.svg" width="420" alt="Vetra Janela de Madeira com Ripado para Cortina"><br>**Janela de Madeira com Ripado para Cortina** `GRD-COR-03` | <img src="miniaturas/GRD-COR-04.svg" width="420" alt="Vetra Porta de Correr com Bandeira para Cortina"><br>**Porta de Correr com Bandeira para Cortina** `GRD-COR-04` |
 
-## Vãos (27)
+## Vãos (30)
 
 | | |
 |---|---|
@@ -184,13 +184,14 @@
 | <img src="miniaturas/VAO-CT-ABA.svg" width="420" alt="Vetra Vão de Passagem em Arco Abatido (Parede Cortina)"><br>**Vão de Passagem em Arco Abatido (Parede Cortina)** `VAO-CT-ABA` | <img src="miniaturas/VAO-CT-OGI.svg" width="420" alt="Vetra Vão de Passagem Ogival (Parede Cortina)"><br>**Vão de Passagem Ogival (Parede Cortina)** `VAO-CT-OGI` |
 | <img src="miniaturas/VAO-CT-JAR.svg" width="420" alt="Vetra Vão de Janela em Arco (Parede Cortina)"><br>**Vão de Janela em Arco (Parede Cortina)** `VAO-CT-JAR` | <img src="miniaturas/VAO-CT-OCU.svg" width="420" alt="Vetra Vão Circular (Óculo) em Parede Cortina"><br>**Vão Circular (Óculo) em Parede Cortina** `VAO-CT-OCU` |
 | <img src="miniaturas/VAO-CT-DER.svg" width="420" alt="Vetra Vão com Derrame (Ombreiras Chanfradas)"><br>**Vão com Derrame (Ombreiras Chanfradas)** `VAO-CT-DER` | <img src="miniaturas/VAO-CT-ARR.svg" width="420" alt="Vetra Vão com Cantos Arredondados"><br>**Vão com Cantos Arredondados** `VAO-CT-ARR` |
-| <img src="miniaturas/VAO-CT-NIC.svg" width="420" alt="Vetra Nicho Retangular (Parede Cortina)"><br>**Nicho Retangular (Parede Cortina)** `VAO-CT-NIC` | <img src="miniaturas/VAO-CT-NIA.svg" width="420" alt="Vetra Nicho em Arco (Parede Cortina)"><br>**Nicho em Arco (Parede Cortina)** `VAO-CT-NIA` |
-| <img src="miniaturas/VAO-CT-PPR.svg" width="420" alt="Vetra Passa-Prato com Bancada (Parede Cortina)"><br>**Passa-Prato com Bancada (Parede Cortina)** `VAO-CT-PPR` | <img src="miniaturas/VAO-CT-COB.svg" width="420" alt="Vetra Vão com Cobogó (Parede Cortina)"><br>**Vão com Cobogó (Parede Cortina)** `VAO-CT-COB` |
-| <img src="miniaturas/VAO-CT-BRI.svg" width="420" alt="Vetra Vão com Brise Vertical"><br>**Vão com Brise Vertical** `VAO-CT-BRI` | <img src="miniaturas/VAO-CT-GRD.svg" width="420" alt="Vetra Vão com Grade Fixa"><br>**Vão com Grade Fixa** `VAO-CT-GRD` |
-| <img src="miniaturas/VAO-CT-VEN.svg" width="420" alt="Vetra Grelha de Ventilação (Parede Cortina)"><br>**Grelha de Ventilação (Parede Cortina)** `VAO-CT-VEN` | <img src="miniaturas/VAO-CT-VID.svg" width="420" alt="Vetra Vão com Vidro Fixo sem Caixilho"><br>**Vão com Vidro Fixo sem Caixilho** `VAO-CT-VID` |
-| <img src="miniaturas/VAO-ARC.svg" width="420" alt="Vetra Vão para Ar-Condicionado"><br>**Vão para Ar-Condicionado** `VAO-ARC` | <img src="miniaturas/VAO-INS.svg" width="420" alt="Vetra Portinhola de Inspeção"><br>**Portinhola de Inspeção** `VAO-INS` |
-| <img src="miniaturas/VAO-CXC.svg" width="420" alt="Vetra Caixa de Correspondência Embutida"><br>**Caixa de Correspondência Embutida** `VAO-CXC` | <img src="miniaturas/VAO-MED.svg" width="420" alt="Vetra Nicho de Medidores"><br>**Nicho de Medidores** `VAO-MED` |
-| <img src="miniaturas/VAO-PET.svg" width="420" alt="Vetra Portinhola Pet"><br>**Portinhola Pet** `VAO-PET` |  |
+| <img src="miniaturas/VAO-CT-INC.svg" width="420" alt="Vetra Vão com Topo Inclinado"><br>**Vão com Topo Inclinado** `VAO-CT-INC` | <img src="miniaturas/VAO-CT-EMP.svg" width="420" alt="Vetra Vão em Empena (Topo Triangular)"><br>**Vão em Empena (Topo Triangular)** `VAO-CT-EMP` |
+| <img src="miniaturas/VAO-CT-LOS.svg" width="420" alt="Vetra Vão em Losango"><br>**Vão em Losango** `VAO-CT-LOS` | <img src="miniaturas/VAO-CT-NIC.svg" width="420" alt="Vetra Nicho Retangular (Parede Cortina)"><br>**Nicho Retangular (Parede Cortina)** `VAO-CT-NIC` |
+| <img src="miniaturas/VAO-CT-NIA.svg" width="420" alt="Vetra Nicho em Arco (Parede Cortina)"><br>**Nicho em Arco (Parede Cortina)** `VAO-CT-NIA` | <img src="miniaturas/VAO-CT-PPR.svg" width="420" alt="Vetra Passa-Prato com Bancada (Parede Cortina)"><br>**Passa-Prato com Bancada (Parede Cortina)** `VAO-CT-PPR` |
+| <img src="miniaturas/VAO-CT-COB.svg" width="420" alt="Vetra Vão com Cobogó (Parede Cortina)"><br>**Vão com Cobogó (Parede Cortina)** `VAO-CT-COB` | <img src="miniaturas/VAO-CT-BRI.svg" width="420" alt="Vetra Vão com Brise Vertical"><br>**Vão com Brise Vertical** `VAO-CT-BRI` |
+| <img src="miniaturas/VAO-CT-GRD.svg" width="420" alt="Vetra Vão com Grade Fixa"><br>**Vão com Grade Fixa** `VAO-CT-GRD` | <img src="miniaturas/VAO-CT-VEN.svg" width="420" alt="Vetra Grelha de Ventilação (Parede Cortina)"><br>**Grelha de Ventilação (Parede Cortina)** `VAO-CT-VEN` |
+| <img src="miniaturas/VAO-CT-VID.svg" width="420" alt="Vetra Vão com Vidro Fixo sem Caixilho"><br>**Vão com Vidro Fixo sem Caixilho** `VAO-CT-VID` | <img src="miniaturas/VAO-ARC.svg" width="420" alt="Vetra Vão para Ar-Condicionado"><br>**Vão para Ar-Condicionado** `VAO-ARC` |
+| <img src="miniaturas/VAO-INS.svg" width="420" alt="Vetra Portinhola de Inspeção"><br>**Portinhola de Inspeção** `VAO-INS` | <img src="miniaturas/VAO-CXC.svg" width="420" alt="Vetra Caixa de Correspondência Embutida"><br>**Caixa de Correspondência Embutida** `VAO-CXC` |
+| <img src="miniaturas/VAO-MED.svg" width="420" alt="Vetra Nicho de Medidores"><br>**Nicho de Medidores** `VAO-MED` | <img src="miniaturas/VAO-PET.svg" width="420" alt="Vetra Portinhola Pet"><br>**Portinhola Pet** `VAO-PET` |
 
 ## Guarda-corpos (26)
 

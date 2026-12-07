@@ -35,7 +35,9 @@ public sealed class CmdVaoParede : IExternalCommand
             double? espessura = uidoc.Selection.GetElementIds().Select(doc.GetElement).OfType<Wall>()
                 .Where(w => w.WallType.Kind == WallKind.Basic).Select(w => (double?)UnitUtils.ConvertFromInternalUnits(w.Width, UnitTypeId.Millimeters))
                 .FirstOrDefault();
-            var janela = new JanelaVaos(espessura);
+            var material = uidoc.Selection.GetElementIds().Select(doc.GetElement).OfType<Wall>()
+                .Where(w => w.WallType.Kind == WallKind.Basic).Select(w => MaterialAparente(doc, w)).FirstOrDefault(m => m != null);
+            var janela = new JanelaVaos(espessura, material);
             Execucao.Dono(janela, data.Application);
             if (janela.ShowDialog() != true) return Result.Cancelled;
 
@@ -89,6 +91,23 @@ public sealed class CmdVaoParede : IExternalCommand
             JanelaVetra.Registrar(ex);
             return Execucao.Erro("Vãos", ex, ref message);
         }
+    }
+
+    /// <summary>Material da camada externa (acabamento) da parede, para os cantos devolvidos ficarem iguais à parede.</summary>
+    private static string? MaterialAparente(Document doc, Wall w)
+    {
+        try
+        {
+            var camadas = w.WallType.GetCompoundStructure()?.GetLayers();
+            if (camadas == null) return null;
+            foreach (var c in camadas.OrderBy(c => c.Function == MaterialFunctionAssignment.Finish1 ? 0 : c.Function == MaterialFunctionAssignment.Structure ? 1 : 2))
+                if (doc.GetElement(c.MaterialId) is Material m) return m.Name;
+        }
+        catch
+        {
+            // parede sem estrutura composta
+        }
+        return null;
     }
 
     /// <summary>Especificação do painel de vão com um tipo por espessura escolhida.</summary>

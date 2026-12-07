@@ -227,6 +227,11 @@ public sealed class Receita
     public Dictionary<string, string> TextosFixos { get; } = new(StringComparer.Ordinal);
     /// <summary>Receita já simplificada (parâmetros construtivos fixos e formas ocultas removidas).</summary>
     public bool Simplificada { get; set; }
+    /// <summary>
+    /// A origem X é a borda esquerda (painéis de parede cortina): as posições X são medidas a partir dela,
+    /// e não do centro. O motor usa o plano de borda esquerda do template como origem.
+    /// </summary>
+    public bool OrigemXNaBorda { get; set; }
 
     public Parametro? Parametro(string nome) => Parametros.FirstOrDefault(p => p.Nome == nome);
 
@@ -256,6 +261,7 @@ public sealed class Receita
         c.Usos.AddRange(Usos);
         foreach (var kv in TextosFixos) c.TextosFixos[kv.Key] = kv.Value;
         c.Simplificada = Simplificada;
+        c.OrigemXNaBorda = OrigemXNaBorda;
         return c;
     }
     public Plano? PlanoPorNome(string nome) => Planos.FirstOrDefault(p => p.Nome == nome);

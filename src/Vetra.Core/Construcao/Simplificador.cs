@@ -500,7 +500,7 @@ public static class Simplificador
         }
     }
 
-    private static Contorno Contornar(Contorno c, Func<string, string> m, Func<string, string> raio)
+    internal static Contorno Contornar(Contorno c, Func<string, string> m, Func<string, string> raio)
     {
         var n = Contorno.Em(m(c.Inicio.U), m(c.Inicio.V));
         foreach (var s in c.Segmentos)
@@ -511,7 +511,7 @@ public static class Simplificador
         return n;
     }
 
-    private static Forma Remapear(Forma f, EstiloForma estilo, Func<string, string> m, Func<string, string> raio) => f switch
+    internal static Forma Remapear(Forma f, EstiloForma estilo, Func<string, string> m, Func<string, string> raio) => f switch
     {
         Extrusao e => new Extrusao
         {

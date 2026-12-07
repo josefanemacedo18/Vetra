@@ -21,7 +21,10 @@ public sealed class JanelaVaos : JanelaVetra
     private readonly TextBox _outra = new() { Width = 70, ToolTip = "Outra espessura em mm (ex.: 120)" };
     private readonly TextBox _matRequadro = new() { Width = 180, Text = "Reboco" };
     private readonly TextBox _matParede = new() { Width = 180, Text = "Alvenaria" };
-    private readonly CheckBox _requadro = new() { Content = "Com requadro (revestimento das faces do vão)", IsChecked = true, Margin = new Thickness(0, 4, 0, 0) };
+    private readonly CheckBox _requadro = new()
+    {
+        Content = "Com requadro (revestimento das faces do vão). Desmarcado: recorte puro, só a parede aparece.", IsChecked = false, Margin = new Thickness(0, 4, 0, 0),
+    };
     private readonly CheckBox _desenhar = new() { Content = "Abrir a ferramenta Parede com o primeiro tipo ao terminar", IsChecked = true, Margin = new Thickness(0, 4, 0, 0) };
     private readonly TextBlock _status = new() { Foreground = Brushes.Firebrick, TextWrapping = TextWrapping.Wrap };
 
@@ -37,7 +40,7 @@ public sealed class JanelaVaos : JanelaVetra
         public override string ToString() => Motor.TiposVao.NomeCurto(Receita.Nome);
     }
 
-    public JanelaVaos(double? espessuraSelecionada)
+    public JanelaVaos(double? espessuraSelecionada, string? materialParede = null)
     {
         Title = "Vetra — Vãos na parede (parede cortina)";
         Width = 1060;
@@ -48,7 +51,8 @@ public sealed class JanelaVaos : JanelaVetra
         var explicacao = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10),
-            Text = "O Vetra cria tipos de PAREDE CORTINA que se embutem na parede e a recortam, como o tipo \"Abertura\". " +
+            Text = "O Vetra cria tipos de PAREDE CORTINA que se embutem na parede e a recortam, como o tipo \"Abertura\". Nos formatos especiais, " +
+                   "o painel só devolve a parede nos cantos (arco, óculo, triângulos), com a espessura e o material da parede. Selecione a parede antes de abrir esta janela. " +
                    "Depois use a ferramenta Parede, escolha o tipo \"Vetra Vão - ...\" e desenhe sobre a parede: o comprimento é a largura do vão, " +
                    "a altura desconectada é a altura e o deslocamento da base é o peitoril. Ajuste depois com as setas ou no perfil.",
         };
@@ -89,12 +93,18 @@ public sealed class JanelaVaos : JanelaVetra
         esp.Children.Add(new TextBlock { Text = "outra (mm):", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 4, 0) });
         esp.Children.Add(_outra);
         dir.Children.Add(esp);
+        if (!string.IsNullOrWhiteSpace(materialParede)) _matParede.Text = materialParede;
         if (espessuraSelecionada is { } sel && sel > 20)
         {
             var arred = Math.Round(sel);
             if (_espessuras.TryGetValue(arred, out var cb)) cb.IsChecked = true;
             else _outra.Text = arred.ToString(CultureInfo.InvariantCulture);
-            dir.Children.Add(new TextBlock { Text = $"Parede selecionada: {arred:0} mm.", Foreground = Brushes.SeaGreen });
+            dir.Children.Add(new TextBlock
+            {
+                Text = $"Parede selecionada: {arred:0} mm{(string.IsNullOrWhiteSpace(materialParede) ? "" : $", material \"{materialParede}\"")}. " +
+                       "Os cantos devolvidos nos formatos especiais (arcos, óculo, triângulos) usam esse material e essa espessura.",
+                Foreground = Brushes.SeaGreen, TextWrapping = TextWrapping.Wrap,
+            });
         }
         var mats = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
         mats.Children.Add(new TextBlock { Text = "Material do requadro:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });

@@ -130,11 +130,20 @@ public static class Miniatura
             }
         }
         // contorno da abertura retangular do template (portas, janelas e vãos sem forma especial)
-        if (r.Modelo is ModeloFamilia.Porta or ModeloFamilia.Janela && !r.SubstituirAberturaDoModelo && r.Parametro("Largura") != null)
+        // vãos de parede cortina: o recorte é o próprio painel
+        var recorteCortina = r.Categoria == CategoriaVetra.Vao && r.Modelo == ModeloFamilia.PainelCortina;
+        if ((r.Modelo is ModeloFamilia.Porta or ModeloFamilia.Janela && !r.SubstituirAberturaDoModelo || recorteCortina) && r.Parametro("Largura") != null)
         {
             var w = a.Numero("Largura") / 2;
             var h = a.Numero("Altura");
             elev.Poligonos.Add(new Poligono2D(new[] { Ret(-w, w, 0, h) }, "none", "#c0392b", 0, true, -1e9));
+            if (recorteCortina && r.Parametro("Parede_Espessura") != null)
+            {
+                // planta: a parede dos dois lados do recorte
+                var e = a.Numero("Parede_Espessura") / 2;
+                foreach (var (x0, x1) in new[] { (-w - 300, -w), (w, w + 300) })
+                    planta.Poligonos.Add(new Poligono2D(new[] { Ret(x0, x1, -e, e) }, "#d8d2c4", "#2b3a48", 0.9, false, 1e9));
+            }
         }
         foreach (var s in r.Simbolos)
         {

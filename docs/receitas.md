@@ -2,7 +2,7 @@
 
 > Arquivo gerado por `dotnet run --project tools/GerarDoc`. Não edite à mão.
 
-Versão do catálogo: **1.5.0** — **352 famílias paramétricas**.
+Versão do catálogo: **1.5.1** — **355 famílias paramétricas**.
 
 | Categoria | Famílias | Formas | Planos de referência | Tipos |
 |---|---|---|---|---|
@@ -10,19 +10,19 @@ Versão do catálogo: **1.5.0** — **352 famílias paramétricas**.
 | Janelas | 97 | 4589 | 12013 | 252 |
 | Claraboias | 36 | 471 | 1341 | 75 |
 | Parede cortina | 30 | 1472 | 3379 | 30 |
-| Vãos | 27 | 311 | 714 | 117 |
+| Vãos | 30 | 318 | 744 | 132 |
 | Guarda-corpos | 26 | 900 | 2306 | 52 |
 
 | Tipo de imóvel | Famílias indicadas |
 |---|---|
-| Residencial | 270 |
-| Comercial e varejo | 283 |
-| Corporativo | 223 |
-| Industrial e logística | 104 |
+| Residencial | 273 |
+| Comercial e varejo | 286 |
+| Corporativo | 226 |
+| Industrial e logística | 107 |
 | Saúde | 110 |
 | Educacional | 134 |
 | Hotelaria | 173 |
-| Institucional e público | 165 |
+| Institucional e público | 168 |
 | Segurança (bancos e prisional) | 12 |
 | Histórico e estilos | 29 |
 
@@ -4101,6 +4101,45 @@ Vão contemporâneo com os quatro cantos arredondados (raio paramétrico).
 - Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
 - Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Raio_Canto, Cantos_Inferiores
 - Atende a: Vão com cantos arredondados
+- Validação: ok em todos os tipos
+
+### Vetra Vão com Topo Inclinado (`VAO-CT-INC`)
+
+![Vetra Vão com Topo Inclinado](miniaturas/VAO-CT-INC.svg)
+
+Recorte com o topo inclinado (trapézio), comum sob escadas e em águas-furtadas.
+
+- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 1 formas · 10 planos · 0 símbolos 2D
+- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
+- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Desnivel_Topo
+- Atende a: Vão com topo inclinado
+- Validação: ok em todos os tipos
+
+### Vetra Vão em Empena (Topo Triangular) (`VAO-CT-EMP`)
+
+![Vetra Vão em Empena (Topo Triangular)](miniaturas/VAO-CT-EMP.svg)
+
+Recorte pentagonal com topo em empena (triangular).
+
+- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 2 formas · 10 planos · 0 símbolos 2D
+- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
+- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura, Empena_Altura
+- Atende a: Vão em empena (topo triangular)
+- Validação: ok em todos os tipos
+
+### Vetra Vão em Losango (`VAO-CT-LOS`)
+
+![Vetra Vão em Losango](miniaturas/VAO-CT-LOS.svg)
+
+Recorte em losango (diamante), decorativo ou de ventilação.
+
+- Grupo: Vão de parede (parede cortina) · Movimento: Vão (sem folha) · Template: PainelCortina · 4 formas · 10 planos · 0 símbolos 2D
+- Tipos de imóvel: Residencial, Comercial e varejo, Corporativo, Industrial e logística, Institucional e público
+- Tipos: Parede 15 cm, Parede 14 cm, Parede 11,5 cm, Parede 19 cm, Parede 25 cm
+- Parâmetros principais: Largura, Altura, Parede_Espessura, Requadro, Requadro_Espessura
+- Atende a: Vão em losango
 - Validação: ok em todos os tipos
 
 ### Vetra Nicho Retangular (Parede Cortina) (`VAO-CT-NIC`)

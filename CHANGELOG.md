@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.5.1
+
+### Vãos de parede cortina corrigidos (recorte de verdade)
+- **Causa do erro**: a geometria dos painéis de parede cortina não acompanhava o tamanho desenhado. Largura e Altura eram parâmetros comuns com valor padrão e a geometria partia do centro do painel; por isso o arco subia além do recorte e as ombreiras ficavam para dentro.
+- **Correção no motor**: nos painéis de parede cortina, Largura e Altura agora são **parâmetros de relatório cotados entre as bordas do template** (esquerda, direita, base e topo), que o Revit move conforme a parede cortina desenhada. Toda a geometria é medida a partir da borda esquerda e da base (e não do centro). Vale também para as esquadrias aplicadas na parede cortina.
+- **Vãos como recorte puro**: requadro, soleira e peitoril vêm desligados. O retangular é só o recorte, como o tipo "Abertura". Nos formatos especiais, o painel apenas devolve a parede nos cantos (arcos, óculo, triângulos), com a espessura e o material da parede selecionada.
+- Novos formatos: **topo inclinado**, **empena (topo triangular)** e **losango** (21 modelos de vão).
+- Óculo: o diâmetro segue a largura (desenhe o vão quadrado).
+
 ## 1.5.0
 
 ### Vãos como parede cortina
